@@ -1,0 +1,116 @@
+{
+  "manifest_version": "1.0.0",
+  "sources": [
+    {
+      "id": "cms-pos-qies",
+      "organization": "Centers for Medicare & Medicaid Services",
+      "title": "Provider of Services File - Quality Improvement and Evaluation System",
+      "catalog_url": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system/api-docs",
+      "release": "2026 Q3",
+      "version_id": "b1e5b072-5e82-4e37-9bd6-de8708679935",
+      "catalog_reference_date": "2026-07-01",
+      "catalog_modified_on": "2026-10-16",
+      "published_on": null,
+      "reporting_period": { "start": "2026-07-01", "end": "2026-09-30" },
+      "coverage": "50 states, DC, five populated US territories and source codes CN and MX in this file",
+      "granularity": "CMS program provider records, with historical terminations and undetermined site granularity",
+      "cadence": "Quarterly legacy release. Monitor the transition to iQIES before selecting the next source.",
+      "terms": "CMS-created federal data are generally public domain, subject to any dataset-specific exceptions. Attribute CMS.",
+      "terms_url": "https://data.cms.gov/about",
+      "redistribution": "No release-specific restrictive license was found in the catalog. This project publishes metadata and aggregates and retains downloaded source files locally.",
+      "processing": "Verify pinned CSV bytes and structure, filter state TX and category 01, normalize selected fields, and retain unmatched and conflicting evidence.",
+      "limitations": [
+        "This file contains only category 01 despite the wider historical QIES product title.",
+        "Includes historical termination records. Provider numbers and source addresses have unverified campus granularity.",
+        "Neither latitude nor longitude is included."
+      ],
+      "data": {
+        "filename": "Hospital_and_other.DATA.Q3_2026.csv",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv",
+        "sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+        "bytes": 10757357,
+        "format": "csv"
+      },
+      "dictionary": {
+        "filename": "P.QWB.POSQ.OTHER.LAYOUT.MAR23.pdf",
+        "url": "https://data.cms.gov/sites/default/files/2023-07/0ca58d5d-7914-4532-b22d-41741d3e6151/P.QWB.POSQ.OTHER.LAYOUT.MAR23.pdf",
+        "sha256": "08291e4cd5d0221b1201d48be1d58a916af9ea4b608b90c4ebc5ae450ef1f4b7",
+        "bytes": 6141361,
+        "format": "pdf"
+      },
+      "encoding": "cp1252",
+      "record_count": 13598,
+      "header_sha256": "8caef1c108541bb604ce4ae9eec2d2ed3f9467921ab7d02f7991109fc399ddbc",
+      "required_columns": [
+        "PRVDR_NUM",
+        "PRVDR_CTGRY_CD",
+        "PRVDR_CTGRY_SBTYP_CD",
+        "FAC_NAME",
+        "ST_ADR",
+        "CITY_NAME",
+        "STATE_CD",
+        "ZIP_CD",
+        "FIPS_STATE_CD",
+        "FIPS_CNTY_CD",
+        "GNRL_CNTL_TYPE_CD",
+        "CRTFCTN_DT",
+        "PGM_TRMNTN_CD",
+        "TRMNTN_EXPRTN_DT",
+        "PGM_PRTCPTN_CD"
+      ]
+    },
+    {
+      "id": "cms-care-compare",
+      "organization": "Centers for Medicare & Medicaid Services",
+      "title": "Care Compare Hospital General Information",
+      "catalog_url": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+      "release": "2026-11-12",
+      "version_id": "xubh-q36u",
+      "catalog_reference_date": null,
+      "catalog_modified_on": "2026-10-26",
+      "published_on": "2026-11-12",
+      "reporting_period": null,
+      "coverage": "CMS Care Compare US hospital reporting scope",
+      "granularity": "Provider Data Catalog facility IDs with source-specific coverage and dates",
+      "cadence": "Usually quarterly with interim updates and a release-specific archive.",
+      "terms": "CMS-created federal data are generally public domain, subject to any dataset-specific exceptions. Attribute CMS.",
+      "terms_url": "https://data.cms.gov/about",
+      "redistribution": "The catalog reports public access and lists no release-specific restrictive license. This project retains downloaded source files and the cross-check evidence locally.",
+      "processing": "Verify pinned CSV bytes and structure; compare exact unique provider identifiers and retain independent source observations.",
+      "limitations": [
+        "Different coverage and snapshot timing from POS, with selected VA and DoD facilities and no exhaustive campus roster.",
+        "Emergency Services is a reported attribute without real-time operating status.",
+        "The dictionary URL is mutable. Its checksum identifies the inspected copy; CSV reproduction does not depend on downloading it."
+      ],
+      "data": {
+        "filename": "Hospital_General_Information_2.csv",
+        "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+        "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+        "bytes": 1461350,
+        "format": "csv"
+      },
+      "dictionary": {
+        "filename": "HOSPITAL_Data_Dictionary.pdf",
+        "url": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "sha256": "9688c69950c0052ff3b0e1af05065c563aeb3dcc626a116b6dff4e70d31ee962",
+        "bytes": 1204570,
+        "format": "pdf"
+      },
+      "encoding": "utf-8-sig",
+      "record_count": 5435,
+      "header_sha256": "da1423359982e07385703d71d030a58eb95688fc8d3d5ff2908d0d9b7eae8985",
+      "required_columns": [
+        "Facility ID",
+        "Facility Name",
+        "Address",
+        "City/Town",
+        "State",
+        "ZIP Code",
+        "County/Parish",
+        "Hospital Type",
+        "Hospital Ownership",
+        "Emergency Services"
+      ]
+    }
+  ]
+}

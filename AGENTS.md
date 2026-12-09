@@ -8,6 +8,7 @@ Inspect the repository state, active branch, and remote. Read [progress](docs/PR
 
 - Keep the application static-first. Keep domain and simulation code independent of React, Leaflet, and browser APIs. Separate ingestion, validation, units, provenance, reporting, visualization, and UI state.
 - Use strict TypeScript and the pinned Node and npm versions. Keep the lockfile synchronized. Prefer deterministic processing, local fixtures, and reproducible static builds.
+- Keep Phase 2 data engineering under `data_pipeline/` and work with pinned Python. Preserve synthetic-only pipeline fixtures for routine CI. Store raw source files, retrieval receipts, and normalized outputs in the ignored data workspace.
 - Maintain accessible keyboard entry points, semantic forms, visible focus, responsive layouts, and geographic symbols distinguishable by shape. Keep maps backed by an accessible list or table.
 - Validate inputs at the ingestion boundary. Preserve explicit units and reject invalid required values with actionable messages. Preserve true zero, unknown, unavailable, and absent provenance.
 - Run formatting, linting, type checks, unit and integration tests, production build, browser checks, and production and full dependency audits before committing substantial changes. Use targeted behavior and invariant tests when changing calculations, eligibility, data validation, or workflows.
@@ -18,6 +19,7 @@ Inspect the repository state, active branch, and remote. Read [progress](docs/PR
 - Label observed records, synthetic fixtures, derived measures, assumptions, hypothetical results, and unavailable information. Describe geographic assignment as a model of distance. Clinical appropriateness, patient behavior, real demand, and causal inference require evidence and separate validation.
 - Distinguish licensed, staffed, available, and occupied beds. Preserve source-specific definitions and reporting periods. Document missingness, comparison denominators, uncertainty, and any suppression or imputation.
 - Require source organization, title, URL, version, retrieval date, reporting period, coverage, resolution, redistribution permission, processing steps, quality considerations, known limitations, missing handling, and update cadence for production inputs.
+- Refresh a source only after inspecting the actual files, checksum, scope, and dictionary. Document effective release dates and terms using the [source lock](data_pipeline/sources.json), [pipeline guide](docs/DATA_PIPELINE.md), and [data source assessment](docs/DATA_SOURCES.md). Keep source provider IDs, state license IDs, and validated campus identity distinct. Hold observed records out of the synthetic simulator pending Phase 2B validation and Phase 2C integration.
 - Exclude patient records, PHI, private employer data, proprietary data without permission, credentials, hidden tracking, and secret-dependent tests. Keep CI least privilege. Audit production and development dependencies and review fixes before applying them.
 - Keep use free and the project MIT-licensed. Keep research defensible. Consider free static hosting only when deployment is authorized.
 

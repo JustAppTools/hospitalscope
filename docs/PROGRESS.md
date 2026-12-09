@@ -1,6 +1,6 @@
 # Progress
 
-Current phase is **Phase 1 · Foundation and functional prototype**.
+Current development phase is **Phase 2A · Public hospital data acquisition and preliminary inventory**. The browser application remains on the Phase 1 synthetic prototype.
 
 ## December 8, 2026
 
@@ -19,6 +19,15 @@ Current phase is **Phase 1 · Foundation and functional prototype**.
 - npm reported zero known vulnerabilities in both the production-only audit and the complete locked tree. The optional Census conversion tool is outside that tree and has a separately documented transitive warning.
 - The [initial GitHub quality workflow](https://github.com/JustAppTools/hospitalscope/actions/runs/48206877359) passed. The initial Dependabot npm update attempted an unsupported TypeScript major update. The update rules now follow the verified TypeScript ESLint peer range and the Node 24 runtime. See [GitHub Actions](https://github.com/JustAppTools/hospitalscope/actions) for follow-up runs.
 
+## December 8, 2026 · Phase 2A
+
+- Fetched `origin/main` and confirmed the documented Phase 1 baseline at `f67809e33781743d1398d1427b3c106e28513c78`. Reviewed three open Dependabot Action update proposals. Created `feat/phase-2a-hospital-data-pipeline`.
+- Executed the baseline suite before implementing the pipeline. All 42 unit, 4 integration, and 9 Chromium tests passed, as did formatting, linting, TypeScript, and the production build.
+- Pinned and verified the Q3 2026 CMS POS and November 12, 2026 Care Compare CSVs and their referenced dictionaries. Generated 1,600 Texas POS provider observations and 468 exact CCN links locally. Eighty-three matches contained at least one comparable difference, including 24 address differences flagged for identity review. All normalized observations lack input coordinates. [Quality report](DATA_QUALITY.md)
+- Verified the existence and structure of the HHSC directory workbook and inspected the DSHS survey inventory listing. The HHSC workbook has repeated license numbers and CCNs with unresolved campus identity. State records and row-level federal data stay outside the repository and the browser application. [Data sources and terms](DATA_SOURCES.md)
+- Added a Python pipeline with no runtime packages, a digest-pinned Python 3.14.11 CI job, and fixture-based unit and integration coverage. The application code and synthetic fixtures remain on the Phase 1 architecture. [Pipeline guide](DATA_PIPELINE.md)
+- Local Python verification passed 21 tests, Ruff linting, and formatting. Two separately acquired federal inputs and an offline rebuild led to the same snapshot hash, `d2f559a4bcfc35b71e1b61cedec1127fca83e426e0aa73d244d766aebb99076a`. Production and full npm audits reported zero vulnerabilities, and PyPI and OSV returned no Ruff advisory records.
+
 ## Next phase
 
-Start by downloading a pinned CMS POS release and identifying a licensure snapshot from HHSC or a documented DSHS release. Confirm redistributable fields, source versions, and campus and license identity. Build a reproducible reconciliation and geocoding QA pipeline before adding observed facility records to the interface. See the [data source assessment](DATA_SOURCES.md) and [roadmap](ROADMAP.md).
+Phase 2B starts with confirmation of HHSC derived-redistribution terms, licensure and multi-campus reconciliation, and a small versioned geocoding pilot with independent evidence checks. Validate facility classes and service eligibility before planning Phase 2C application integration. See the [roadmap](ROADMAP.md).

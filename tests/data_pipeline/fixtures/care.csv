@@ -1,0 +1,8 @@
+Facility ID,Facility Name,Address,City/Town,State,ZIP Code,County/Parish,Hospital Type,Hospital Ownership,Emergency Services
+001234,Fixture Alpha Alternate,101 Synthetic Way,Testville,TX,70001,Test County,Rural Emergency Hospital,Proprietary,No
+450002,Fixture Beta Hospital,200 Synthetic Way,Testville,TX,70001,Test County,Critical Access Hospitals,Government - State,Yes
+450004,Fixture Delta Hospital,400 Synthetic Way,Testville,TX,70001,Test County,Acute Care Hospitals,Physician,Not Available
+450006,Fixture Zeta Hospital,600 Synthetic Way,Testville,TX,70001,Test County,Acute Care Hospitals,Department of Defense,Yes
+450006,Fixture Zeta North,610 Synthetic Way,Testville,TX,70001,Test County,Acute Care Hospitals,Department of Defense,Yes
+450099,Fixture Unlinked Hospital,900 Synthetic Way,Testville,TX,70001,Test County,Acute Care - Veterans Administration,Veterans Health Administration,Yes
+370032,Fixture Out-of-State Hospital,310 Synthetic Way,Testville,OK,70001,Test County,Acute Care Hospitals,Proprietary,Yes
