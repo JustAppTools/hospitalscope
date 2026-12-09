@@ -1,0 +1,34 @@
+# Phase 1 methodology
+
+## Inputs and assumptions
+
+One fictional weighted point represents each synthetic population location. Hospitals and population points have latitude and longitude in decimal degrees. Only facilities with the explicit `available` status are eligible. Each eligibility decision applies to the network as a whole at every point. A closure removes one available facility, with all other statuses, coordinates, and populations held fixed. Geographic assignment ignores bed counts and clinical service coverage.
+
+## Distance and assignment
+
+The model uses Haversine great-circle distance, an approximation to straight-line surface distance on a spherical Earth. With latitudes φ and longitudes λ in radians, normalize Δλ to the shortest longitude difference. Use `a = sin²(Δφ/2) + cos(φ₁) cos(φ₂) sin²(Δλ/2)` and `d = 2R asin(√a)`, where the argument `a` is clamped to [0, 1] for floating-point stability and `R = 6371.0088 km` is the mean Earth radius. The interface uses international miles with `1 mi = 1.609344 km`. Units and thresholds are evaluated before display rounding.
+
+For each point, compute distances to eligible facilities and find the minimum. Choose the lexicographically smallest facility ID whose distance is within `10⁻⁹ km` of that minimum, and report its calculated distance. This deterministic tolerance handles floating-point ties. A point with no eligible facility has an explicit unassigned result. Missing or invalid coordinates fail validation rather than fabricating an assignment.
+
+## Metrics
+
+For a network, the mean distance is `Σ(pᵢ × dᵢ) / Σpᵢ` over points with a finite distance, where `pᵢ` is the synthetic resident count. A zero denominator yields an unavailable mean. Zero-population points can have assignments and outcomes, with zero contribution to totals and means.
+
+| Measure                             | Definition                                                                                                                                                                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reachable and unreachable residents | Sum of point populations with and without an eligible assignment. These counts always add up to the network population.                                                                                                                                           |
+| Beyond threshold                    | Assigned residents with distance strictly greater than the user-entered threshold. Unassigned residents are reported separately. The default threshold is 50 mi and is illustrative.                                                                              |
+| Mean change                         | Scenario mean minus baseline mean, shown only if both means exist and their reachable populations match. Under a single-facility removal this ensures the same positive population is represented. Differences at or below the tie tolerance are treated as zero. |
+| Percentage change                   | Mean change divided by a positive baseline mean, multiplied by 100. A zero or unavailable baseline mean yields an unavailable percentage.                                                                                                                         |
+| Increased distance                  | Residents whose point remains assigned and whose distance increases by more than the tie tolerance.                                                                                                                                                               |
+| Newly without an alternative        | Residents assigned at baseline whose point becomes unassigned after the closure.                                                                                                                                                                                  |
+| Affected point                      | A point with greater finite distance, a different tied assignment, or a lost assignment. Already unassigned points remain unchanged.                                                                                                                              |
+| Assigned residents per facility     | Sum of resident weights assigned by proximity at baseline or in the hypothetical scenario. It represents modeled geographic assignment.                                                                                                                           |
+
+The UI rounds displayed distances to one decimal place. Dashed map lines connect each population point to its current nearest eligible facility. County boundaries and map labels are visual context.
+
+## Validation and reproduction
+
+Use the versioned fixture in `src/data/synthetic-texas.json`, the configuration and units above, and `npm run test:unit` and `npm run test:integration`. Tests compare independent meridian and equatorial arcs and a spherical cosine result, then verify tie cases, the denominator, assignment totals, and the invariant that removing a candidate cannot improve the true minimum. Browser tests verify that the displayed scenario responds to inputs and resets.
+
+Empirical validation would require a versioned, geocoded facility network, independent routing and historical evidence, and a prespecified comparison of errors and source biases. See [limitations](LIMITATIONS.md) for modeling constraints.

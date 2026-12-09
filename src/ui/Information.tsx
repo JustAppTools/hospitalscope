@@ -1,0 +1,192 @@
+import {
+  ArrowRight,
+  BookOpen,
+  Building2,
+  Database,
+  FlaskConical,
+  Waypoints,
+} from "lucide-react";
+
+const repository = "https://github.com/JustAppTools/hospitalscope";
+const docs = `${repository}/blob/main/docs`;
+
+const planned = [
+  [
+    "Verified hospital inventory",
+    "Cross-reference Texas facility records and CMS data with source-specific identifiers and documented geocoding quality.",
+  ],
+  [
+    "Population and network accessibility",
+    "Evaluate Census population estimates, road-network distance, and travel time with explicit uncertainty.",
+  ],
+  [
+    "Capacity, equity, and historical analysis",
+    "Study capacity and community impact using validated source definitions and documented closure events.",
+  ],
+];
+
+export function Information({
+  page,
+}: {
+  page: "overview" | "data-sources" | "methodology" | "about";
+}) {
+  switch (page) {
+    case "overview":
+      return (
+        <div className="info-stack">
+          <section className="panel info-section">
+            <h2>Explore the Texas prototype</h2>
+            <p>
+              HospitalScope helps researchers, hospital administrators, and
+              policymakers examine how changes to a hospital network could alter
+              geographic coverage.
+            </p>
+            <div className="info-options">
+              <a href="#hospital-explorer">
+                <Building2 size={23} />
+                <strong>Hospital Explorer</strong>
+                <span>
+                  Browse synthetic facilities and inspect their network status.
+                </span>
+                <ArrowRight size={17} />
+              </a>
+              <a href="#impact-simulator">
+                <Waypoints size={23} />
+                <strong>Impact Simulator</strong>
+                <span>
+                  Model a closure and compare straight-line distances across
+                  population locations.
+                </span>
+                <ArrowRight size={17} />
+              </a>
+            </div>
+          </section>
+          <section className="panel info-section">
+            <h2>Planned research and features</h2>
+            <ul className="info-list">
+              {planned.map(([title, description]) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+            <a className="text-link" href={`${docs}/ROADMAP.md`}>
+              Development roadmap <ArrowRight size={16} />
+            </a>
+          </section>
+        </div>
+      );
+    case "data-sources":
+      return (
+        <div className="info-stack">
+          <section className="panel info-section">
+            <h2>
+              <FlaskConical size={21} /> Synthetic Texas network
+            </h2>
+            <p>
+              HospitalScope authored the fictional facilities and population
+              points. The sample has no reporting period and its coordinates
+              represent illustrative positions within Texas. The synthetic
+              dataset is version 1.0.0 and is released under MIT.
+            </p>
+            <p>
+              Texas and surrounding state boundaries come from the U.S. Census
+              Bureau’s 2024 Cartographic Boundary Files. They provide display
+              context at a 1:20 million scale.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+            >
+              Census Bureau boundary source <ArrowRight size={16} />
+            </a>
+          </section>
+          <section className="panel info-section">
+            <h2>
+              <Database size={21} /> Public datasets under review
+            </h2>
+            <p>
+              Phase 2 will compare federal CMS facility files with Texas
+              licensure and hospital survey records. The research inventory also
+              covers Census, HRSA, CDC, USDA, road networks, and historical
+              closure records.
+            </p>
+            <a className="text-link" href={`${docs}/DATA_SOURCES.md`}>
+              Read the data source assessment <ArrowRight size={16} />
+            </a>
+          </section>
+        </div>
+      );
+    case "methodology":
+      return (
+        <div className="info-stack">
+          <section className="panel info-section">
+            <h2>
+              <BookOpen size={21} /> How a closure is modeled
+            </h2>
+            <ol className="info-list">
+              <li>
+                <strong>Establish the baseline.</strong>
+                <p>
+                  Assign each synthetic population point to the nearest
+                  available facility by Haversine great-circle distance. A
+                  stable facility identifier resolves ties.
+                </p>
+              </li>
+              <li>
+                <strong>Apply the hypothetical closure.</strong>
+                <p>
+                  Remove one available facility and assign each point again
+                  using the same rules. All other facility statuses and
+                  population values stay fixed.
+                </p>
+              </li>
+              <li>
+                <strong>Compare changes.</strong>
+                <p>
+                  Count residents with a greater finite distance and report
+                  residents who lose their only eligible facility separately.
+                  Distance means weight every assigned location by its
+                  population.
+                </p>
+              </li>
+            </ol>
+          </section>
+          <section className="panel info-section">
+            <h2>Interpretation and limits</h2>
+            <p>
+              Map lines show geographic assignments. Roads, driving time,
+              service availability, capacity, patient behavior, and facilities
+              across state borders are outside this model. A mean is unavailable
+              when nobody is reachable. Changes in means are reported only when
+              their reachable populations match.
+            </p>
+            <a className="text-link" href={`${docs}/METHODOLOGY.md`}>
+              Read the full methodology <ArrowRight size={16} />
+            </a>
+          </section>
+        </div>
+      );
+    case "about":
+      return (
+        <section className="panel info-section">
+          <h2>Hospital Access &amp; Resilience Intelligence</h2>
+          <p>
+            HospitalScope is a free, open-source project for geospatial
+            healthcare infrastructure research. Its goal is to make reproducible
+            analysis more accessible to planners, researchers, educators, and
+            community organizations.
+          </p>
+          <p>
+            Phase 1 demonstrates the workflow using a fictional Texas network.
+            Use it to explore the model and its assumptions. The prototype has
+            yet to be validated for institutional or operational decisions.
+          </p>
+          <a className="text-link" href={repository}>
+            View the MIT-licensed project on GitHub <ArrowRight size={16} />
+          </a>
+        </section>
+      );
+  }
+}

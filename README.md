@@ -1,0 +1,50 @@
+# HospitalScope
+
+**Hospital Access & Resilience Intelligence**
+
+HospitalScope is a free, open-source geospatial platform for exploring how changes in healthcare infrastructure could affect geographic access. Hospital administrators, policymakers, public health researchers, emergency preparedness teams, and students often need specialized GIS skills and extensive data preparation to answer these questions. HospitalScope aims to make the underlying workflows reproducible and easier to use.
+
+## Phase 1 · Texas prototype
+
+- Explore 15 fictional hospitals on an interactive Texas map. Search by name or region and filter by classification or availability.
+- Close one available facility in a hypothetical scenario. Compare baseline and scenario distances, threshold counts, coverage, and geographic assignments for 32 fictional population locations.
+- Inspect facility details, toggle assignment lines, review the comparison tables, reset the scenario, and read the source and methodology disclosures.
+- Use the application in a browser with a keyboard or at narrow viewport widths. Geographic context, fonts, fixtures, and computations are provided by the static application.
+
+Synthetic records describe a fictional network. Calculated distances are spherical straight-line distances. The model provides no travel times, clinical recommendations, utilization predictions, capacity estimates, or empirical estimates of access. It has yet to be externally validated. See [methodology](docs/METHODOLOGY.md) and [limitations](docs/LIMITATIONS.md).
+
+The next phase is a verified Texas hospital inventory. Census population analysis, road routing, capacity sensitivity, financial and equity analysis, historical validation, and nationwide coverage are planned. See the [roadmap](docs/ROADMAP.md).
+
+## Run locally
+
+Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. The default entry is Impact Simulator. Use the sidebar to switch views.
+
+## Test and build
+
+```sh
+npm run format:check
+npm run lint
+npm run typecheck
+npm run test:unit
+npm run test:integration
+npm run build
+npx playwright install chromium
+npm run test:browser
+npm audit --omit=dev --audit-level=moderate
+npm audit --audit-level=moderate
+```
+
+Use `npx playwright install --with-deps chromium` when Linux system browser dependencies are needed. Browser tests use the existing production build. Run `npm run preview` to inspect it locally. The static files are in `dist/`. Run `npm test` to execute the unit and integration suites together.
+
+## Architecture and contributions
+
+The static application is built with React, strict TypeScript, Vite, and Tailwind CSS. Leaflet displays bundled Census boundary GeoJSON and synthetic points. Dataset validation and provenance sit between the fixtures and an independently tested geographic and simulation engine. There is no server-side application, database, registration, tracking, or external basemap dependency. See [architecture](docs/ARCHITECTURE.md), [data sources](docs/DATA_SOURCES.md), and the [data dictionary](docs/DATA_DICTIONARY.md).
+
+See [Contributing](CONTRIBUTING.md) for the development workflow and [Security](SECURITY.md) for vulnerability reporting. Code and synthetic fixtures are available under the [MIT license](LICENSE). Census-derived boundary files have their own provenance and source attribution.

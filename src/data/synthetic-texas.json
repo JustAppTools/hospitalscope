@@ -1,0 +1,536 @@
+{
+  "metadata": {
+    "id": "synthetic-texas",
+    "version": "1.0.0",
+    "source": {
+      "organization": "HospitalScope",
+      "name": "Synthetic Texas hospital and population network",
+      "url": "https://github.com/JustAppTools/hospitalscope"
+    },
+    "retrievedOn": null,
+    "reportingPeriod": null,
+    "geographicCoverage": "Texas demonstration extent",
+    "geographicResolution": "Facility and representative population points",
+    "license": "MIT",
+    "classification": "synthetic",
+    "limitations": [
+      "All facility names, point locations, populations and bed counts are fictional.",
+      "The sample is illustrative and does not estimate Texas population or facility coverage."
+    ]
+  },
+  "facilities": [
+    {
+      "id": "bluebonnet-crossing",
+      "name": "Bluebonnet Crossing Hospital",
+      "area": "Central Texas",
+      "coordinates": {
+        "latitude": 31.37,
+        "longitude": -97.72
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 124
+      }
+    },
+    {
+      "id": "mesawind-ridge",
+      "name": "Mesawind Ridge Hospital",
+      "area": "Far West Texas",
+      "coordinates": {
+        "latitude": 31.61,
+        "longitude": -106.04
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 178
+      }
+    },
+    {
+      "id": "copper-mesa",
+      "name": "Copper Mesa Community Hospital",
+      "area": "Texas Panhandle",
+      "coordinates": {
+        "latitude": 35.11,
+        "longitude": -101.36
+      },
+      "classification": "critical-access",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 23
+      }
+    },
+    {
+      "id": "prairieglass",
+      "name": "Prairieglass Regional Hospital",
+      "area": "South Plains",
+      "coordinates": {
+        "latitude": 33.37,
+        "longitude": -101.43
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 96
+      }
+    },
+    {
+      "id": "juniper-plateau",
+      "name": "Juniper Plateau Hospital",
+      "area": "Permian Basin",
+      "coordinates": {
+        "latitude": 31.86,
+        "longitude": -102.38
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 114
+      }
+    },
+    {
+      "id": "redstone-draw",
+      "name": "Redstone Draw Hospital",
+      "area": "Big Country",
+      "coordinates": {
+        "latitude": 32.66,
+        "longitude": -99.63
+      },
+      "classification": "critical-access",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 20
+      }
+    },
+    {
+      "id": "silverfork",
+      "name": "Silverfork Regional Hospital",
+      "area": "North Texas",
+      "coordinates": {
+        "latitude": 32.92,
+        "longitude": -96.65
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 216
+      }
+    },
+    {
+      "id": "pinewake",
+      "name": "Pinewake Community Hospital",
+      "area": "East Texas",
+      "coordinates": {
+        "latitude": 32.59,
+        "longitude": -94.89
+      },
+      "classification": "critical-access",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 19
+      }
+    },
+    {
+      "id": "cedar-veil",
+      "name": "Cedar Veil Hospital",
+      "area": "Piney Woods",
+      "coordinates": {
+        "latitude": 30.98,
+        "longitude": -94.58
+      },
+      "classification": "critical-access",
+      "status": "unavailable",
+      "licensedBeds": {
+        "kind": "unavailable"
+      }
+    },
+    {
+      "id": "bramble-falls",
+      "name": "Bramble Falls Hospital",
+      "area": "Hill Country",
+      "coordinates": {
+        "latitude": 30.44,
+        "longitude": -98.07
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 105
+      }
+    },
+    {
+      "id": "saltmarsh",
+      "name": "Saltmarsh Regional Hospital",
+      "area": "Upper Gulf Coast",
+      "coordinates": {
+        "latitude": 29.69,
+        "longitude": -95.48
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 204
+      }
+    },
+    {
+      "id": "amber-dunes",
+      "name": "Amber Dunes Specialty Hospital",
+      "area": "Coastal Bend",
+      "coordinates": {
+        "latitude": 27.86,
+        "longitude": -97.62
+      },
+      "classification": "specialty",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 62
+      }
+    },
+    {
+      "id": "paloma-reach",
+      "name": "Paloma Reach Hospital",
+      "area": "South Texas",
+      "coordinates": {
+        "latitude": 26.48,
+        "longitude": -98.28
+      },
+      "classification": "acute-care",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 136
+      }
+    },
+    {
+      "id": "canyon-brook",
+      "name": "Canyon Brook Community Hospital",
+      "area": "Border Region",
+      "coordinates": {
+        "latitude": 29.65,
+        "longitude": -100.68
+      },
+      "classification": "critical-access",
+      "status": "available",
+      "licensedBeds": {
+        "kind": "known",
+        "value": 25
+      }
+    },
+    {
+      "id": "sunmesh-basin",
+      "name": "Sunmesh Basin Hospital",
+      "area": "Trans-Pecos",
+      "coordinates": {
+        "latitude": 30.14,
+        "longitude": -103.59
+      },
+      "classification": "critical-access",
+      "status": "unknown",
+      "licensedBeds": {
+        "kind": "unknown"
+      }
+    }
+  ],
+  "populationUnits": [
+    {
+      "id": "cinder-mesa",
+      "name": "Cinder Mesa",
+      "coordinates": {
+        "latitude": 31.26,
+        "longitude": -105.54
+      },
+      "population": 8300
+    },
+    {
+      "id": "velvet-draw",
+      "name": "Velvet Draw",
+      "coordinates": {
+        "latitude": 30.47,
+        "longitude": -104.97
+      },
+      "population": 4100
+    },
+    {
+      "id": "windglass",
+      "name": "Windglass",
+      "coordinates": {
+        "latitude": 34.79,
+        "longitude": -102.32
+      },
+      "population": 6100
+    },
+    {
+      "id": "north-ochre",
+      "name": "North Ochre",
+      "coordinates": {
+        "latitude": 35.59,
+        "longitude": -100.56
+      },
+      "population": 3900
+    },
+    {
+      "id": "sable-field",
+      "name": "Sable Field",
+      "coordinates": {
+        "latitude": 33.86,
+        "longitude": -101.92
+      },
+      "population": 13400
+    },
+    {
+      "id": "plum-mesa",
+      "name": "Plum Mesa",
+      "coordinates": {
+        "latitude": 32.92,
+        "longitude": -102.04
+      },
+      "population": 7200
+    },
+    {
+      "id": "sundial-flats",
+      "name": "Sundial Flats",
+      "coordinates": {
+        "latitude": 31.06,
+        "longitude": -104.05
+      },
+      "population": 4400
+    },
+    {
+      "id": "russet-well",
+      "name": "Russet Well",
+      "coordinates": {
+        "latitude": 31.49,
+        "longitude": -101.85
+      },
+      "population": 9700
+    },
+    {
+      "id": "harvest-saddle",
+      "name": "Harvest Saddle",
+      "coordinates": {
+        "latitude": 32.27,
+        "longitude": -100.16
+      },
+      "population": 10400
+    },
+    {
+      "id": "springglass",
+      "name": "Springglass",
+      "coordinates": {
+        "latitude": 33.52,
+        "longitude": -99.32
+      },
+      "population": 4500
+    },
+    {
+      "id": "reedbank",
+      "name": "Reedbank",
+      "coordinates": {
+        "latitude": 33.3,
+        "longitude": -96.08
+      },
+      "population": 18300
+    },
+    {
+      "id": "fairwind",
+      "name": "Fairwind",
+      "coordinates": {
+        "latitude": 32.57,
+        "longitude": -97.23
+      },
+      "population": 21600
+    },
+    {
+      "id": "primrose-ridge",
+      "name": "Primrose Ridge",
+      "coordinates": {
+        "latitude": 31.82,
+        "longitude": -97.84
+      },
+      "population": 11500
+    },
+    {
+      "id": "east-briar",
+      "name": "East Briar",
+      "coordinates": {
+        "latitude": 31.54,
+        "longitude": -96.96
+      },
+      "population": 16200
+    },
+    {
+      "id": "lark-crossing",
+      "name": "Lark Crossing",
+      "coordinates": {
+        "latitude": 31.15,
+        "longitude": -97.25
+      },
+      "population": 14500
+    },
+    {
+      "id": "alder-prairie",
+      "name": "Alder Prairie",
+      "coordinates": {
+        "latitude": 31.63,
+        "longitude": -98.24
+      },
+      "population": 5800
+    },
+    {
+      "id": "willow-bend",
+      "name": "Willow Bend",
+      "coordinates": {
+        "latitude": 31.08,
+        "longitude": -98.06
+      },
+      "population": 8300
+    },
+    {
+      "id": "moonrise",
+      "name": "Moonrise",
+      "coordinates": {
+        "latitude": 32.99,
+        "longitude": -95.1
+      },
+      "population": 10300
+    },
+    {
+      "id": "crane-meadow",
+      "name": "Crane Meadow",
+      "coordinates": {
+        "latitude": 31.89,
+        "longitude": -94.64
+      },
+      "population": 8700
+    },
+    {
+      "id": "pale-pines",
+      "name": "Pale Pines",
+      "coordinates": {
+        "latitude": 30.87,
+        "longitude": -94.18
+      },
+      "population": 5200
+    },
+    {
+      "id": "elder-prairie",
+      "name": "Elder Prairie",
+      "coordinates": {
+        "latitude": 30.28,
+        "longitude": -96.78
+      },
+      "population": 14400
+    },
+    {
+      "id": "sunlace",
+      "name": "Sunlace",
+      "coordinates": {
+        "latitude": 29.84,
+        "longitude": -98.41
+      },
+      "population": 19900
+    },
+    {
+      "id": "foxbrush",
+      "name": "Foxbrush",
+      "coordinates": {
+        "latitude": 29.88,
+        "longitude": -99.57
+      },
+      "population": 6200
+    },
+    {
+      "id": "arroyo-slate",
+      "name": "Arroyo Slate",
+      "coordinates": {
+        "latitude": 28.97,
+        "longitude": -100.17
+      },
+      "population": 4100
+    },
+    {
+      "id": "mistwater",
+      "name": "Mistwater",
+      "coordinates": {
+        "latitude": 30.09,
+        "longitude": -95.71
+      },
+      "population": 19800
+    },
+    {
+      "id": "lantern-bay",
+      "name": "Lantern Bay",
+      "coordinates": {
+        "latitude": 29.41,
+        "longitude": -95.24
+      },
+      "population": 17100
+    },
+    {
+      "id": "egret-reach",
+      "name": "Egret Reach",
+      "coordinates": {
+        "latitude": 28.67,
+        "longitude": -96.42
+      },
+      "population": 8400
+    },
+    {
+      "id": "brassgrass",
+      "name": "Brassgrass",
+      "coordinates": {
+        "latitude": 28.39,
+        "longitude": -98.1
+      },
+      "population": 8700
+    },
+    {
+      "id": "pelican-ridge",
+      "name": "Pelican Ridge",
+      "coordinates": {
+        "latitude": 27.35,
+        "longitude": -97.77
+      },
+      "population": 10400
+    },
+    {
+      "id": "citrus-bank",
+      "name": "Citrus Bank",
+      "coordinates": {
+        "latitude": 26.23,
+        "longitude": -97.82
+      },
+      "population": 23100
+    },
+    {
+      "id": "sage-drift",
+      "name": "Sage Drift",
+      "coordinates": {
+        "latitude": 27.53,
+        "longitude": -99.13
+      },
+      "population": 11400
+    },
+    {
+      "id": "amber-creek",
+      "name": "Amber Creek",
+      "coordinates": {
+        "latitude": 29.15,
+        "longitude": -97.31
+      },
+      "population": 6600
+    }
+  ]
+}

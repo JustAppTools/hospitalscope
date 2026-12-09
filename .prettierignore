@@ -1,0 +1,6 @@
+package-lock.json
+public/geography/*.geojson
+dist/
+coverage/
+playwright-report/
+test-results/
