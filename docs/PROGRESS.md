@@ -17,7 +17,7 @@ Current phase is **Phase 1 · Foundation and functional prototype**.
 - Reviewed the baseline and applied map in Chromium, used keyboard pan and reset, checked the rendered layout on desktop and mobile, and confirmed no page-wide horizontal scrolling at 320, 390, or 768 CSS pixels.
 - The default Bluebonnet Crossing Hospital scenario moved weighted mean distance from 48.2 mi to 55.5 mi and increased finite distance for 56,300 synthetic residents. All 342,500 residents retained an eligible facility somewhere in the modeled network.
 - npm reported zero known vulnerabilities in both the production-only audit and the complete locked tree. The optional Census conversion tool is outside that tree and has a separately documented transitive warning.
-- See [GitHub Actions](https://github.com/JustAppTools/hospitalscope/actions) for checks associated with published commits. Phase 1 has no public deployment.
+- The [initial GitHub quality workflow](https://github.com/JustAppTools/hospitalscope/actions/runs/48206877359) passed. The initial Dependabot npm update attempted an unsupported TypeScript major update. The update rules now follow the verified TypeScript ESLint peer range and the Node 24 runtime. See [GitHub Actions](https://github.com/JustAppTools/hospitalscope/actions) for follow-up runs.
 
 ## Next phase
 

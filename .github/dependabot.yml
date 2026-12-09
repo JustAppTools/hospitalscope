@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    ignore:
+      # Match the pinned Node.js runtime major.
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
+      # Review compiler upgrades alongside the TypeScript ESLint peer range.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
