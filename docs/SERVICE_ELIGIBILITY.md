@@ -1,5 +1,7 @@
 # Service eligibility
 
+Phase 2B.1 introduces a separate publication path for dated provider observations. Directory inclusion alone supplies no campus, operating, service or geography approval. [Publication levels](PUBLICATION_READINESS.md)
+
 Phase 2B evaluates general acute inpatient and emergency hospital accessibility as separate services. Dated source claims can be positive, negative, unknown or conflicting. The resulting eligibility determination applies to the campus and target population for each service. Verified campus identity, independently supported geography and separately dated evidence of current operation are required for eligibility. All automated operational assessments in this release are unverified. A CMS listing, program participation and a reported state license term support distinct regulatory findings.
 
 | Source evidence                                                                                         | General acute inpatient                                                             | General emergency                                                             |

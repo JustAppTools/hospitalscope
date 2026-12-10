@@ -1,5 +1,7 @@
 # Phase 2A Texas inventory findings
 
+Phase 2B.1 produced 2,070 publishable federal provider observations from 1,602 distinct CMS IDs. The separate 48-address holdout yielded 24 Census screen passes and four local OSM recovery leads. The location and service release levels remain empty under the frozen methodology. [Geographic recovery](GEOGRAPHIC_RECOVERY.md) · [Publication readiness](PUBLICATION_READINESS.md)
+
 Computed from the pinned CMS QIES Q3 2026 POS and Care Compare November 12, 2026 releases. The pipeline verified both complete files and produced the results below. Rows represent preliminary provider observations, and the matching unit is the CMS Certification Number (CCN). Physical campus verification is pending. Full reports and row-level evidence stay in the ignored local data workspace. [Reproduction instructions](DATA_PIPELINE.md)
 
 | Measure                                                                       |                                                                 Observed result |

@@ -78,3 +78,27 @@ For a new workspace, run the Phase 2A `acquire` step before `build`. The Phase 2
 | `normalized/snapshot-*/`            | Candidate, resolved, unresolved and federal-only views, observations and history, eligibility and publication records, geographic QA, decision ledger, registry, provenance and aggregate reports. |
 
 See [data dictionary](DATA_DICTIONARY.md) for each output. The public review projection stays in the local workspace and was empty in the executed run. The static build reads its existing synthetic files and public Census display geography.
+
+## Reproduce Phase 2B.1
+
+Use Python 3.14.11 and Node 24.15.0. The directory only needs the pinned Phase 2A CMS CSVs. Add `python -m data_pipeline acquire` before these commands if the federal raw workspace is empty.
+
+```sh
+python -m data_pipeline.phase2b1 directory
+python -m data_pipeline.phase2b1 verify-directory .hospital-data/geographic-recovery/directory/snapshot-a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145/provider_directory.json
+```
+
+For geographic evaluation, retain the verified Phase 2A snapshot, the Phase 2B plan, its research snapshot, and the previously pinned TIGER and Gazetteer files. Fetch the exact dated Texas PBF from the [source lock](../data_pipeline/phase2b1/pins.json) into `.hospital-data/geographic-recovery/inputs/texas-261208.osm.pbf`. Retain the bytes locally because the public archive can rotate. If the large transfer resets, resume with a range-capable download, then verify against the pinned SHA-256. Install the optional extractor only when building the ODbL file from PBF. Its exact output can otherwise be reused without the optional packages.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-osm-extract.txt
+python -m data_pipeline.phase2b1 acquire-hifld
+python -m data_pipeline.phase2b1 acquire-usgs
+python -m data_pipeline.phase2b1 extract-osm
+python -m data_pipeline.phase2b1 prepare
+python -m data_pipeline.phase2b1 run --pilot-plan snapshot-2eb227f135fa540e6a025b5cc53807351be8d38b9cdbb3a2e308f01cfdce6583
+```
+
+Run `run --online --pilot-plan <prepared-snapshot>` if there are no verified local Census receipts. The offline command reads exact request and response bytes with their original receipt. Retain the authority evidence locally and use `--reviewed-sites` only for adjudicated entries. Each entry is indexed by candidate key, with separate `premises` and optional `operation` evidence. The review requires the same address and provider details, dated records with source URLs, independently documented premises coordinates and a separate operating status assessment. Reported results did not use a reviewed-sites file. [Independent requirements](PUBLICATION_READINESS.md)
+
+The standalone directory snapshot is `a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145`. The completed geographic run wrote `337e2e22f9ff26121d244f8cb24aea779e21e1d8441a9bab8f1a09dc713993a0` under `research/` and the candidate release bundle `5b0ad65a81c698d91827f40ccc1e61b7e4d49473618f005a83ead5bd7c144a9c` under `public-candidates/`. All are local to the ignored workspace. [Schema and scope](PUBLICATION_READINESS.md)
