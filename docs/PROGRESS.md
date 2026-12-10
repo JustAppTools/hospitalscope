@@ -1,6 +1,6 @@
 # Progress
 
-Current development phase is **Phase 2A · Public hospital data acquisition and preliminary inventory**. The browser application remains on the Phase 1 synthetic prototype.
+Current development phase is **Phase 2B · Facility reconciliation and geographic validation**. The browser application remains on the Phase 1 synthetic prototype.
 
 ## December 8, 2026
 
@@ -35,7 +35,16 @@ Current development phase is **Phase 2A · Public hospital data acquisition and 
 - Independently verified the pinned CSV hashes, 1,600 Texas POS observations, 468 unique exact CCN links, all POS subtype totals, and the 663 active codes, 936 termination codes, and one conflicting code/date. Rebuilt the same `d2f559a4bcfc35b71e1b61cedec1127fca83e426e0aa73d244d766aebb99076a` snapshot.
 - Passed 23 Python tests, 42 application unit tests, 4 integration tests, and 9 Chromium tests. Ruff, Prettier, ESLint, strict TypeScript, and the production build passed. Both npm audits reported zero known vulnerabilities, and PyPI and OSV returned zero Ruff advisories.
 
-## Phase 2B implementation plan
+## December 9, 2026 · Phase 2B execution
+
+- Confirmed PR #5 at `9b956a2c1cc42fe3239439e5bef0f9cd928090ab` with both checks passing and no blocking reviews, comments or conflicts. Merged at `b68d426b88b466f682761a0c0e7e55aa56a29dbc`, synchronized `main`, and verified both post-merge jobs. Branched `feat/phase-2b-facility-reconciliation-geocoding` from the merge. [PR #5](https://github.com/JustAppTools/hospitalscope/pull/5) · [Post-merge checks](https://github.com/JustAppTools/hospitalscope/actions/runs/48445555642)
+- Rebuilt and verified the unchanged Phase 2A snapshot `d2f559a4bcfc35b71e1b61cedec1127fca83e426e0aa73d244d766aebb99076a`. Pinned November 16 HHSC, July 2024 DSHS references and 2026 Census geography, and documented terms for local-only Texas evidence. [Sources](DATA_SOURCES.md)
+- Reconciled the full source corpus locally. The mixed inventory has 950 address groups, nine corroborated campus identities and 941 groups with unresolved identity. The federal-only comparison has 643 groups. Traced 82 distinct Phase 2A review records including the two Care Compare records missing from POS. [Identity results](DATA_QUALITY.md#phase-2b-results)
+- Executed a 49-address Census pilot. It returned 42 matches and 23 spatial screen passes, with 17 DSHS comparison pairs and a 5,617.87 m nearest-rank P95 disagreement. Documented one independently reviewed case per stratum. The pipeline held expansion and produced zero eligible service or public rows. [Geocoding](GEOCODING.md)
+- Reproduced the same Phase 2B snapshot `89f91f40a2f1ad3fb7d51d512c0723bc9c3408ee3e75db94ab65897989459c7e` twice from saved inputs and the captured Census response. Passed 43 Python tests, 42 application unit tests, four integration tests and nine Chromium tests. Ruff format and lint, ESLint, strict TypeScript, the static build and both npm audits passed. Both audits found zero vulnerabilities. [Pipeline guide](DATA_PIPELINE.md#reproduce-phase-2b)
+- Phase 2C should start with an approved Explorer inventory that includes independent geography, dated operating and service evidence, provenance and coverage gaps. State-derived publication and a statewide observed accessibility model remain gated by source terms and scientific evidence. [Roadmap](ROADMAP.md)
+
+## Original Phase 2B implementation plan
 
 1. **Confirm integration and source terms.** Fetch `main`, confirm it contains Phase 2A, and create `feat/phase-2b-facility-reconciliation-geocoding` from the integrated revision. Verify the HHSC workbook pin, authoritative rules on multiple locations, and permissions for transformed publication. Keep HHSC-derived records local pending clarification and check publication eligibility against the provenance of each row. [HHSC licensing](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/hospitals-general-hospitals) · [HHSC reuse terms](https://www.hhs.texas.gov/policies-practices-privacy)
 2. **Reconcile dated evidence.** Model providers, licenses, campuses, observations, services, and historical events independently. Keep a decision ledger and issue persistent campus IDs only after corroborating the physical site. Begin with the 24 address-related identities, 58 address flags, and two unmatched Texas Care Compare observations. Preserve all 1,600 POS records. Interpret the 936 termination codes as program evidence and verify any claimed closure, relocation, or conversion independently.

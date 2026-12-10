@@ -24,3 +24,7 @@ Ambulatory surgical centers (POS category 15), freestanding emergency department
 ## Certification evidence
 
 POS code `00` indicates an active provider from the source program's perspective. Codes `01` through `07` report different forms of termination or status change. Where a supported termination code has no usable date, preserve the code and flag the date gap. Code `00` with a termination date is conflicting evidence. Preserve the source date and original code for all cases. The POS certification date refers to initial survey timing under the dictionary definition, and facility licensure is separate. [CMS POS termination and ownership definitions, pp. 28–29](https://data.cms.gov/sites/default/files/2023-07/0ca58d5d-7914-4532-b22d-41741d3e6151/P.QWB.POSQ.OTHER.LAYOUT.MAR23.pdf#page=28)
+
+## Phase 2B use of classifications
+
+Preserve HHSC general and special hospital labels and the hospital's reported term alongside federal category, subtype and separate Care Compare fields. A state label covers licensure classification and supports no specific emergency or inpatient decision by itself. Phase 2B evaluates reported service, campus identity, geography, target population and dated operation independently. [Service eligibility](SERVICE_ELIGIBILITY.md) · [Facility reconciliation](FACILITY_RECONCILIATION.md)

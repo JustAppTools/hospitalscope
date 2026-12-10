@@ -55,3 +55,26 @@ python -m unittest discover -s tests/data_pipeline -v
 ```
 
 Ruff is used only for development. Routine CI uses synthetic fixture CSVs and downloads no government data. To refresh a source, inspect the release download and exact dictionary, document any schema and scope changes, update pins deliberately, and compare quality results before publishing any revised metadata. See [classification](FACILITY_CLASSIFICATION.md), [quality findings](DATA_QUALITY.md), and [source assessment](DATA_SOURCES.md).
+
+## Reproduce Phase 2B
+
+Use pinned Python 3.14.11 and Node 24.15.0. The Phase 2B CLI verifies the Phase 2A snapshot hash and original Care Compare archive independently. Run from the project root. The online step sends the frozen batch of public federal addresses to Census. If an existing cache is present, the CLI uses its verified responses. [Pilot rules](GEOCODING.md)
+
+```sh
+python -m data_pipeline build
+python -m data_pipeline.phase2b acquire
+python -m data_pipeline.phase2b prepare
+python -m data_pipeline.phase2b run --online --pilot-plan snapshot-ca2b6b2a76c6c5575bd66d011921738b97dfa441558d00750ec3555dd7946431
+python -m data_pipeline.phase2b run --pilot-plan snapshot-ca2b6b2a76c6c5575bd66d011921738b97dfa441558d00750ec3555dd7946431
+```
+
+For a new workspace, run the Phase 2A `acquire` step before `build`. The Phase 2B acquisition step checks exact sizes and SHA-256 from [the supplemental lock](../data_pipeline/phase2b/pins.json). A mutable source URL can later deliver a different release. Retain the pinned bytes in the local workspace for exact reproduction and update pins only as part of a deliberate source refresh. Cache responses and receipts travel together for offline reproduction. New Census responses and timestamps can yield a different snapshot even with the same benchmark and vintage. `--workspace <path>` accepts an ignored `.hospital-data` subdirectory or an external workspace. Pass a locally reviewed registry file with `--registry <path>` on refresh. [Registry semantics](FACILITY_RECONCILIATION.md)
+
+| Path under `.hospital-data/campus/` | Contents                                                                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inputs/` and `input-receipts/`     | Checksum-verified HHSC, DSHS and Census source files and receipts for new CLI downloads. The lock keeps the initial verification date.                                                             |
+| `plans/snapshot-*/`                 | Reproducible request manifest, source hashes, selection labels and withheld observations.                                                                                                          |
+| `geocoding/<cache-key>/`            | Exact CSV request and response bytes and URL, date, CRS, benchmark, vintage, row count and digests.                                                                                                |
+| `normalized/snapshot-*/`            | Candidate, resolved, unresolved and federal-only views, observations and history, eligibility and publication records, geographic QA, decision ledger, registry, provenance and aggregate reports. |
+
+See [data dictionary](DATA_DICTIONARY.md) for each output. The public review projection stays in the local workspace and was empty in the executed run. The static build reads its existing synthetic files and public Census display geography.
