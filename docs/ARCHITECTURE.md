@@ -30,3 +30,16 @@ Compatibility was checked against package registry engines and peers, official [
 The analytical input is a validated facility and population-point dataset. Each simulation performs up to two scans over eligible facilities per population point, taking O(P × F) time for P population points and F facilities. Results are recomputed when an applied scenario changes. Map layer controls and draft inputs leave the applied model fixed. The subpath build is suitable for free static hosting. Public deployment is deferred.
 
 For larger domains, benchmark spatial indexing and caching baseline nearest alternatives first. A Web Worker can move computation off the UI thread when latency warrants it. A precomputed accessibility matrix may help with road networks or repeated scenarios. Its provenance, versioning, coverage, storage size, and refresh strategy would need validation before use.
+
+## Phase 2A pipeline boundary
+
+The offline-facing Python 3.14.11 pipeline processes public federal CSVs outside the application. Python's standard library covers decoding, CSV structure, archive-free ingestion, checksums, and reports. The Care Compare HTTPS download uses the existing Node runtime for client compatibility. Ruff is a hash-pinned development tool and the only Python package installed by CI.
+
+| Module                                        | Ownership                                                                                   |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `data_pipeline/sources.json` and `sources.py` | Release pins, source terms, verification, acquisition, and download receipts                |
+| `data_pipeline/records.py`                    | Typed and versioned observation model, input normalization, and output invariants           |
+| `data_pipeline/inventory.py`                  | Texas selection, exact-identifier comparison, unresolved evidence, and data quality metrics |
+| `data_pipeline/output.py` and `__main__.py`   | Requests, ignored workspaces, and deterministic, content-addressed snapshots                |
+
+The clinical and browser models continue using the Phase 1 synthetic dataset. Tailwind scans the application source directory, keeping pipeline code and research documentation outside CSS generation. Future integration will consume a separate reviewed release after site identity, licensing, and geographic quality are validated. See [data pipeline](DATA_PIPELINE.md).

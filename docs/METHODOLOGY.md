@@ -32,3 +32,9 @@ The UI rounds displayed distances to one decimal place. Dashed map lines connect
 Use the versioned fixture in `src/data/synthetic-texas.json`, the configuration and units above, and `npm run test:unit` and `npm run test:integration`. Tests compare independent meridian and equatorial arcs and a spherical cosine result, then verify tie cases, the denominator, assignment totals, and the invariant that removing a candidate cannot improve the true minimum. Browser tests verify that the displayed scenario responds to inputs and resets.
 
 Empirical validation would require a versioned, geocoded facility network, independent routing and historical evidence, and a prespecified comparison of errors and source biases. See [limitations](LIMITATIONS.md) for modeling constraints.
+
+## Phase 2A corpus construction
+
+The standalone data pipeline measures inventory coverage and cross-source agreement. It selects Texas POS category 01 observations, including historical records, and compares records only where a valid normalized CCN is unique in both pinned files. A CCN collision outside Texas can block an exact link. Texas duplicate counts use only Texas observations. Comparison adjusts case and whitespace and compares postal codes at ZIP5. Source values stay independent. Duplicate keys, absent counterparts, and comparable differences are logged for review. Provider counts use provider observations or distinct CCNs as explicitly labeled.
+
+Stage 2A assigns neither campus positions nor simulation eligibility. Data quality is an inventory finding independent of community distance impacts. See [classification](FACILITY_CLASSIFICATION.md), [data quality](DATA_QUALITY.md), and [pipeline reproduction](DATA_PIPELINE.md).

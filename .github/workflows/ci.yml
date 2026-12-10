@@ -43,3 +43,20 @@ jobs:
       - name: Audit all dependencies
         if: "!cancelled()"
         run: npm audit --audit-level=moderate
+
+  data-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: python:3.14.11-slim@sha256:7d948684b67a0c2990660b37bd7f2e37e65afa288beedd5bc20a9aec1413bdb6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify pinned Python
+        run: test "$(python --version)" = "Python $(cat .python-version)"
+      - run: >-
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-data-dev.txt
+      - run: python -m ruff format --check data_pipeline tests/data_pipeline
+      - run: python -m ruff check data_pipeline tests/data_pipeline
+      - run: python -m unittest discover -s tests/data_pipeline -v

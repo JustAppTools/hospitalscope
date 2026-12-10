@@ -13,7 +13,17 @@ HospitalScope is a free, open-source geospatial platform for exploring how chang
 
 Synthetic records describe a fictional network. Calculated distances are spherical straight-line distances. The model provides no travel times, clinical recommendations, utilization predictions, capacity estimates, or empirical estimates of access. It has yet to be externally validated. See [methodology](docs/METHODOLOGY.md) and [limitations](docs/LIMITATIONS.md).
 
-The next phase is a verified Texas hospital inventory. Census population analysis, road routing, capacity sensitivity, financial and equity analysis, historical validation, and nationwide coverage are planned. See the [roadmap](docs/ROADMAP.md).
+## Phase 2A · Public hospital data pipeline
+
+The local pipeline acquires, verifies, and normalizes two pinned CMS releases. It produces a preliminary Texas provider inventory, compares exact provider identifiers across the federal files, and reports excluded and unresolved records. The observed provider records stay in an ignored local workspace, while the browser continues to use the fictional demonstration.
+
+Install Python **3.14.11** alongside the pinned Node.js runtime, then run:
+
+```sh
+python -m data_pipeline run
+```
+
+See the [pipeline guide](docs/DATA_PIPELINE.md) for offline reproduction and tests, the [quality findings](docs/DATA_QUALITY.md) for actual results, and the [roadmap](docs/ROADMAP.md) for Phase 2B campus reconciliation and geocoding.
 
 ## Run locally
 
