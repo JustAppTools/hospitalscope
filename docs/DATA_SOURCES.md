@@ -46,6 +46,10 @@ All acquisition checks used the December 9, 2026 client date. The [Phase 2B.1 lo
 
 Use the written [permission request drafts](TEXAS_DATA_PERMISSION_DRAFTS.md) for HHSC and DSHS if authorization to contact an agency is granted. The request scope covers transformations, linked identifiers, coordinate derivatives, attribution, website display and downloadable records. The separate CMS directory uses its own verified source rights. [Publication readiness](PUBLICATION_READINESS.md)
 
+## Phase 2C approved CMS directory fields
+
+The Explorer uses the Phase 2A pinned Q3 2026 POS and November 12, 2026 Care Compare files. The CMS Data and Provider Data Catalog policies describe US government works as publicly reusable and request attribution. The reviewed releases list no dataset-specific restriction for these fields. Phase 2C ships a selected, normalized projection and credits CMS. The code remains MIT-licensed. The projection includes dated provider observations and only approved source fields. Raw files, local receipts and the restricted geographic research stay in the ignored workspace. [CMS Data terms](https://data.cms.gov/about) · [Care Compare reuse terms](https://data.cms.gov/provider-data/topics/hospitals/about-data/) · [Publisher](DATA_PIPELINE.md#reproduce-the-phase-2c-static-release)
+
 ## Included in Phase 1
 
 | Dataset                                             | Provenance, processing, and limits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |

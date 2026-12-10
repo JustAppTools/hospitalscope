@@ -102,3 +102,17 @@ python -m data_pipeline.phase2b1 run --pilot-plan snapshot-2eb227f135fa540e6a025
 Run `run --online --pilot-plan <prepared-snapshot>` if there are no verified local Census receipts. The offline command reads exact request and response bytes with their original receipt. Retain the authority evidence locally and use `--reviewed-sites` only for adjudicated entries. Each entry is indexed by candidate key, with separate `premises` and optional `operation` evidence. The review requires the same address and provider details, dated records with source URLs, independently documented premises coordinates and a separate operating status assessment. Reported results did not use a reviewed-sites file. [Independent requirements](PUBLICATION_READINESS.md)
 
 The standalone directory snapshot is `a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145`. The completed geographic run wrote `337e2e22f9ff26121d244f8cb24aea779e21e1d8441a9bab8f1a09dc713993a0` under `research/` and the candidate release bundle `5b0ad65a81c698d91827f40ccc1e61b7e4d49473618f005a83ead5bd7c144a9c` under `public-candidates/`. All are local to the ignored workspace. [Schema and scope](PUBLICATION_READINESS.md)
+
+## Reproduce the Phase 2C static release
+
+Use the pinned Python and Node versions. If the CMS raw inputs are absent, use `python -m data_pipeline acquire` to retrieve the two pinned files into the ignored workspace. No geographic inputs are needed. Generate the Phase 2B.1 directory and verify it before projecting the produced file into the static release.
+
+```sh
+python -m data_pipeline.phase2b1 directory
+python -m data_pipeline.phase2b1 verify-directory .hospital-data/geographic-recovery/directory/snapshot-a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145/provider_directory.json
+python -m data_pipeline.phase2c.publish --directory .hospital-data/geographic-recovery/directory/snapshot-a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145/provider_directory.json
+python -m data_pipeline.phase2c.publish --check --directory .hospital-data/geographic-recovery/directory/snapshot-a232ffa53321ffe1bd8111ab99d9178181cee0995d2ae15e75e078b453014145/provider_directory.json
+npm run build
+```
+
+For another reviewed release, substitute its directory path after confirming its new CMS pins and field schema. Review the two output files as a unit. The committed 541,890-byte `public/data/texas-cms-providers.v1.json` is the compact Level 1 release. `src/data/provider-release.json` records its exact SHA-256, byte count and the two original source digests. The publisher verifies the source projection before writing, and `--check` compares both outputs byte for byte. Each packed observation occupies one line, making field changes reviewable. Committing the approved release keeps CI and static builds reproducible when government endpoints are unavailable. Raw CSVs, retrieval receipts and geographic or state-dependent research remain in the ignored workspace. [Explorer and exports](PROVIDER_EXPLORER.md)
