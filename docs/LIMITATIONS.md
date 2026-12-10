@@ -15,5 +15,12 @@ See the [methodology](METHODOLOGY.md) for exact definitions and the [data source
 
 - CMS sources differ in participation, coverage, and timing. Code 00 describes program-provider status, and Care Compare emergency reporting describes a source attribute. Live care availability requires separate evidence.
 - The POS file includes historical terminations and unresolved subtype, address, and identity observations. A CCN agreement identifies a provider key with unverified campus coverage.
-- The selected CSVs have no coordinate fields. No full-scale geocoding or campus adjudication has been performed. The HHSC bulk workbook contains repeated state license and CCN values, and its applicable derived redistribution conditions still need confirmation. The DSHS survey list and joint survey materials remain distinct from the licensure inventory.
+- The federal source CSVs have no coordinate fields. Phase 2B evaluated a limited address pilot against polygon and locator evidence. Coordinate disagreement, state source age, and unconfirmed redistribution of transformed Texas records constrain use. The DSHS survey and joint survey materials remain distinct from the licensure inventory. [Phase 2B results](DATA_QUALITY.md#phase-2b-results)
+
+## Geographic coverage and border effects
+
+Phase 2B covers Texas provider and license evidence available in the selected releases. The inventory has incomplete coverage of federal and military sites, non-Medicare participants, separately licensed sites, and multi-premise providers. Federal coverage gaps include two Care Compare observations without POS counterparts and two HHSC CCNs without POS counterparts. The Texas-only network has unobserved facilities across state and international boundaries. Points near real boundaries can also disagree because the federal data assigns addresses to interpolation ranges. [Source coverage](DATA_SOURCES.md) · [Pilot review](GEOCODING.md)
+
+Before any measured Texas accessibility study, assemble compatible records from New Mexico, Oklahoma, Arkansas and Louisiana, harmonize service and population access definitions, and validate alternatives through a buffer chosen for the distance threshold or routing domain. Compare the Texas-only result to that expanded domain and disclose residual edge bias. Where travel to Mexican facilities could matter, assess cross-border routes, legal and payment access, and service comparability separately. Texas-only selection can overstate distances for nearby populations. Phase 2B provides no estimate of the size of that bias. [Roadmap](ROADMAP.md)
+
 - These observed federal records remain outside the synthetic application. See [Phase 2A findings](DATA_QUALITY.md) and the [data source assessment](DATA_SOURCES.md).

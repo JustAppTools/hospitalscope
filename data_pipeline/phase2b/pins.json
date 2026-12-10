@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "artifacts": {
+    "hhsc-nov16.xlsx": {
+      "source_id": "texas-hhsc",
+      "title": "Directory of General and Special Hospitals",
+      "as_of": "2026-11-16",
+      "verified_at_utc": "2026-12-10T01:08:55Z",
+      "url": "https://www.hhs.texas.gov/sites/default/files/documents/general-special-hospital-list.xlsx",
+      "terms": "https://www.hhs.texas.gov/policies-practices-privacy",
+      "publication": "local_only_derived_redistribution_unconfirmed",
+      "sha256": "bd944acbc8bac32433ce9ac8c9da717b33e423ecb4e687cf4517e1886e945f9c",
+      "bytes": 148812,
+      "records": 654
+    },
+    "dshs-general.json": {
+      "source_id": "texas-dshs-reference",
+      "title": "DSHS Healthcare Facility Locations: General and Specialist Hospitals",
+      "as_of": "2024-07-21",
+      "verified_at_utc": "2026-12-10T01:08:55Z",
+      "url": "https://services8.arcgis.com/JTmk2wsTx23BtcXz/arcgis/rest/services/Healthcare_Facility_Locations/FeatureServer/7/query?where=1%3D1&outFields=OBJECTID%2CFACILITY_NAME%2CFACILITY_TYPE%2CLICENSE_NUMBER%2CCMS_CERTIFICATION_NUMBER%2CPHY_ADDRESS_LINE_1%2CPHY_CITY%2CPHY_STATE%2CPHY_ZIP%2CACCESS_DATE%2CDATA_SOURCE%2Cgcd_adrs_type%2Cgcd_date%2Cgcd_accuracy&orderByFields=OBJECTID&returnGeometry=true&outSR=4269&f=json",
+      "terms": "https://www.dshs.texas.gov/site-policies/copyright-disclaimer",
+      "publication": "local_only_state_dependent",
+      "sha256": "79fb25496d387afd222e9dc0a63ef9ac59b9ecda8b2ae06649bce638414f4c19",
+      "bytes": 314979,
+      "records": 651,
+      "crs": 4269
+    },
+    "dshs-psychiatric.json": {
+      "source_id": "texas-dshs-reference",
+      "title": "DSHS Healthcare Facility Locations: Psychiatric Hospitals",
+      "as_of": "2024-07-21",
+      "verified_at_utc": "2026-12-10T01:08:55Z",
+      "url": "https://services8.arcgis.com/JTmk2wsTx23BtcXz/arcgis/rest/services/Healthcare_Facility_Locations/FeatureServer/4/query?where=1%3D1&outFields=OBJECTID%2CFACILITY_NAME%2CFACILITY_TYPE%2CLICENSE_NUMBER%2CCMS_CERTIFICATION_NUMBER%2CPHY_ADDRESS_LINE_1%2CPHY_CITY%2CPHY_STATE%2CPHY_ZIP%2CACCESS_DATE%2CDATA_SOURCE%2Cgcd_adrs_type%2Cgcd_date%2Cgcd_accuracy&orderByFields=OBJECTID&returnGeometry=true&outSR=4269&f=json",
+      "terms": "https://www.dshs.texas.gov/site-policies/copyright-disclaimer",
+      "publication": "local_only_state_dependent",
+      "sha256": "fd181b1abd70c041b75ace81ea65f4f369258168b89b4330d3f7d43ce03782f3",
+      "bytes": 33808,
+      "records": 68,
+      "crs": 4269
+    },
+    "texas-state.json": {
+      "source_id": "census_tiger",
+      "title": "TIGERweb ACS2026 Texas state polygon, published geometry",
+      "as_of": "2026-07-31",
+      "verified_at_utc": "2026-12-10T01:08:57Z",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/80/query?where=STATE%3D%2748%27&outFields=GEOID%2CNAME%2CSTATE%2CCENTLAT%2CCENTLON%2CINTPTLAT%2CINTPTLON&orderByFields=GEOID&returnGeometry=true&outSR=4269&f=json",
+      "publication": "attributed_us_census",
+      "sha256": "589ef35a6aad510b88ab0f73fb0d55f69fa43d37de4011d5173918c9bdd0e4cb",
+      "bytes": 2564413,
+      "records": 1,
+      "crs": 4269
+    },
+    "texas-counties.json": {
+      "source_id": "census_tiger",
+      "title": "TIGERweb ACS2026 county polygons for Texas, published geometry",
+      "as_of": "2026-07-31",
+      "verified_at_utc": "2026-12-10T01:09:16Z",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/82/query?where=STATE%3D%2748%27&outFields=GEOID%2CNAME%2CSTATE%2CCENTLAT%2CCENTLON%2CINTPTLAT%2CINTPTLON&orderByFields=GEOID&returnGeometry=true&outSR=4269&f=json",
+      "publication": "attributed_us_census",
+      "sha256": "19aa9cb1fa6b86506b77a8671c8ecd30f7ca26f61103b0ba48121344618e256c",
+      "bytes": 24720919,
+      "records": 254,
+      "crs": 4269
+    },
+    "places.txt": {
+      "source_id": "census_gazetteer",
+      "title": "2026 Census Gazetteer, Texas places",
+      "verified_at_utc": "2026-12-10T01:13:11Z",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_gaz_place_48.txt",
+      "publication": "attributed_us_census",
+      "sha256": "45f8e36e0449c5700cfad082dcfb163032996902bb6bb9b41eb39b9c2847eba7",
+      "bytes": 188802
+    },
+    "zctas.zip": {
+      "source_id": "census_gazetteer",
+      "title": "2026 Census Gazetteer, national ZIP Code Tabulation Areas",
+      "verified_at_utc": "2026-12-10T01:13:11Z",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip",
+      "publication": "attributed_us_census",
+      "sha256": "f1e9046b91f6e60686a99343cb2752834c02b0764939403b331c78c017e2c54c",
+      "bytes": 952131
+    }
+  }
+}

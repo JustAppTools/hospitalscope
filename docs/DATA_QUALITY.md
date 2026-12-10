@@ -45,4 +45,54 @@ The 83 exact links with differences had 47 name, 18 street, 4 city, 10 ZIP5, 1 c
 
 ## Texas licensing evidence
 
+Phase 2A's baseline counts and its separate state-source assessment remain below. The Phase 2B run and its denominators follow in [Phase 2B results](#phase-2b-results).
+
 The Texas HHSC workbook dated November 16, 2026 was inspected locally. Its general and special hospital sheet contained 654 named rows (408 general and 246 special), 523 distinct license identifiers, and 74 repeated license-ID groups. There were 492 distinct syntactically valid CCNs and 76 repeated valid-CCN groups. An exploratory set overlap found 490 CCNs also present in the Texas POS extract. That overlap provides evidence for a future join and establishes neither a one-to-one campus match nor a state licensure status. State records were excluded from the generated federal inventory. [Source scope and terms](DATA_SOURCES.md)
+
+## Phase 2B results
+
+Run on December 9, 2026 America/Chicago. All 1,600 Q3 POS observations, including 936 termination codes and one program-status conflict, remain available locally. Eligibility never relies on a historical POS record alone. The contemporary evidence pool uses 663 active-coded POS, 470 November Care Compare, and, in the mixed view, 653 of 654 November HHSC observations with terms covering the workbook date. Nine CCNs without an active POS observation had both Care Compare and historical POS evidence in the temporal review ledger. The two Care Compare-only CCNs have separate unresolved identity records. [Facility methodology](FACILITY_RECONCILIATION.md)
+
+| Measure                                                                    | Federal only | Federal plus state |
+| -------------------------------------------------------------------------- | -----------: | -----------------: |
+| Contemporary unique normalized address groups                              |          643 |                950 |
+| Contemporary observations without a supported street address               |           36 |                 37 |
+| Exact contemporary federal–state CCN links                                 |            0 |                488 |
+| Address groups with agreement on an exact CCN and address plus one license |            0 |                324 |
+| Conflicting identifier groups at a shared address                          |           22 |                 25 |
+| Provider identifiers linked to multiple candidate addresses                |           19 |                215 |
+| License identifiers linked to multiple candidate addresses                 |            0 |                 74 |
+| Corroborated campus identities with IDs                                    |            0 |                  9 |
+| Verified provider-to-campus and license-to-campus edges                    |        0 / 0 |              9 / 9 |
+| Address groups without a corroborated campus identity                      |          643 |                941 |
+| Public review export records                                               |            0 |                  0 |
+
+The state view adds 307 address groups and can corroborate or complicate federal evidence. In the mixed grouping, 444 have ambiguous multiple locations, 74 have a provider relationship with a site awaiting confirmation, 79 are unmatched single-site observations, and four are candidate matches without sufficient corroboration. Group counts describe normalized addresses. The address-level audit traced 82 distinct Phase 2A records. Of 24 discrepancies, five had corroborated site evidence still awaiting geographic confirmation, 14 had multiple possible sites, two had conflicting identifiers and three needed historical or address review. Of 58 original address flags, 55 still needed historical or address review, two had multiple possible sites and one had a provider relationship with the site unresolved. Both Care Compare-only records had conflicting site identifiers. [Review method and independent evidence](FACILITY_RECONCILIATION.md#review-of-phase-2a-cases)
+
+### Pilot observed results
+
+| Stratum                      | Submitted | Census matches | Pass all spatial checks | DSHS pairs |
+| ---------------------------- | --------: | -------------: | ----------------------: | ---------: |
+| Phase 2A address discrepancy |         7 |              6 |                       3 |          1 |
+| Multiple source addresses    |         7 |              6 |                       2 |          3 |
+| Border county                |         7 |              7 |                       5 |          5 |
+| Critical access              |         7 |              7 |                       4 |          2 |
+| Specialty                    |         7 |              6 |                       3 |          3 |
+| Rural sentinel               |         7 |              5 |                       3 |          0 |
+| Large city sentinel          |         7 |              5 |                       3 |          3 |
+| **Total**                    |    **49** |         **42** |                  **23** |     **17** |
+
+Seven of the 56 selected records were withheld during address screening. Census matched 42/49 submissions (85.7%), including 29 exact and 13 non-exact matches. It returned seven no-matches (14.3%) and zero ties. The combined address and spatial screen passed 23/49 (46.9%). Within this pilot, 17 paired estimates had median disagreement of 101.56 m and nearest-rank P95 of 5,617.87 m. Sixteen of 17 (94.1%) pairs fell within 500 m. The match rate, screen rate, pair count and P95 each missed its threshold, so the pipeline held the wider inventory. The paired statistics measure locator disagreement. [Prespecified criteria and independent spot checks](GEOCODING.md)
+
+The 49 attempts yielded nine suitable address-level estimates, 14 approximate street estimates, 19 held for conflicting geography and seven unmatched addresses. The other 901 candidates lack geocoded coordinates. Flags overlapped. Seventeen returned addresses disagreed with the submitted street, two distinct addresses shared a point at six decimal places, and one DSHS disagreement exceeded 500 m. No submitted point was flagged for an outside-state polygon, county disagreement, possible representative point or invalid coordinate. Five border-county addresses passed the screen and two remain held. [Geographic checks](GEOCODING.md#spatial-checks-and-coordinate-classes)
+
+### Service eligibility across 950 mixed address groups
+
+| Service                 | Evidence positive / negative / unknown / conflicting | Eligibility eligible / ineligible / unknown / conflicting |
+| ----------------------- | ---------------------------------------------------: | --------------------------------------------------------: |
+| General acute inpatient |                                 377 / 221 / 336 / 16 |                                         0 / 12 / 922 / 16 |
+| Emergency               |                                   377 / 86 / 486 / 1 |                                           0 / 8 / 941 / 1 |
+
+Both service gates require independent geography, site identity and dated operation. There were zero qualifying records. These are group-level results, and no coverage denominator based on people or demand was calculated. All mixed rows carry local-only provenance. The federal-only comparison carries the same observed geography and operation gaps and produced zero publishable rows. [Service rules](SERVICE_ELIGIBILITY.md) · [Source terms](DATA_SOURCES.md)
+
+The generated reports are `quality.json` and `quality.md` in local snapshot `89f91f40a2f1ad3fb7d51d512c0723bc9c3408ee3e75db94ab65897989459c7e`. Off-network replay produced the same snapshot twice from the pinned Phase 2A inputs and captured Census response. [Reproduction](DATA_PIPELINE.md#reproduce-phase-2b)

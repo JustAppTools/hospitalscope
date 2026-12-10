@@ -23,7 +23,11 @@ Install Python **3.14.11** alongside the pinned Node.js runtime, then run:
 python -m data_pipeline run
 ```
 
-See the [pipeline guide](docs/DATA_PIPELINE.md) for offline reproduction and tests, the [quality findings](docs/DATA_QUALITY.md) for actual results, and the [roadmap](docs/ROADMAP.md) for Phase 2B campus reconciliation and geocoding.
+See the [pipeline guide](docs/DATA_PIPELINE.md) for offline reproduction and tests.
+
+## Phase 2B · Texas campus reconciliation
+
+The local pipeline links dated federal provider evidence, state licenses, candidate addresses and corroborated campus identities. It ran a 49-address Census pilot with 42 matches and 23 complete spatial screen passes. The pilot fell short of its expansion criteria. Nine campus identities have local address-level support, and the public observed export is empty. [Results](docs/DATA_QUALITY.md#phase-2b-results) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-2b) · [Roadmap](docs/ROADMAP.md)
 
 ## Run locally
 

@@ -43,3 +43,9 @@ The offline-facing Python 3.14.11 pipeline processes public federal CSVs outside
 | `data_pipeline/output.py` and `__main__.py`   | Requests, ignored workspaces, and deterministic, content-addressed snapshots                |
 
 The clinical and browser models continue using the Phase 1 synthetic dataset. Tailwind scans the application source directory, keeping pipeline code and research documentation outside CSS generation. Future integration will consume a separate reviewed release after site identity, licensing, and geographic quality are validated. See [data pipeline](DATA_PIPELINE.md).
+
+## Phase 2B campus pipeline boundary
+
+The independent `data_pipeline.phase2b` CLI reads the verified Phase 2A snapshot and pinned supplemental inputs. `sources.py` handles immutable input verification, `model.py` and `reconcile.py` group dated observations, `geocode.py` assembles batches and verifies receipts, `geography.py` validates points, `pilot.py` selects and measures the sample, and `services.py` evaluates service and publication evidence. `__main__.py` composes these steps into local content-addressed outputs. Node's built-in `fetch` handles HTTPS acquisition and Census form submission. No runtime packages, browser globals or database are needed for this pipeline. [Reproduction and output paths](DATA_PIPELINE.md#reproduce-phase-2b)
+
+Geocoding, eligibility, and publication are distinct boundaries. Local map review can use a corroborated address estimate, accessibility requires independently supported coordinates, and a future federal-only public export also requires allowed provenance and verified operation. The browser and model code continue to consume the synthetic inventory. [Geographic QA](GEOCODING.md) · [Eligibility](SERVICE_ELIGIBILITY.md)
