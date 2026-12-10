@@ -29,6 +29,10 @@ See the [pipeline guide](docs/DATA_PIPELINE.md) for offline reproduction and tes
 
 The local pipeline links dated federal provider evidence, state licenses, candidate addresses and corroborated campus identities. It ran a 49-address Census pilot with 42 matches and 23 complete spatial screen passes. The pilot fell short of its expansion criteria. Nine campus identities have local address-level support, and the public observed export is empty. [Results](docs/DATA_QUALITY.md#phase-2b-results) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-2b) · [Roadmap](docs/ROADMAP.md)
 
+## Phase 2B.1 · Provider directory and geographic recovery
+
+The local build now produces a candidate directory of 2,070 publishable CMS provider observations with field-level provenance. A held-out pilot evaluated Census, OpenStreetMap and archived HIFLD data, with USGS centroids as a supplemental check. The location and service gates remain closed. The browser application continues to render its synthetic demonstration. [Publication levels](docs/PUBLICATION_READINESS.md) · [Geographic recovery](docs/GEOGRAPHIC_RECOVERY.md)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

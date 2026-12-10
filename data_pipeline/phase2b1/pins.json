@@ -1,0 +1,51 @@
+{
+  "hifld": {
+    "filename": "hifld-hospitals-v1.1.gpkg",
+    "title": "HIFLD Next Hospitals v1.1.0",
+    "publisher": "Public Environmental Data Partners / HIFLD Next with Niyam IT update support",
+    "issued": "2026-04-06",
+    "retrieval_date": "2026-12-09",
+    "url": "https://hifld.publicenvirodata.org/storage/hifld/hospitals-3/hospitals-3/v1.1.0/geopackage/hospitals-3.gpkg",
+    "catalog": "https://hifld.publicenvirodata.org/api/collections/hifld/datasets/hospitals-3/files/hospitals-3/metadata",
+    "terms": "https://hifld.publicenvirodata.org/storage/releases/4e84cee6-57ae-481e-8458-2f141b15909e/hifld/LICENSE.md",
+    "archive_mark": "CC-PDM-1.0",
+    "publication_policy": "local_only_underlying_rights_and_recency_unverified",
+    "crs": 4326,
+    "records": 8340,
+    "bytes": 4947968,
+    "sha256": "0872793940e4984b7873f4ee559b4f4661ab237f84d71585996d5aa0b26a3858"
+  },
+  "osm_pbf": {
+    "filename": "texas-261208.osm.pbf",
+    "title": "Geofabrik Texas public OpenStreetMap extract",
+    "publisher": "Geofabrik, OpenStreetMap contributors",
+    "edition": "2026-12-08",
+    "retrieval_date": "2026-12-09",
+    "url": "https://download.geofabrik.de/north-america/us/texas/texas-261208.osm.pbf",
+    "upstream_md5": "d23ea3a8b9156259e363359fbb2989e3",
+    "sha256": "5941e5d8cc45018e3f80929b66d4dada549e4d0a9ad58f9dc0a0ea8bc22a3e6d",
+    "bytes": 730562714,
+    "license": "ODbL-1.0",
+    "terms": "https://www.openstreetmap.org/copyright"
+  },
+  "osm_extract": {
+    "filename": "osm-hospitals.json",
+    "crs": 4326,
+    "bytes": 551223,
+    "sha256": "a046ee7a790d2556831b9fb82c15e5c85624799af6611222b5b37336907bdda4",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "usgs": {
+    "filename": "usgs-texas-hospitals.json",
+    "title": "USGS National Structures Dataset, Hospitals/Medical Centers",
+    "retrieval_date": "2026-12-09",
+    "url": "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer/14/query?where=STATE%3D%27TX%27&outFields=OBJECTID,PERMANENT_IDENTIFIER,SOURCE_DATASETID,SOURCE_FEATUREID,SOURCE_ORIGINATOR,LOADDATE,NAME,POINTLOCATIONTYPE,ADDRESS,CITY,STATE,ZIPCODE,GNIS_ID,GLOBALID&orderByFields=OBJECTID&returnGeometry=true&outSR=4269&f=json",
+    "crs": 4269,
+    "records": 602,
+    "bytes": 325319,
+    "sha256": "3aa4a8cd9797917ed1e69b3f7acea59f388a9ad26a49b81b9fe9315881c37c5f",
+    "terms": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "license": "US public domain, attribute U.S. Geological Survey, National Geospatial Program"
+  }
+}

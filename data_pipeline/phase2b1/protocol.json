@@ -1,0 +1,22 @@
+{
+  "id": "tx-federal-location-holdout-1.0",
+  "quota": 8,
+  "strata": [
+    "federal_address_disagreement",
+    "border_county",
+    "critical_access_or_rural",
+    "specialty",
+    "large_city",
+    "other"
+  ],
+  "selection": "Texas federally supported contemporary numbered-street address groups, hash ordered within strata, excluding the 49 original pilot address hashes. Preserve overlap flags and keep the full candidate frame for counts.",
+  "min_accepted_fraction": 0.8,
+  "min_footprint_pairs": 20,
+  "min_fraction_within_500m": 0.8,
+  "max_median_footprint_distance_m": 200,
+  "max_p95_footprint_distance_m": 1000,
+  "max_hifld_disagreement_m": 500,
+  "minimum_osm_criteria": "Exactly one spatially valid named hospital campus footprint with street number and normalized street matching the federal address, all supplied city or postcode fields consistent and a single containing county agreeing with federal county where available. Multiple footprints stay unresolved. Points are assessed separately. OSM locality gaps stay explicit.",
+  "method": "Compare strict Phase 2B Census acceptance against the revised method on the same holdout. Normalize a fixed set of US, state and farm-to-market route aliases without changing house number, direction, unit, city or ZIP. Block combined mailbox descriptors. Evaluate alternate HIFLD imagery-based points and OSM campus geometry as separately licensed local evidence. HIFLD does not count as independent validation.",
+  "publication": "Provider observations use only the CMS source bytes. A public point would require the entire holdout gate plus exact Census address, county and geographic checks and agreement on the same CCN and street in both federal sources. No per-row OSM or HIFLD selection enters this public projection. Campus promotion requires independently dated authoritative site geometry or coordinates, a resolution record, license review, and unambiguous evidence. Accessibility retains separate dated service and operating requirements."
+}

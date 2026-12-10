@@ -1,6 +1,15 @@
 # Progress
 
-Current development phase is **Phase 2B · Facility reconciliation and geographic validation**. The browser application remains on the Phase 1 synthetic prototype.
+Current development phase is **Phase 2B.1 · Geographic recovery and publication readiness**. The browser application remains on the Phase 1 synthetic prototype.
+
+## December 9, 2026 · Phase 2B review and 2B.1 execution
+
+- Reviewed Phase 2B source pins and replay, identity rules, CRS and geography, Census request and response handling, gates, and the build boundary. Rejected contradictory fields on unmatched Census responses and boolean coordinate values, with regression coverage at `960c55d`. The frozen Phase 2B snapshot reproduced byte for byte. The updated PR checks passed before merging at `ef6074b4104ead2b3c711e0413cf5a854170236c`. Synchronized local `main`, confirmed both post-merge jobs, and branched `feat/phase-2b1-geographic-data-recovery`. [PR #6](https://github.com/JustAppTools/hospitalscope/pull/6) · [Review checks](https://github.com/JustAppTools/hospitalscope/actions/runs/48450588068) · [Post-merge checks](https://github.com/JustAppTools/hospitalscope/actions/runs/48450920047)
+- Acquired and pinned the Texas Geofabrik PBF, PEDP/HIFLD archive and USGS centroid query. Held HIFLD-derived rows locally after identifying state source overlap and historical validation dates. Kept OSM-derived data separately attributed. Prepared but did not send [state reuse requests](TEXAS_DATA_PERMISSION_DRAFTS.md). [Source assessment](DATA_SOURCES.md#phase-2b1-alternative-geographic-sources)
+- Produced 2,070 CMS provider observations across 1,602 distinct IDs, all with field-level provenance. A clean workspace with only the two raw CMS files produced the same directory digest. Rebuilding from source verified every public candidate field. [Publication evidence](PUBLICATION_READINESS.md)
+- Ran the frozen 48-address holdout. Census matched 41, and 24 passed both the strict and revised screens. OSM added four local recovery leads. The 11 qualifying OSM pairs and 50% coverage failed the required comparison count and screen rate. The separately measured USGS centroids could not establish dated premises evidence. There were no publishable geographic rows, independently corroborated Phase 2B.1 campuses or service-eligible campuses. [Executed results](GEOGRAPHIC_RECOVERY.md)
+- Replayed the final research snapshot `337e2e22f9ff26121d244f8cb24aea779e21e1d8441a9bab8f1a09dc713993a0` twice offline. Passed 54 Python tests, 42 application unit tests, four integration tests, nine Chromium tests, formatting, linting, strict TypeScript and the production build. Both npm audits found zero vulnerabilities. PyPI and OSV checks found zero advisories for Ruff and the optional locked OSM tools. [Reproduction](DATA_PIPELINE.md#reproduce-phase-2b1)
+- Phase 2C can begin with the dated CMS directory and source and history filters. Hold map and service-model integration pending a location validation design with independently dated premises evidence. [Roadmap](ROADMAP.md)
 
 ## December 8, 2026
 

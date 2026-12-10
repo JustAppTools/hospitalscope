@@ -41,6 +41,12 @@ GeoJSON coordinates use longitude then latitude in WGS84. Boundary features use 
 
 Every optional normalized value has a state and a value. `known` has a usable normalized value, `missing` indicates an absent value or field, `unknown` includes explicit unknown tokens and unrecognized codes, `not_applicable` marks inapplicable values, `conflicting` preserves incompatible evidence through the source observations, and `unverified` can carry a value that needs further checks. JSON `null` leaves a value unset. Boolean false and string zero remain explicit values when provided.
 
+## Phase 2B.1 release files
+
+`provider_directory.json` contains source-specific `observations`. Each has an `observation_id` made from the CMS source ID, CSV SHA-256 and record number. Every member of `fields` contains `state`, `value` and `provenance`. `reported_emergency_services` is a nullable boolean, and `reporting_period` has dated `start` and `end` or a `published_on` date. Status and ownership reflect source definitions. `counts_by_source` counts observations and `distinct_provider_ids` counts distinct CMS IDs across the releases.
+
+`geographically_located.json` is the potential public coordinate projection, and `local_geographically_located.json` stores reviewed candidate positions. Both use `[longitude, latitude]` in degrees. Census estimates retain EPSG:4269, and local OSM candidates use EPSG:4326. `geographic_evidence.json` keeps the Census response and reason codes, typed alternate geography references and point-to-footprint offsets in metres. `usgs_supplemental_review.json` holds centroid comparisons with their load dates. `unresolved_evidence.json`, `corroborated_campuses.json` and `service_eligible_campuses.json` record the results of separate gates. HIFLD rows and pointers to ODbL files stay in the local research workspace. [Publication readiness](PUBLICATION_READINESS.md)
+
 ## Phase 2B campus snapshot schema 1.0.0
 
 | File or fields                                                                                                 | Meaning                                                                                                                                                                                                                                                                                                           |
