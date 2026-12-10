@@ -1,0 +1,9 @@
+{
+  "artifact": "texas-cms-providers.v1.json",
+  "sha256": "f6e7e3503ce85e93e6956836cbf9180bc84cda2176333122afed16c6e41ac5a2",
+  "bytes": 541890,
+  "source_digests": {
+    "cms-pos-qies": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+    "cms-care-compare": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+  }
+}
