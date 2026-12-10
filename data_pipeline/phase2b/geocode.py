@@ -99,6 +99,10 @@ def parse_response(
                 )
             status = raw_status.strip().casefold().replace(" ", "_")
             if status in {"no_match", "tie"}:
+                if len(row) > 12 or any(value.strip() for value in row[3:]):
+                    raise PipelineError(
+                        "Unexpected match fields in an unmatched Census response."
+                    )
                 results[identifier] = GeocodeResult(identifier, echoed, status)
                 continue
             if status != "match" or len(row) != 12:

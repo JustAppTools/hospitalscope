@@ -221,6 +221,7 @@ class GeocodingTests(unittest.TestCase):
             [["unknown", *row[1:]]],
             [row[:-1]],
             [[row[0], "Different address", *row[2:]]],
+            [[*census_row(ADDRESS, status="Tie"), "Exact", row[4], row[5]]],
         ):
             with self.subTest(rows=rows), self.assertRaises(PipelineError):
                 parse_response(csv_bytes(*rows), requests)
@@ -246,6 +247,7 @@ class GeocodingTests(unittest.TestCase):
             result.flags, ("matched_address_disagrees", "non_exact_address_match")
         )
         self.assertIsNone(global_point(-181, 31))
+        self.assertIsNone(global_point(True, False))
 
     def test_cache_replay_and_tamper_detection(self):
         response = csv_bytes(census_row(ADDRESS))

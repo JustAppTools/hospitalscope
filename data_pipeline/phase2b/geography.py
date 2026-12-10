@@ -26,6 +26,8 @@ def texas_envelope(point: Point) -> bool:
 
 
 def global_point(x: object, y: object) -> Point | None:
+    if isinstance(x, bool) or isinstance(y, bool):
+        return None
     try:
         point = float(x), float(y)
     except TypeError, ValueError:
