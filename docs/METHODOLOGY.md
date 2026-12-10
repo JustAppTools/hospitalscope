@@ -35,6 +35,6 @@ Empirical validation would require a versioned, geocoded facility network, indep
 
 ## Phase 2A corpus construction
 
-The standalone data pipeline measures inventory coverage and cross-source agreement. It selects Texas POS category 01 observations, including historical records, and compares records only where a valid normalized CCN is unique in both pinned files. Comparison adjusts case and whitespace and compares postal codes at ZIP5. Source values stay independent. Duplicate keys, absent counterparts, and comparable differences are logged for review. Provider counts use provider observations or distinct CCNs as explicitly labeled.
+The standalone data pipeline measures inventory coverage and cross-source agreement. It selects Texas POS category 01 observations, including historical records, and compares records only where a valid normalized CCN is unique in both pinned files. A CCN collision outside Texas can block an exact link. Texas duplicate counts use only Texas observations. Comparison adjusts case and whitespace and compares postal codes at ZIP5. Source values stay independent. Duplicate keys, absent counterparts, and comparable differences are logged for review. Provider counts use provider observations or distinct CCNs as explicitly labeled.
 
 Stage 2A assigns neither campus positions nor simulation eligibility. Data quality is an inventory finding independent of community distance impacts. See [classification](FACILITY_CLASSIFICATION.md), [data quality](DATA_QUALITY.md), and [pipeline reproduction](DATA_PIPELINE.md).

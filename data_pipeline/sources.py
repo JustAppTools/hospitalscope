@@ -338,8 +338,9 @@ def acquire_artifact(workspace: Path, source: Source, artifact: Artifact) -> Pat
                         ),
                     },
                 )
-                staged.replace(destination)
+                # A receipt failure must leave the cache empty so acquisition can retry.
                 receipt.replace(acquisition / receipt.name)
+                staged.replace(destination)
     except (OSError, HTTPException, subprocess.SubprocessError) as error:
         raise PipelineError(
             f"Could not acquire {artifact.filename} from {artifact.url}: {error}"

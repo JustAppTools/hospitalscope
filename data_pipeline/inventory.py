@@ -42,14 +42,10 @@ def _key(raw: str) -> str | None:
     return field["value"] if field["state"] == "known" else None
 
 
-def _group_counts(groups: Groups, selected_keys: set[str]) -> dict[str, int]:
-    duplicates = [
-        len(entries)
-        for key, entries in groups.items()
-        if key in selected_keys and len(entries) > 1
-    ]
+def _group_counts(observations_by_id: Counter[str]) -> dict[str, int]:
+    duplicates = [count for count in observations_by_id.values() if count > 1]
     return {
-        "unique_ids": len(selected_keys),
+        "unique_ids": len(observations_by_id),
         "duplicate_id_groups": len(duplicates),
         "observations_in_duplicate_groups": sum(duplicates),
     }
@@ -272,19 +268,20 @@ def build_inventory(
     )
     if len({record["record_id"] for record in records}) != len(records):
         raise ValueError("Normalized record IDs must be unique.")
-    pos_keys = {
-        record["ccn"]["value"]
+    pos_ids = Counter(
+        key
         for record in records
         if record["ccn"]["state"] == "known"
-    }
-    care_keys = {key for key, _entry in texas_care if key is not None}
+        and (key := record["ccn"]["value"]) is not None
+    )
+    care_ids = Counter(key for key, _entry in texas_care if key is not None)
 
     for key, entry in texas_care:
         if entry["reference"]["record_number"] in matched_numbers:
             continue
         if key is None:
             reason = "care_missing_or_invalid_ccn"
-        elif key in pos_keys:
+        elif key in pos_ids:
             reason = "care_ambiguous_ccn"
         else:
             reason = "care_no_included_texas_pos_record"
@@ -313,7 +310,7 @@ def build_inventory(
             "source_state_codes": dict(pos_states),
             "excluded_records": len(excluded),
             "excluded_by_reason": dict(Counter(item["reason"] for item in excluded)),
-            **_group_counts(pos_groups, pos_keys),
+            **_group_counts(pos_ids),
             "missing_id_records": flags["missing_ccn"],
             "invalid_or_unknown_id_records": flags["invalid_or_unknown_ccn"],
             "source_subtypes": dict(
@@ -341,7 +338,7 @@ def build_inventory(
         "care_compare": {
             "source_records": care_counts.total(),
             "texas_records": len(texas_care),
-            **_group_counts(care_groups, care_keys),
+            **_group_counts(care_ids),
             "texas_records_with_invalid_or_missing_ccn": sum(
                 key is None for key, _ in texas_care
             ),
@@ -349,7 +346,7 @@ def build_inventory(
                 entry["reference"]["record_number"] in matched_numbers
                 for _, entry in texas_care
             ),
-            "texas_ids_absent_from_included_pos": len(care_keys - pos_keys),
+            "texas_ids_absent_from_included_pos": len(care_ids.keys() - pos_ids.keys()),
             "texas_types": dict(
                 Counter(
                     entry["original"]["Hospital Type"].strip() or "(missing)"

@@ -174,6 +174,31 @@ class SourceTests(unittest.TestCase):
             acquire_artifact(self.root, self.pos, self.pos.data)
         self.assertFalse(raw_file(self.root, self.pos, self.pos.data).exists())
 
+    def test_receipt_write_failure_leaves_download_retryable(self):
+        data = (FIXTURES / "pos.csv").read_bytes()
+
+        class Response(io.BytesIO):
+            def geturl(self):
+                return "https://data.cms.gov/example.csv"
+
+        receipt = (
+            self.root / "intermediate" / "acquisitions" / self.pos.id / "pos.csv.json"
+        )
+        receipt.mkdir(parents=True)
+        with patch(
+            "data_pipeline.sources._fetch", side_effect=lambda *_: Response(data)
+        ) as fetch:
+            with self.assertRaisesRegex(PipelineError, "Could not acquire"):
+                acquire_artifact(self.root, self.pos, self.pos.data)
+            self.assertFalse(raw_file(self.root, self.pos, self.pos.data).exists())
+            receipt.rmdir()
+            acquire_artifact(self.root, self.pos, self.pos.data)
+            self.assertEqual(fetch.call_count, 2)
+
+        document = json.loads(receipt.read_text(encoding="utf-8"))
+        self.assertEqual(document["sha256"], self.pos.data.sha256)
+        self.assertRegex(document["retrieved_at_utc"], r"\+00:00$")
+
     def test_network_error_reports_source_without_creating_a_receipt(self):
         with (
             patch("data_pipeline.sources._fetch", side_effect=OSError("offline")),
@@ -262,6 +287,28 @@ class NormalizationTests(unittest.TestCase):
 
 
 class InventoryTests(unittest.TestCase):
+    def test_national_ccn_collisions_block_linkage_with_texas_only_duplicate_counts(
+        self,
+    ):
+        sources, _ = fixture_inputs()
+        pos, care = sources["cms-pos-qies"], sources["cms-care-compare"]
+        pos_number, pos_row = next(source_rows(FIXTURES / "pos.csv", pos))
+        care_number, care_row = next(source_rows(FIXTURES / "care.csv", care))
+        inventory = build_inventory(
+            [(pos_number, pos_row), (2, {**pos_row, "STATE_CD": "OK"})],
+            [(care_number, care_row), (2, {**care_row, "State": "OK"})],
+            pos,
+            care,
+        )
+
+        self.assertEqual(inventory.records[0]["cross_check"]["status"], "ambiguous_ccn")
+        self.assertIn("duplicate_pos_ccn", inventory.records[0]["flags"])
+        self.assertIn("duplicate_care_compare_ccn", inventory.records[0]["flags"])
+        for metrics in (inventory.quality["pos"], inventory.quality["care_compare"]):
+            self.assertEqual(metrics["unique_ids"], 1)
+            self.assertEqual(metrics["duplicate_id_groups"], 0)
+            self.assertEqual(metrics["observations_in_duplicate_groups"], 0)
+
     def test_texas_inclusion_and_exclusions_account_for_source_records(self):
         inventory, _ = example_inventory()
         self.assertEqual(inventory.quality["pos"]["source_records"], 10)
