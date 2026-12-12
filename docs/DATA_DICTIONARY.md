@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Phase 3C local proximity records
+
+In the offline engine, `geoid` is the source Census geographic ID and `weight` and `group_quarters` are integer residents. `campus_id` identifies an independently adjudicated premises. `distance_km`, `lower_km` and `upper_km` are spherical kilometers for a resolved assignment. An unresolved or verified-unassigned row carries a reason and unavailable distance fields. Thresholds partition the enumerated denominator into within, beyond, unresolved, unassigned and excluded weight. `regional-validation.json` is a local decision and population accounting report. `regional-candidate-observations.json` holds restricted research observations, with source references, reported fields, normalized comparisons and coordinate status. [Method definitions](OBSERVED_ACCESSIBILITY.md)
+
 ## Phase 3B population release 1.0.0
 
 The manifest declares the snapshot identity, sources, indicator variable numbers and units, fixed choropleth breaks, partition counts, display validation, and integrity signatures. Each profile row contains the short GEOID, ACS geographic name, 2024 land area in square meters, a separate 2020 tuple, and the 25 ACS indicator cells in manifest order. The 2020 tuple preserves the name, area, resident count, group quarters count and seven-character source logical record. Each ACS indicator stores the estimate/MOE pair, optional denominator pair, optional derived percentage pair and optional percentage MOE method in that order. The original tagged state and source sentinel remain in the pairs. County data include a statewide reference row. Display geometry includes a matching GEOID and simplified geometry. [Release workflow](POPULATION_PUBLICATION.md)

@@ -1,5 +1,22 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 3C
+
+Use Python 3.14.11 and the pinned population and development requirements. The offline replay expects the existing verified CMS raw files, Phase 3A snapshot and county ZIP, and Phase 2B.1 HIFLD GeoPackage. Use the prior reproduction commands to restore those inputs if needed. The HRSA capture is a mutable-service retrieval. Run the optional acquisition command only to create a fresh retrieval, then select its returned digest if examining that new snapshot.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-data-dev.txt -r requirements-population.txt
+python -m data_pipeline.phase3c.hrsa acquire
+python -m data_pipeline.phase3c.hrsa verify bc145369d72272198f19a2ee4e70534519ca8d258c185a7b4c75ec17e787784f
+python -m data_pipeline.phase3c.reconcile bc145369d72272198f19a2ee4e70534519ca8d258c185a7b4c75ec17e787784f
+python -m data_pipeline.phase3c.pilot
+python -m data_pipeline.phase3c.benchmark 2500
+python -m data_pipeline.phase3c.benchmark 449044
+python -m unittest discover -s tests/data_pipeline -v
+```
+
+The pilot replay needs the reviewed `.hospital-data/phase3c/evidence/regional-review.json` next to its downloaded source receipts. The register contains the digest of the exact candidate observations file, a digest of the canonical protocol, a `sources` map and a `candidates` array. A source has `url`, `organization`, `lineage`, `retrieved`, and `rights`, plus an archived `filename` and `sha256` where available. Each candidate records a `campus_ref`, a nullable `ccn`, the CMS observation decision `provider_level_1`, a documented `disposition`, and campus-specific `claims`. Claims include source key, evidence kind, effective date, outcome and any service, validity end or provider subject. Positions require independent adjudication. This manual assessment cannot be recreated by rerunning a mutable search. The retained register SHA-256 is `3275a507e4e386f11b5b7c4a1e85afcd297ea7b82bedc94ee969546be2f5297e`. The captured responses and research outputs are kept under the ignored workspace. The benchmarks need only the tracked code and pinned dependencies.
+
 ## Reproduce Phase 3B
 
 Run `python -m data_pipeline.phase3b.publish --check` against the approved Phase 3A snapshot and verified Census cache to regenerate and byte-compare the static Community Population Explorer. The workflow publishes a compact county release and county-partitioned tract profiles and display geometry. [Exact commands and release format](POPULATION_PUBLICATION.md)

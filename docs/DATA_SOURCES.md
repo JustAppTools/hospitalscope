@@ -1,5 +1,9 @@
 # Data sources
 
+## Phase 3C research sources
+
+HRSA supplied a mutable EPSG:4326 retrieval for five states. The captured geographic records lack a verified official edition, coordinate verification metadata and specific redistribution rights. Federal provider files and Census geography remain pinned to their prior releases. The local source assessment records HRSA lineage, source versions, retrieval windows, state and operator evidence and units. [Source assessment and snapshot digests](FACILITY_NETWORK_VALIDATION.md)
+
 Source review through December 9, 2026 (America/Chicago). The Phase 2A inventory uses the two federal files below. Phase 2B uses these exact versions and adds locally held Texas and Census geographic evidence. Review each proposed refresh against its actual files, dictionaries, source terms and coverage.
 
 ## Phase 2A federal files

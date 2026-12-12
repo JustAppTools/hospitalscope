@@ -1,5 +1,9 @@
 # Limitations
 
+## Phase 3C observed network
+
+Provider records, HRSA points and administrative notices supplied geographic and operating leads. Coordinate generation and accuracy, independent premises corroboration, reuse terms and network coverage were insufficient to publish either service. The verified 2020 weights and a future 2026 service network would describe a mixed-period model. The sensitivity and removal benchmarks use fictional data. [Regional findings](FACILITY_NETWORK_VALIDATION.md)
+
 ## Community Population Explorer
 
 The ACS describes population characteristics for a five-year period. Observed differences reflect sampling uncertainty and can also reflect differences in geography or source coverage. Simplified outlines support visual interpretation and selection. Provider observations, facility service eligibility, and aggregate demographics require separate evidence before modeling observed access. [Explorer guide](COMMUNITY_POPULATION_EXPLORER.md)
