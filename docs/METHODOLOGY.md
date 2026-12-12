@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 3B descriptive population analysis
+
+County and tract comparisons use matching ACS periods and statistical universes. Texas comparisons use the Census-published statewide estimate and uncertainty. Mapped classes use fixed Texas quantiles by geographic level, and the profile shows decennial counts separately. No change measure is derived from the two population products. [Explorer and comparison methods](COMMUNITY_POPULATION_EXPLORER.md) · [Display limits](DISPLAY_GEOGRAPHY.md)
+
 ## Phase 3A population inputs
 
 The 2020 P1 and P5 source counts use matching 2020 boundaries. The ACS 2020–2024 period estimates use their applicable 2024 TIGER release and retain published uncertainties and statistical universes. Geographic representative points assign historical block weights to validated Census internal points. No hospital observations or synthetic facility coordinates participate in normalization or weighting. [Population methods](POPULATION_GEOGRAPHY.md) · [Statistical uncertainty](STATISTICAL_UNCERTAINTY.md)

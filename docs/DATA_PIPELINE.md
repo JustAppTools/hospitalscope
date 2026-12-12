@@ -1,5 +1,9 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 3B
+
+Run `python -m data_pipeline.phase3b.publish --check` against the approved Phase 3A snapshot and verified Census cache to regenerate and byte-compare the static Community Population Explorer. The workflow publishes a compact county release and county-partitioned tract profiles and display geometry. [Exact commands and release format](POPULATION_PUBLICATION.md)
+
 ## Reproduce Phase 3A
 
 Run from the HospitalScope root with Python 3.14.11. The lock contains 24 official file URLs and expected bytes and SHA-256. Acquiring missing inputs takes approximately 2.11 GB of downloads. Use the default ignored workspace and leave room for extracted shapefiles and snapshots.

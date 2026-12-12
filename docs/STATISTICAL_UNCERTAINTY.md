@@ -1,5 +1,7 @@
 # Statistical uncertainty in Phase 3A
 
+Phase 3B carries these ACS estimates, confidence levels, annotations and method labels into profiles and research exports. Values with open-ended median annotations appear as reported bounds and have no numeric map class or interval. Profile and comparison tables accompany the visual uncertainty information. [Application interpretation](COMMUNITY_POPULATION_EXPLORER.md#profiles-and-comparisons)
+
 ACS period estimates and published sampling margins of error remain separate at the 90% confidence level. Annotation symbols and tokens stay with their original cells. True zero is numeric. Blank fields, unavailable geographic levels, and missing rows in tables that cover a level remain distinct. Census uses `(X)` for inapplicable or unavailable values. The code preserves that ambiguity. [ACS annotation rules](https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html)
 
 An open-ended median MOE flags the associated numeric median as a reported boundary of an open-ended category. The Summary File does not always give the direction of that boundary. Displays and analyses should carry the MOE annotation with the value and avoid interpreting the numeric value as an exact median.

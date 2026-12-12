@@ -1,5 +1,9 @@
 # Architecture
 
+## Phase 3B Community Population Explorer boundary
+
+`data_pipeline/phase3b` projects approved Census state, county and tract records from the pinned Phase 3A snapshot and validates the simplified display coverage. `src/population` separates manifest and observation validation, requests, indicator measurements, map rendering, profile and comparison rendering, and exports. Vite verifies every committed asset during an offline build. One county release and map load on entry. County-specific tract requests occur when the user opens a region. Leaflet renders local display geometry without tile requests. The CMS, population, and synthetic workspaces load their data independently. [Publication workflow](POPULATION_PUBLICATION.md)
+
 ## Phase 3A population boundary
 
 The `data_pipeline/phase3a` package separates acquisition and checksum verification, Census identifiers, table normalization, statistical utilities, polygon QA, and content-addressed reporting. Its local snapshot contains observations, compact source cells, point eligibility, and diagnostics. Original TIGER polygons stay in the pinned raw cache and their GEOIDs are referenced from normalized observations. GEOS and shapefile tooling are Python pipeline dependencies only. Phase 3A artifacts are confined to `.hospital-data/phase3a` and never enter the Vite input tree. [Pipeline and workspace](DATA_PIPELINE.md#reproduce-phase-3a)

@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Phase 3B population release 1.0.0
+
+The manifest declares the snapshot identity, sources, indicator variable numbers and units, fixed choropleth breaks, partition counts, display validation, and integrity signatures. Each profile row contains the short GEOID, ACS geographic name, 2024 land area in square meters, a separate 2020 tuple, and the 25 ACS indicator cells in manifest order. The 2020 tuple preserves the name, area, resident count, group quarters count and seven-character source logical record. Each ACS indicator stores the estimate/MOE pair, optional denominator pair, optional derived percentage pair and optional percentage MOE method in that order. The original tagged state and source sentinel remain in the pairs. County data include a statewide reference row. Display geometry includes a matching GEOID and simplified geometry. [Release workflow](POPULATION_PUBLICATION.md)
+
 ## Phase 3A population snapshot 1.0.0
 
 | Field or artifact                                  | Meaning                                                                                                                                                                                                              |

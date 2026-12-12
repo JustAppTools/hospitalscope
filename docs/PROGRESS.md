@@ -1,6 +1,13 @@
 # Progress
 
-Current development phase is **Phase 3A · Texas population data infrastructure**. The Texas population snapshot is local research. The CMS Provider Explorer and fictional simulation stay available in the static application.
+Current development phase is **Phase 3B · Community Population Explorer**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace.
+
+## December 11, 2026 · Phase 3A review and Phase 3B publication
+
+- Reverified both copies of the Phase 3A snapshot and all 24 source inputs. Reviewed lineage, statistical universes, uncertainty, population conservation, joins, point eligibility and release safety. PR #9 had no blocking findings. Merged the exact reviewed head at `317c0a09d0ad7f17d7231fed70428a72ae5c35d8`, synchronized `main`, and verified both post-merge jobs. Rebuilt the original snapshot offline and obtained `322a5c8bfd7cb84851f82d47624a264be542bb432960dc067f0fb1750bfcd779` again. [PR #9](https://github.com/JustAppTools/hospitalscope/pull/9) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/48921874155)
+- Byte-verified 511 release assets covering 254 counties and 6,896 tracts. Display geometry passed the statewide validity, coverage, shared-edge, multipart, area-change and position checks under the specified tolerances. [Publication checks](POPULATION_PUBLICATION.md) · [Display results](DISPLAY_GEOGRAPHY.md)
+- Implemented county and tract profiles, a fixed-scale choropleth and keyboard geographic list, ACS uncertainty comparisons, and CSV/JSON research downloads. Timed the built app in five fresh Chromium contexts and inspected desktop and mobile layouts. [Explorer guide](COMMUNITY_POPULATION_EXPLORER.md) · [Performance measurements](POPULATION_PUBLICATION.md#performance-targets)
+- Passed 74 Python, 56 application unit, four integration and 21 Chromium tests, including the new population workflows and axe checks. Formatting, linting, strict TypeScript, production build, and the npm and locked-Python advisory checks passed. The approved CMS asset retained the same SHA-256 in the production build.
 
 ## December 11, 2026 · Phase 2C review and Phase 3A execution
 
