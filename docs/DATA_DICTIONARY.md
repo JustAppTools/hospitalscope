@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Phase 5A cost-report schema
+
+`reports.jsonl` has one record per selected PUF observation. `source` contains the version, file digest and one-based record ordinal. `identity_reported` retains the raw CCN, report number, name, physical address fields, reported facility and control codes and fiscal dates. `fiscal.days` is inclusive. `reported` and `derived` separate exact values, reasons, and states. `directory_evidence` links dated provider sources without replacing report fields. `history-pairs.jsonl` records structural comparison flags and observed fields. `quality.json` supplies national source and selected-state denominators. The candidate manifest defines transport fields and indicator order. [Indicator fields](../data_pipeline/phase5a/indicators.py)
+
 ## Phase 3C local proximity records
 
 In the offline engine, `geoid` is the source Census geographic ID and `weight` and `group_quarters` are integer residents. `campus_id` identifies an independently adjudicated premises. `distance_km`, `lower_km` and `upper_km` are spherical kilometers for a resolved assignment. An unresolved or verified-unassigned row carries a reason and unavailable distance fields. Thresholds partition the enumerated denominator into within, beyond, unresolved, unassigned and excluded weight. `regional-validation.json` is a local decision and population accounting report. `regional-candidate-observations.json` holds restricted research observations, with source references, reported fields, normalized comparisons and coordinate status. [Method definitions](OBSERVED_ACCESSIBILITY.md)

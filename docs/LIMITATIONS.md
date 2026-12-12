@@ -1,5 +1,9 @@
 # Limitations
 
+## Phase 5A financial reporting
+
+The CMS extract describes administrative reporting entities and may include multiple campuses and subproviders. Blank values, revisions, fiscal periods and accounting scope can affect comparability. The raw HCRIS status and date evidence came from a separate release and does not establish a complete revision history. Dollar amounts are nominal. The historical operational ratios cannot establish live capacity, and the recorded financial measures do not predict distress or closure. [Research limits and comparison policy](FINANCIAL_COMPARABILITY.md)
+
 ## Phase 3C observed network
 
 Provider records, HRSA points and administrative notices supplied geographic and operating leads. Coordinate generation and accuracy, independent premises corroboration, reuse terms and network coverage were insufficient to publish either service. The verified 2020 weights and a future 2026 service network would describe a mixed-period model. The sensitivity and removal benchmarks use fictional data. [Regional findings](FACILITY_NETWORK_VALIDATION.md)

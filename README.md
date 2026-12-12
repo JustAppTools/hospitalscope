@@ -45,6 +45,14 @@ The local Census pipeline pins the 2020 Texas redistricting counts, 2020–2024 
 
 Browse all 254 Texas counties, open county-partitioned census tract maps and profiles, and compare ACS estimates with uncertainty. Export source-attributed profiles and filtered indicators for research. [Explorer guide](docs/COMMUNITY_POPULATION_EXPLORER.md) · [Publication reproduction](docs/POPULATION_PUBLICATION.md)
 
+## Phase 3C · Regional proximity research
+
+The offline engine and bounded Wichita–Clay study document geographic distance, coverage and sensitivity. The observed facility network has insufficient independent premises and service evidence for publication. [Regional results](docs/REGIONAL_RESEARCH_PILOT.md) · [Evidence needed to resume](docs/GEOGRAPHIC_EVIDENCE_PLAN.md)
+
+## Phase 5A · Hospital financial and operational data
+
+The local cost-report pipeline verifies five CMS editions and processes Texas provider reports with their actual fiscal periods, source definitions, validated financial and operational measures, and field provenance. It also checks selected values against the separately released HCRIS archive. Candidate publication files are measured locally for a future Financial and Operational Explorer. [Financial data and findings](docs/HOSPITAL_FINANCIAL_DATA.md) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-5a)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

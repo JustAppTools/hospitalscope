@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 3C · Regional hospital proximity research**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace.
+Current development phase is **Phase 5A · Hospital financial and operational data infrastructure**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace. Observed accessibility and advanced closure research are deferred pending independent evidence.
+
+## December 11, 2026 · Phase 3C integration and Phase 5A financial research
+
+- Reviewed the exact Phase 3C head `32e2b1f7b8b523217f0289d5d2877cbe68a7a838`. Replayed the saved HRSA acquisition and regional validation, and reproduced the regional synthetic benchmark summary with zero reference assignment mismatches. Both jobs passed and the PR had no review threads or conflicts. Merged PR #11 at `0805fd3865e2071aec8a2b963fcca8f08884aed7`, synchronized `main`, and verified both post-merge jobs. The observed facility network remains scientifically unapproved. [PR #11](https://github.com/JustAppTools/hospitalscope/pull/11) · [Post-merge Actions](https://github.com/JustAppTools/hospitalscope/actions/runs/48933937819)
+- Pinned all five CMS cost-report cohorts from 2020–2024, their linked data dictionary and methodology, and the separate raw FY 2024 HCRIS archive. Verified 30,405 national and 2,903 Texas observations. The Texas set covers 620 CCNs and includes 156 short and 28 extended periods. The HCRIS audit matched 429 exact report identities and found 154 alternate ledger IDs for the same provider and fiscal period. [Source and output results](HOSPITAL_FINANCIAL_DATA.md)
+- Implemented 52 reported and eight derived measures, fiscal and report identity checks, reconciliation against the dated CMS provider sources, structural comparison flags, deterministic offline builds, and local-only candidate formats. Isolated replay reproduced all 633 files at `bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f`. The median provider history candidate was 4,000 raw bytes. [Reproduction](DATA_PIPELINE.md#reproduce-phase-5a)
+- Passed 101 Python tests, 56 application unit tests, four integration tests and 21 Chromium tests including keyboard and axe checks. Ruff, Prettier, ESLint, strict TypeScript and the production build passed. Both npm audits and the pinned Python advisory checks found zero known vulnerabilities. Byte-verified the approved CMS directory and all 511 Census assets in the production build.
+- The revised roadmap advances the Financial and Operational Explorer and then separately validated historical comparisons. The [geographic evidence plan](GEOGRAPHIC_EVIDENCE_PLAN.md) records the remaining requirements and unsent drafts.
 
 ## December 11, 2026 · Phase 3B integration and Phase 3C regional research
 

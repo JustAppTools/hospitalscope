@@ -1,5 +1,9 @@
 # Architecture
 
+## Phase 5A financial research boundary
+
+`data_pipeline/phase5a` reuses the existing CMS acquisition and CSV validation boundary. It separates cost-report identities and periods, indicator definitions and decimal measures, dated provider reconciliation, quality summaries, and candidate projections. The optional HCRIS audit has a separately pinned source and report join. It does not enrich the earlier PUF silently. The offline financial workspace is `.hospital-data/phase5a`. Browser builds consume no Phase 5A files. [Cost report architecture and methodology](COST_REPORT_METHODOLOGY.md)
+
 ## Phase 3C regional proximity research boundary
 
 `data_pipeline/phase3c` separates mutable HRSA retrieval and replay, pinned federal reconciliation, independent evidence and rights evaluation, study-population extraction, service-specific proximity, coverage bounds and synthetic benchmarking. Restricted inputs and research diagnostics live under `.hospital-data/phase3c`. Vite has no Phase 3C input or route. [Research boundary](OBSERVED_ACCESSIBILITY.md)
