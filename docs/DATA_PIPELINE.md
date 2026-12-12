@@ -1,5 +1,22 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 3A
+
+Run from the HospitalScope root with Python 3.14.11. The lock contains 24 official file URLs and expected bytes and SHA-256. Acquiring missing inputs takes approximately 2.11 GB of downloads. Use the default ignored workspace and leave room for extracted shapefiles and snapshots.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-population.txt
+python -m data_pipeline.phase3a acquire
+python -m data_pipeline.phase3a build
+python -m data_pipeline.phase3a verify SNAPSHOT_SHA256
+```
+
+Use the exact SHA-256 printed by `build`. The `acquire` command verifies already cached files and records local receipts. `build` verifies all raw source bytes and operates offline. For an independent replay workspace, copy the pinned raw files to `.hospital-data/phase3a/replay/raw/` and run `python -m data_pipeline.phase3a --workspace .hospital-data/phase3a/replay build`. Compare both printed digests and verify their individual snapshots.
+
+The default workspace is `.hospital-data/phase3a/`. It holds `raw/`, `receipts/`, `snapshots/snapshot-<sha256>/` and `performance/`. The algorithm stages all outputs in a temporary workspace and publishes complete local snapshots by manifest digest. Per-run timing and peak memory remain outside the snapshot digest. Gzip sizes use DEFLATE level 6, for evaluating possible transfer sizes. No acquisition or observed Census input is part of routine CI.
+
+PyShp 3.1.14 (MIT) reads the file format. Shapely 2.2.0 (BSD-3-Clause) uses GEOS for geometry operations, validity and containment. Its linked native libraries retain their upstream licenses. The NumPy 2.5.5 wheel is a pinned Shapely dependency with BSD-3-Clause and bundled-component notices. The requirements file pins supported CPython 3.14 binary wheels by hash. These tools are only needed in the local and CI Python data-pipeline environments. [Population dataset](POPULATION_DATA.md) · [Data quality](DATA_QUALITY.md#phase-3a-population-results)
+
 The pipeline builds a local preliminary Texas provider inventory from the two pinned federal CSVs in [sources.json](../data_pipeline/sources.json). Python 3.14.11 provides CSV parsing, hashing, normalization, reconciliation, and output through the standard library. The acquisition step also uses the project's existing Node.js 24.15.0 for the Care Compare CSV because its public download endpoint returned HTTP 403 to Python's HTTP client during verification. No runtime packages, credentials, or service accounts are needed.
 
 ## Reproduce the inventory

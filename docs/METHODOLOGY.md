@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 3A population inputs
+
+The 2020 P1 and P5 source counts use matching 2020 boundaries. The ACS 2020–2024 period estimates use their applicable 2024 TIGER release and retain published uncertainties and statistical universes. Geographic representative points assign historical block weights to validated Census internal points. No hospital observations or synthetic facility coordinates participate in normalization or weighting. [Population methods](POPULATION_GEOGRAPHY.md) · [Statistical uncertainty](STATISTICAL_UNCERTAINTY.md)
+
 ## Inputs and assumptions
 
 One fictional weighted point represents each synthetic population location. Hospitals and population points have latitude and longitude in decimal degrees. Only facilities with the explicit `available` status are eligible. Each eligibility decision applies to the network as a whole at every point. A closure removes one available facility, with all other statuses, coordinates, and populations held fixed. Geographic assignment ignores bed counts and clinical service coverage.

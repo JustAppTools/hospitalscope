@@ -1,5 +1,9 @@
 # Limitations
 
+## Census population research
+
+Decennial counts are dated and subject to disclosure avoidance. ACS estimates describe a multi-year period with sampling and nonsampling error, table-specific coverage, and source annotations. Cross-vintage area overlap cannot by itself allocate population. Internal points approximate geographic units and do not locate individual residents. The population snapshot carries no independently validated hospital network or usage evidence. [Census sources](POPULATION_DATA.md) · [Quality findings](DATA_QUALITY.md#phase-3a-population-results)
+
 - Hospital and population records are fictional. Coordinates are illustrative. The sample provides no estimate of Texas facility coverage, population totals, or access.
 - Great-circle distances omit road topology, physical barriers, mode of transportation, traffic, travel times, and emergency response conditions. Map lines show modeled point-to-facility proximity.
 - Each population location uses a single point. Large or geographically dispersed communities can have substantial within-area variation. Results may change with the representation of population and data extent.
