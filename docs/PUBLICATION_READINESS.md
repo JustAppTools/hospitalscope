@@ -1,5 +1,7 @@
 # Publication readiness
 
+Phase 2C integrates only Level 1 in the static Texas Provider Explorer. The approved directory is generated from the same pinned CMS files with per-field provenance. Source comparisons and exports retain reported observations, and the synthetic map and simulator retain separate inputs. The results and gates for Levels 2–4 remain in force. [Explorer scope](PROVIDER_EXPLORER.md) · [Release workflow](DATA_PIPELINE.md#reproduce-the-phase-2c-static-release)
+
 The Phase 2B.1 directory is generated directly from the pinned CMS QIES Provider of Services and Care Compare CSVs. The directory pipeline does not open the state or geographic workspace. It retains dated observations as separate rows even when their CCNs agree. A provider observation describes what the named dataset reported. The current version includes historical POS termination rows and makes their regulatory status visible. A consumer should disclose source dates and offer history and source filters. [CMS Data reuse](https://data.cms.gov/about) · [Care Compare reuse](https://data.cms.gov/provider-data/topics/hospitals/about-data/)
 
 | Level                                                  | Evidence required                                                                                                                                                                                                                                                                                                       |

@@ -12,8 +12,8 @@ const docs = `${repository}/blob/main/docs`;
 
 const planned = [
   [
-    "Verified hospital inventory",
-    "Cross-reference Texas facility records and CMS data with source-specific identifiers and documented geocoding quality.",
+    "Verified physical campus evidence",
+    "Link independently supported locations with reviewed campus identity and service evidence.",
   ],
   [
     "Population and network accessibility",
@@ -42,6 +42,14 @@ export function Information({
               geographic coverage.
             </p>
             <div className="info-options">
+              <a href="#provider-explorer">
+                <Database size={23} />
+                <strong>Texas Provider Explorer</strong>
+                <span>
+                  Search the dated CMS directory and inspect source evidence.
+                </span>
+                <ArrowRight size={17} />
+              </a>
               <a href="#hospital-explorer">
                 <Building2 size={23} />
                 <strong>Hospital Explorer</strong>
@@ -80,6 +88,24 @@ export function Information({
     case "data-sources":
       return (
         <div className="info-stack">
+          <section className="panel info-section">
+            <h2>
+              <Database size={21} /> Observed CMS provider directory
+            </h2>
+            <p>
+              The Texas Provider Explorer uses the Q3 2026 Provider of Services
+              file and the November 12, 2026 Care Compare release. It preserves
+              separate observations and field provenance.
+            </p>
+            <p>
+              Reported addresses, CMS statuses and emergency service attributes
+              describe dated observations. Campus geography and current
+              operating evidence require separate validation.
+            </p>
+            <a className="text-link" href="#provider-explorer">
+              Open the provider directory <ArrowRight size={16} />
+            </a>
+          </section>
           <section className="panel info-section">
             <h2>
               <FlaskConical size={21} /> Synthetic Texas network
@@ -121,6 +147,31 @@ export function Information({
     case "methodology":
       return (
         <div className="info-stack">
+          <section className="panel info-section">
+            <h2>
+              <Database size={21} /> How provider observations are compared
+            </h2>
+            <p>
+              Provider Explorer counts dated CMS observations and distinct
+              identifiers separately. A CCN can cover multiple physical
+              campuses. The default view uses active-coded POS and the pinned
+              Care Compare release.
+            </p>
+            <p>
+              Compare reported names and address fields after case and spacing
+              normalization. Classification and ownership retain source
+              definitions. Missing emergency responses remain separate from a
+              reported “No.”
+            </p>
+            <p>
+              Operating status and physical closure require independent
+              evidence. The provider directory has no campus coordinates or
+              accessibility results.
+            </p>
+            <a className="text-link" href="#data-sources">
+              Review the source releases <ArrowRight size={16} />
+            </a>
+          </section>
           <section className="panel info-section">
             <h2>
               <BookOpen size={21} /> How a closure is modeled

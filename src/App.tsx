@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   Activity,
   BookOpen,
@@ -9,22 +9,28 @@ import {
   GitBranch,
   Info,
   LayoutDashboard,
+  ListFilter,
   MapPin,
   Menu,
   Waypoints,
   X,
 } from "lucide-react";
-import datasetUrl from "./data/synthetic-texas.json?url&no-inline";
-import type { AccessibilityDataset } from "./domain/models";
-import { Explorer } from "./ui/Explorer";
 import { Information } from "./ui/Information";
-import { Simulator, SyntheticNotice } from "./ui/Simulator";
+
+const ProviderExplorer = lazy(() => import("./provider/ProviderExplorer"));
+const SyntheticWorkspace = lazy(() => import("./ui/SyntheticWorkspace"));
 
 const pages = {
   overview: {
     title: "Overview",
     icon: LayoutDashboard,
     subtitle: "Explore the geography of hospital access and resilience.",
+  },
+  "provider-explorer": {
+    title: "Texas Provider Explorer",
+    icon: ListFilter,
+    subtitle:
+      "Search the federal hospital directory and compare dated CMS provider observations.",
   },
   "hospital-explorer": {
     title: "Hospital Explorer",
@@ -42,7 +48,7 @@ const pages = {
     title: "Data Sources",
     icon: Database,
     subtitle:
-      "Review the prototype’s inputs and candidate datasets for future research.",
+      "Review the observed CMS releases and the synthetic demonstration data.",
   },
   methodology: {
     title: "Methodology",
@@ -59,10 +65,6 @@ const pages = {
 } as const;
 
 type Page = keyof typeof pages;
-type DataState =
-  | { kind: "loading" }
-  | { kind: "ready"; dataset: AccessibilityDataset }
-  | { kind: "error"; detail: string };
 
 function readPage(): Page {
   const value = window.location.hash.slice(1);
@@ -72,13 +74,12 @@ function readPage(): Page {
 export default function App() {
   const [page, setPage] = useState(readPage);
   const [menu, setMenu] = useState(false);
-  const [data, setData] = useState<DataState>({ kind: "loading" });
-  const [attempt, setAttempt] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const firstPage = useRef(page);
   const { title, subtitle } = pages[page];
   const interactive =
     page === "impact-simulator" || page === "hospital-explorer";
+  const providerPage = page === "provider-explorer";
 
   useEffect(() => {
     function onHashChange() {
@@ -97,28 +98,6 @@ export default function App() {
       window.scrollTo(0, 0);
     }
   }, [page, title]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void import("./data/loadDataset")
-      .then(({ fetchDemoDataset }) =>
-        fetchDemoDataset(datasetUrl, controller.signal),
-      )
-      .then((dataset) => {
-        if (!controller.signal.aborted) setData({ kind: "ready", dataset });
-      })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted)
-          setData({
-            kind: "error",
-            detail:
-              error instanceof Error
-                ? error.message
-                : "The demonstration data could not be read.",
-          });
-      });
-    return () => controller.abort();
-  }, [attempt]);
 
   return (
     <div className="app-shell">
@@ -148,9 +127,17 @@ export default function App() {
           <ChevronRight className="breadcrumb-root" size={15} />
           <strong>{title}</strong>
         </div>
-        <span className="synthetic-badge">
-          <FlaskConical size={14} /> Synthetic data
-        </span>
+        {providerPage ? (
+          <span className="synthetic-badge observed-badge">
+            <Database size={14} /> Observed CMS data
+          </span>
+        ) : (
+          interactive && (
+            <span className="synthetic-badge">
+              <FlaskConical size={14} /> Synthetic data
+            </span>
+          )
+        )}
       </header>
       <aside
         className={`sidebar ${menu ? "sidebar--open" : ""}`}
@@ -167,21 +154,33 @@ export default function App() {
         </a>
         <nav className="side-nav" aria-label="Main navigation">
           <p>Workspace</p>
-          {(["overview", "hospital-explorer", "impact-simulator"] as const).map(
-            (id) => {
-              const { icon: Icon, title } = pages[id];
-              return (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={page === id ? "page" : undefined}
-                  onClick={() => setMenu(false)}
-                >
-                  <Icon size={18} /> {title}
-                </a>
-              );
-            },
-          )}
+          {(["overview", "provider-explorer"] as const).map((id) => {
+            const { icon: Icon, title } = pages[id];
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setMenu(false)}
+              >
+                <Icon size={18} /> {title}
+              </a>
+            );
+          })}
+          <p>Synthetic demo</p>
+          {(["hospital-explorer", "impact-simulator"] as const).map((id) => {
+            const { icon: Icon, title } = pages[id];
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setMenu(false)}
+              >
+                <Icon size={18} /> {title}
+              </a>
+            );
+          })}
           <p>Reference</p>
           {(["data-sources", "methodology", "about"] as const).map((id) => {
             const { icon: Icon, title } = pages[id];
@@ -201,9 +200,6 @@ export default function App() {
           <a href="https://github.com/JustAppTools/hospitalscope">
             <GitBranch size={17} /> <span>GitHub repository</span>
           </a>
-          <p>
-            <span className="small-dot" /> Phase 1 prototype
-          </p>
         </div>
       </aside>
       <div className="app-body">
@@ -215,47 +211,32 @@ export default function App() {
               </h1>
               <p>{subtitle}</p>
             </div>
-            {interactive && (
+            {(interactive || providerPage) && (
               <span className="region-badge">
                 <MapPin size={16} /> Texas, United States
               </span>
             )}
           </header>
-          {interactive ? (
-            <>
-              <SyntheticNotice />
-              {data.kind === "loading" && (
-                <section
-                  className="panel state-panel"
-                  aria-busy="true"
-                  role="status"
-                >
-                  Loading the synthetic Texas dataset…
+          {providerPage ? (
+            <Suspense
+              fallback={
+                <section className="panel state-panel" role="status">
+                  Loading Provider Explorer…
                 </section>
-              )}
-              {data.kind === "error" && (
-                <section className="panel state-panel" role="alert">
-                  <h2>Dataset unavailable</h2>
-                  <p>{data.detail}</p>
-                  <button
-                    type="button"
-                    className="button secondary"
-                    onClick={() => {
-                      setData({ kind: "loading" });
-                      setAttempt((value) => value + 1);
-                    }}
-                  >
-                    Retry loading
-                  </button>
+              }
+            >
+              <ProviderExplorer />
+            </Suspense>
+          ) : interactive ? (
+            <Suspense
+              fallback={
+                <section className="panel state-panel" role="status">
+                  Loading the synthetic demonstration…
                 </section>
-              )}
-              {data.kind === "ready" &&
-                (page === "impact-simulator" ? (
-                  <Simulator dataset={data.dataset} />
-                ) : (
-                  <Explorer dataset={data.dataset} />
-                ))}
-            </>
+              }
+            >
+              <SyntheticWorkspace page={page} />
+            </Suspense>
           ) : (
             <Information page={page} />
           )}

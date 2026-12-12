@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 2B.1 · Geographic recovery and publication readiness**. The browser application remains on the Phase 1 synthetic prototype.
+Current development phase is **Phase 2C · Texas Provider Explorer**. The observed directory and the fictional geographic demonstration use separate data paths.
+
+## December 9, 2026 · Phase 2B.1 review and Phase 2C execution
+
+- Reviewed federal provenance, historical rows, source allowlisting, restricted-data boundaries and the geographic holdout. Rebuilt and verified the Phase 2B.1 candidate release against both pinned CSVs. Confirmed PR #7 at `a7711b8`, merged at `8acf04a1ad3cd43c1835968d9c09a592f6388075`, synchronized `main`, and verified both post-merge jobs. Started `feat/phase-2c-provider-explorer` from that revision. [PR #7](https://github.com/JustAppTools/hospitalscope/pull/7) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/48456838528)
+- Generated and byte-verified the 541,890-byte static Level 1 projection. The built-in release verifier checks the exact CMS inputs and one-based CSV data row references. A synthetic publishing regression identified and corrected the previous ordinal check's first-row boundary. The finished release has 2,070 observations, 1,602 distinct CCNs and 468 shared identifiers. [Reproduction](DATA_PIPELINE.md#reproduce-the-phase-2c-static-release)
+- Added searchable filters, sorting, paging, observations and comparison, reported distribution tables and charts, and filtered or complete CSV/JSON export. Historic POS evidence stays visible with an explicit history filter. No derived campus, location or eligibility fields enter the release. [Explorer guide](PROVIDER_EXPLORER.md)
+- Passed 57 Python tests, 50 application unit tests, four integration tests and 15 Chromium tests. Axe checks found zero WCAG A/AA violations in the tested provider and simulation views. Ruff, Prettier, ESLint, TypeScript, production builds and release reproduction passed. Both npm dependency audits reported zero vulnerabilities. PyPI and OSV returned no advisories for the pinned Python tools.
+- Phase 3 should begin with versioned Census geographies and population estimates, with coverage and uncertainty documented. Keep observed accessibility calculations gated on an independently located, dated, service-specific network and evaluation of border effects. [Roadmap](ROADMAP.md)
 
 ## December 9, 2026 · Phase 2B review and 2B.1 execution
 

@@ -150,7 +150,7 @@ def validate_provider(record: dict, sources: dict[str, Source]) -> None:
         if (
             source_id not in CMS_TERMS
             or digest != source.data.sha256
-            or not 2 <= int(ordinal) <= source.record_count + 1
+            or not 1 <= int(ordinal) <= source.record_count
         ):
             raise PipelineError("Unreviewed provider directory source observation.")
         if set(fields) != FIELD_COLUMNS[source_id].keys():

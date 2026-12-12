@@ -33,6 +33,10 @@ The local pipeline links dated federal provider evidence, state licenses, candid
 
 The local build now produces a candidate directory of 2,070 publishable CMS provider observations with field-level provenance. A held-out pilot evaluated Census, OpenStreetMap and archived HIFLD data, with USGS centroids as a supplemental check. The location and service gates remain closed. The browser application continues to render its synthetic demonstration. [Publication levels](docs/PUBLICATION_READINESS.md) · [Geographic recovery](docs/GEOGRAPHIC_RECOVERY.md)
 
+## Phase 2C · Texas Provider Explorer
+
+Open **Texas Provider Explorer** to browse 2,070 dated CMS observations across 1,602 distinct identifiers. Search, combine filters, compare source records, inspect field-level provenance, or export CSV and JSON. The synthetic map and simulator remain under **Synthetic demo**. [Explorer guide](docs/PROVIDER_EXPLORER.md) · [Static release reproduction](docs/DATA_PIPELINE.md#reproduce-the-phase-2c-static-release)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

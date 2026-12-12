@@ -46,3 +46,7 @@ Maintain repeated CCNs and license associations and their effective dates. Group
 ## Phase 2B.1 held-out comparison
 
 Freeze sample rules and thresholds before geocoding addresses excluded from the original pilot. Compare the original strict screen with predefined route normalization on the same held-out addresses and measure agreement against separately sourced mapped hospital footprints. Archived imagery locations and USGS centroids supply supplemental disagreement measures with their own denominators. These measurements compare mapped features and provide no survey error estimate. Directory publication relies on reported source fields and verified reuse terms through a separate path. [Recovery protocol and results](GEOGRAPHIC_RECOVERY.md) · [Publication levels](PUBLICATION_READINESS.md)
+
+## Phase 2C directory analytics
+
+Compute tabulations directly from the approved provider observations. Count shared identifiers by the intersection of the source CCN sets. Source, class, ownership and reported city counts describe observations. CMS program status uses POS observations, and emergency reporting completeness uses Care Compare observations. Compare known names and reported address fields after case and spacing normalization, with postal codes compared at ZIP5. Display classifications and ownership side by side without asserting semantic equivalence across source vocabularies. [Explorer methodology](PROVIDER_EXPLORER.md)

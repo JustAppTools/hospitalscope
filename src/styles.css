@@ -201,6 +201,11 @@ svg {
   border-color: #f0d5a1;
   padding: 5px 9px;
 }
+.observed-badge {
+  background: #edf8f5;
+  color: #0b6258;
+  border-color: #c6e3db;
+}
 .region-badge {
   background: #fff;
   color: #374b6a;

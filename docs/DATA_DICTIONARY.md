@@ -41,6 +41,12 @@ GeoJSON coordinates use longitude then latitude in WGS84. Boundary features use 
 
 Every optional normalized value has a state and a value. `known` has a usable normalized value, `missing` indicates an absent value or field, `unknown` includes explicit unknown tokens and unrecognized codes, `not_applicable` marks inapplicable values, `conflicting` preserves incompatible evidence through the source observations, and `unverified` can carry a value that needs further checks. JSON `null` leaves a value unset. Boolean false and string zero remain explicit values when provided.
 
+## Phase 2C static directory
+
+The compact `texas-cms-providers.v1.json` contains the Level 1 schema, attribution, source metadata, counts, and ordered observation arrays. Each array contains source ID, one-based CSV data record ordinal, CCN, name, street, city, ZIP, county, classification, ownership, program participation, program status, initial certification survey date, program termination date and reported emergency services, in that order. County remains a FIPS value for POS and a reported name for Care Compare. State is `TX` for every observation and its source column is recorded in the schema.
+
+A direct string or boolean encodes a known value, JSON `null` encodes missing, and a two-element `[state, value]` array encodes `unknown`, `not_applicable`, `conflicting` or `unverified`. A populated unverified cell retains its reported text. A source-specific field map binds each observation to its CSV columns, file digest, reporting window or publication date, exact version and data URL. The logical observation key uses source ID, file digest and record number. [Export schemas](PROVIDER_EXPLORER.md#exports)
+
 ## Phase 2B.1 release files
 
 `provider_directory.json` contains source-specific `observations`. Each has an `observation_id` made from the CMS source ID, CSV SHA-256 and record number. Every member of `fields` contains `state`, `value` and `provenance`. `reported_emergency_services` is a nullable boolean, and `reporting_period` has dated `start` and `end` or a `published_on` date. Status and ownership reflect source definitions. `counts_by_source` counts observations and `distinct_provider_ids` counts distinct CMS IDs across the releases.

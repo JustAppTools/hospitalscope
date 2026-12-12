@@ -53,3 +53,7 @@ Geocoding, eligibility, and publication are distinct boundaries. Local map revie
 ## Phase 2B.1 directory and recovery boundary
 
 `data_pipeline.phase2b1.directory` reads the verified federal source CSVs directly. Source-derived fields and their evidence can be recomputed for an exact audit of a candidate export. `locations.py` reads archived HIFLD data through the standard-library SQLite GeoPackage reader and parses a separately licensed Texas OSM extract. The optional pinned Osmium toolchain is only used to create that local extract. `pilot.py` and `usgs.py` handle held-out evaluation and a separate supplemental comparison. `readiness.py` holds the gates for located records, campuses and services. All outputs stay local while the application remains on the synthetic inputs. [Reproduction](DATA_PIPELINE.md#reproduce-phase-2b1)
+
+## Phase 2C provider route
+
+`data_pipeline.phase2c.publish` verifies the Phase 2B.1 directory against the exact CMS bytes and produces a compact Level 1 artifact plus its SHA-256 release manifest. The Vite build accepts one approved provider asset and validates it offline. `src/provider/` owns the independent schema, browser loading, query, provenance, comparison and export logic. React loads this route and its data on demand. Separate entry points load the fictional simulation input only for the synthetic views. [Release workflow](DATA_PIPELINE.md#reproduce-the-phase-2c-static-release) · [Explorer behavior](PROVIDER_EXPLORER.md)
