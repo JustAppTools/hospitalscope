@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   Building2,
+  ChartNoAxesCombined,
   Database,
   FlaskConical,
   UsersRound,
@@ -57,6 +58,15 @@ export function Information({
                 <span>
                   Compare Texas counties and explore census tract profiles and
                   uncertainty.
+                </span>
+                <ArrowRight size={17} />
+              </a>
+              <a href="#financial-operational-explorer">
+                <ChartNoAxesCombined size={23} />
+                <strong>Hospital Financial and Operational Explorer</strong>
+                <span>
+                  Inspect historical CMS cost reports and compare financial and
+                  operational measures.
                 </span>
                 <ArrowRight size={17} />
               </a>
@@ -131,6 +141,20 @@ export function Information({
           </section>
           <section className="panel info-section">
             <h2>
+              <ChartNoAxesCombined size={21} /> CMS hospital cost reports
+            </h2>
+            <p>
+              The financial workspace uses the five pinned CMS Hospital Provider
+              Cost Report public-use releases for 2020–2024. Each observation
+              retains its original fiscal dates, worksheet scope and source
+              edition.
+            </p>
+            <a className="text-link" href="#financial-operational-explorer">
+              Open the financial workspace <ArrowRight size={16} />
+            </a>
+          </section>
+          <section className="panel info-section">
+            <h2>
               <FlaskConical size={21} /> Synthetic Texas network
             </h2>
             <p>
@@ -170,6 +194,24 @@ export function Information({
     case "methodology":
       return (
         <div className="info-stack">
+          <section className="panel info-section">
+            <h2>
+              <ChartNoAxesCombined size={21} /> How cost reports are compared
+            </h2>
+            <p>
+              Cost report comparisons use explicitly selected observations.
+              Overview percentiles describe eligible annual-length reports, use
+              valid indicator values and preserve nominal dollars. Cost report
+              history shares CMS identifiers with the provider directory. Campus
+              attribution requires separate evidence.
+            </p>
+            <a
+              className="text-link"
+              href={`${docs}/COST_REPORT_METHODOLOGY.md`}
+            >
+              Read the cost report methodology <ArrowRight size={16} />
+            </a>
+          </section>
           <section className="panel info-section">
             <h2>
               <Database size={21} /> How provider observations are compared
