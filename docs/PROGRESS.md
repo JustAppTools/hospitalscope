@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 2C · Texas Provider Explorer**. The observed directory and the fictional geographic demonstration use separate data paths.
+Current development phase is **Phase 3A · Texas population data infrastructure**. The Texas population snapshot is local research. The CMS Provider Explorer and fictional simulation stay available in the static application.
+
+## December 11, 2026 · Phase 2C review and Phase 3A execution
+
+- Replayed the Phase 2C CMS release byte for byte. Reviewed publication protections, search and combined filters, paging and sorting, provenance, historical source status, comparison and export states, formula guards, accessibility, and retry. The exact PR #8 head passed both jobs and had no blocking reviews or conflicts. Merged at `90b02f0621c0705050a2d59dec391245d13dc728`. Verified the two post-merge jobs and synchronized `main`. [PR #8](https://github.com/JustAppTools/hospitalscope/pull/8) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/48917740996)
+- Pinned and verified 24 Census files. The full 2020 census block sum equals the independent Texas resident count of 29,145,505. The ACS 2020–2024 statewide period estimate is 30,188,424. All selected Texas geography joins succeeded. The preliminary point set retained 449,044 validated-weight candidates and withheld 41 positive-count water-only blocks from the points. [Population findings](DATA_QUALITY.md#phase-3a-population-results)
+- Two independent offline builds produced the identical snapshot SHA-256 `322a5c8bfd7cb84851f82d47624a264be542bb432960dc067f0fb1750bfcd779`. Verified the manifests and all 27 content files in both workspaces. [Reproduction](DATA_PIPELINE.md#reproduce-phase-3a)
+- Passed 68 Python tests, 50 application unit tests, four integration tests, and 15 Chromium tests. Formatting, linting, strict TypeScript, production build, and a fresh download smoke test passed. Both npm audits reported zero known vulnerabilities. PyPI and OSV found no advisories for the locked Python packages checked.
+- Phase 3B can begin with county profiles, visible source periods and uncertainty, and measured on-demand regional layers. Phase 3C still requires independent campus location, dated service eligibility, and cross-border coverage. [Roadmap](ROADMAP.md)
 
 ## December 9, 2026 · Phase 2B.1 review and Phase 2C execution
 

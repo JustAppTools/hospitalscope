@@ -1,5 +1,31 @@
 # Phase 2A Texas inventory findings
 
+## Phase 3A population results
+
+The source review and local run used 24 checksum-pinned Census files totaling 2,105,415,959 bytes. All selected population identifiers joined one-to-one to a boundary in the compatible vintage. The denominator in each cell is the full Texas population record count at that level. The audit found zero missing population-to-boundary or boundary-to-population records, duplicate identifiers or polygon geometries, invalid areas or polygons, and invalid or out-of-boundary internal points.
+
+| Geography   | April 2020 P.L. 94-171 joined rows |            2020–2024 ACS joined rows |
+| ----------- | ---------------------------------: | -----------------------------------: |
+| State       |                              1 / 1 |                                1 / 1 |
+| County      |                          254 / 254 |                            254 / 254 |
+| Tract       |                      6,896 / 6,896 |                        6,896 / 6,896 |
+| Block group |                    18,638 / 18,638 |                      18,638 / 18,638 |
+| Block       |                  668,757 / 668,757 | ACS does not publish block estimates |
+
+The Texas legacy archive had 943,920 logical rows across all summary levels. The first-line P1 block total was **29,145,505**, equal to the independent Census Texas resident total. Block sums matched every published block group, tract, county and state P1 total. The number of units matched the 2020 Census tallies, and every block P1 count matched TIGER `POP20`. Texas had 606,045 group quarters residents in P5. Parent/child land and water area checks for matched hierarchy levels found no differences in the evaluated attributes. This is an attribute and containment audit. It does not measure every polygon intersection. [Independent resident total](https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf) · [Geographic tallies](https://www.census.gov/geographies/reference-files/time-series/geo/tallies.2020.html)
+
+The separate ACS B01003 statewide period estimate was **30,188,424** with the controlled margin annotation `*****`. County, tract and block-group B01003 point estimates each summed to that same statewide figure for this release. This observed equality does not guarantee additivity for other tables, aggregates, or releases. All 25,789 geographies had a population estimate. ACS published 25,546 numeric B01003 MOEs and 243 controlled MOEs. The twelve national table files contained between 299,181 and 616,690 rows each across all their released geographies. The Texas extracts retained 25,789 rows from each of nine tables and 7,151 rows from each of three tables. The ACS geography lookup contains 52 state or equivalent, 3,222 county or equivalent, 85,382 tract, and 242,297 block-group entries for the whole-geography categories selected.
+
+B08201 (vehicle), B27001 (insurance), and C18108 (disability) have no standard block-group rows in this Summary File. Those indicators use their source coverage. B19013 had 24,022 available median income estimates out of 25,789 Texas geographies. It had 1,767 unavailable estimate/MOE pairs (1,679 block groups and 88 tracts), and an additional 274 open-ended median MOEs. B19013 retained 23,748 numeric margins. The per-table JSON report includes all selected raw estimate and MOE states, Census tokens, and derived indicator denominators and completeness. [Indicator catalog](DEMOGRAPHIC_INDICATORS.md) · [Uncertainty](STATISTICAL_UNCERTAINTY.md)
+
+Of 668,757 blocks, 219,672 had zero published residents and carry no point weight. The Census boundary files identify 13,636 blocks with zero land area, consistent with the water-only tally. Of these, 41 carried a positive published P1 count (434 residents, including 13 in P5 group quarters). Their source values agree between P1 and TIGER. Those geographies have positive reported water area and their published counts remain in the analytical census totals. The underlying mechanism for individual water-only counts is unknown. The candidate points exclude those 41 and retain **449,044 points with 29,145,071 residents**, or 99.9985% of the published Texas weight.
+
+## Phase 3A publication size
+
+The 254-county compact JSON trial is 655,028 bytes or 188,279 bytes under gzip level 6. Other measured sizes include 1.52 MB/0.233 MB for detailed county JSONL, 38.4 MB/5.84 MB for tract JSONL, 119 MB/11.6 MB for block-group JSONL, and 19.7 MB/7.68 MB for the block points CSV. The analytical block JSONL alone is 528 MB/46.5 MB. These sizes exclude TIGER geometry. Use county-first loading and scoped regional requests for a later browser release. [Format comparison](POPULATION_DATA.md#publication-formats)
+
+The completed snapshot occupies 756,665,393 bytes, including its reports and manifest. The measured output data files total 81,565,073 bytes under gzip level 6. Two independent local offline builds, run concurrently in separate workspaces, finished in 698.1 and 695.6 seconds and peaked at 1,609.7 and 1,609.6 MiB per process. Source-byte verification precedes those measured build times. Both builds yielded `322a5c8bfd7cb84851f82d47624a264be542bb432960dc067f0fb1750bfcd779`, and every content file passed verification in both. [Replay instructions](DATA_PIPELINE.md#reproduce-phase-3a)
+
 Phase 2B.1 produced 2,070 publishable federal provider observations from 1,602 distinct CMS IDs. The separate 48-address holdout yielded 24 Census screen passes and four local OSM recovery leads. The location and service release levels remain empty under the frozen methodology. [Geographic recovery](GEOGRAPHIC_RECOVERY.md) · [Publication readiness](PUBLICATION_READINESS.md)
 
 Computed from the pinned CMS QIES Q3 2026 POS and Care Compare November 12, 2026 releases. The pipeline verified both complete files and produced the results below. Rows represent preliminary provider observations, and the matching unit is the CMS Certification Number (CCN). Physical campus verification is pending. Full reports and row-level evidence stay in the ignored local data workspace. [Reproduction instructions](DATA_PIPELINE.md)

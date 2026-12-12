@@ -37,6 +37,10 @@ The local build now produces a candidate directory of 2,070 publishable CMS prov
 
 Open **Texas Provider Explorer** to browse 2,070 dated CMS observations across 1,602 distinct identifiers. Search, combine filters, compare source records, inspect field-level provenance, or export CSV and JSON. The synthetic map and simulator remain under **Synthetic demo**. [Explorer guide](docs/PROVIDER_EXPLORER.md) · [Static release reproduction](docs/DATA_PIPELINE.md#reproduce-the-phase-2c-static-release)
 
+## Phase 3A · Texas population data infrastructure
+
+The local Census pipeline pins the 2020 Texas redistricting counts, 2020–2024 ACS estimates and uncertainty, and matching TIGER/Line geography. It produces reproducible population snapshots and candidate block weights for research. The static application continues to show the CMS Provider Explorer and synthetic workspace. [Population data](docs/POPULATION_DATA.md) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-3a)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

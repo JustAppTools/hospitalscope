@@ -1,5 +1,9 @@
 # Architecture
 
+## Phase 3A population boundary
+
+The `data_pipeline/phase3a` package separates acquisition and checksum verification, Census identifiers, table normalization, statistical utilities, polygon QA, and content-addressed reporting. Its local snapshot contains observations, compact source cells, point eligibility, and diagnostics. Original TIGER polygons stay in the pinned raw cache and their GEOIDs are referenced from normalized observations. GEOS and shapefile tooling are Python pipeline dependencies only. Phase 3A artifacts are confined to `.hospital-data/phase3a` and never enter the Vite input tree. [Pipeline and workspace](DATA_PIPELINE.md#reproduce-phase-3a)
+
 ## Phase 1 decisions
 
 | Decision                                   | Rationale and tradeoffs                                                                                                                                                                                                                                                                                                                                                         |

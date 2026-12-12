@@ -1,5 +1,22 @@
 # Data dictionary
 
+## Phase 3A population snapshot 1.0.0
+
+| Field or artifact                                  | Meaning                                                                                                                                                                                                              |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `geoid` and `parent_id`                      | Census geographic identity with vintage, short GEOID, and vintage-qualified parent. GEOIDs and their component codes are text.                                                                                       |
+| `source_id`, `reference_period`                    | Source release identifier and reference dates. Decennial is a single day. ACS is a period estimate.                                                                                                                  |
+| `land_m2`, `water_m2`                              | Published TIGER area attributes in square meters. Null indicates unavailable measurements.                                                                                                                           |
+| `boundary_reference`, `census_internal_point`      | Pinned TIGER archive and feature GEOID, plus the untransformed TIGER point in EPSG:4269 when available. Check geographic flags before use.                                                                           |
+| `resident_population`, `group_quarters_population` | P.L. 94-171 P1 and P5 counts at the Census reference date. `source_logical_record` traces back to both segment records.                                                                                              |
+| `estimates`                                        | Selected ACS estimates and derived measures, with independent value and margin states and explicit percentage denominators. `confidence_level` is 0.90.                                                              |
+| ACS paired cells                                   | Each pair is `[estimate, moe]`. A known unannotated cell is numeric. Other cells use `[state, value, annotation, source_token]`. `published_acs/` includes per-table original cells and one-based data row ordinals. |
+| `population_density_per_land_km2`                  | Population over compatible land area. For ACS the available sampling MOE is divided by the same area.                                                                                                                |
+| `publication`                                      | `local_research_candidate` for Phase 3A products.                                                                                                                                                                    |
+| `geography/block-points.csv`                       | GEOID, NAD83 longitude, latitude, P1 resident weight, and included P5 group quarters count. Refer to the exclusion CSV and geographic diagnostics for uncovered weight.                                              |
+
+[Indicator catalog](DEMOGRAPHIC_INDICATORS.md) · [Uncertainty](STATISTICAL_UNCERTAINTY.md) · [Geography](POPULATION_GEOGRAPHY.md)
+
 The Phase 1 fixture is one strict JSON object. Facility and population IDs are lowercase stable strings, unique within their corresponding record array.
 
 | Record and field                                      | Meaning and unit                                                                                                                          |

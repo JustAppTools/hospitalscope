@@ -56,7 +56,8 @@ jobs:
       - name: Verify pinned Python
         run: test "$(python --version)" = "Python $(cat .python-version)"
       - run: >-
-          python -m pip install --only-binary=:all: --require-hashes -r requirements-data-dev.txt
+          python -m pip install --only-binary=:all: --require-hashes
+          -r requirements-data-dev.txt -r requirements-population.txt
       - run: python -m ruff format --check data_pipeline tests/data_pipeline
       - run: python -m ruff check data_pipeline tests/data_pipeline
       - run: python -m unittest discover -s tests/data_pipeline -v
