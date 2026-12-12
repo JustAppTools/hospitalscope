@@ -1,0 +1,264 @@
+{
+  "independent_decennial": {
+    "geographic_counts_reference": "https://www.census.gov/geographies/reference-files/time-series/geo/tallies.2020.html",
+    "resident_population": 29145505,
+    "resident_total_reference": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf",
+    "units": {
+      "block": 668757,
+      "block_group": 18638,
+      "county": 254,
+      "state": 1,
+      "tract": 6896
+    }
+  },
+  "sources": {
+    "acs2024": {
+      "cadence": "Annual rolling five-year releases",
+      "coverage": "National source files; Texas state, county, tract and block-group extracts",
+      "documentation_url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "files": [
+        {
+          "bytes": 90707242,
+          "filename": "Geos20245YR.txt",
+          "format": "txt",
+          "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt"
+        },
+        {
+          "bytes": 5622840,
+          "filename": "ACS20245YR_Table_Shells.txt",
+          "format": "txt",
+          "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+        },
+        {
+          "bytes": 18313708,
+          "filename": "acsdt5y2024-b01003.dat",
+          "format": "dat",
+          "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
+        },
+        {
+          "bytes": 200356282,
+          "filename": "acsdt5y2024-b01001.dat",
+          "format": "dat",
+          "sha256": "1637b18a96881b81e050df1cd3d5ac38a33208b9b69b40e1dbeb3c4e13718f0e",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat"
+        },
+        {
+          "bytes": 17917916,
+          "filename": "acsdt5y2024-b19013.dat",
+          "format": "dat",
+          "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat"
+        },
+        {
+          "bytes": 42027042,
+          "filename": "acsdt5y2024-c17002.dat",
+          "format": "dat",
+          "sha256": "dc3dc675113683ec3ff2a0e29a840f43e03268151d7f14b922658d7306da5187",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat"
+        },
+        {
+          "bytes": 92292840,
+          "filename": "acsdt5y2024-b15003.dat",
+          "format": "dat",
+          "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat"
+        },
+        {
+          "bytes": 39968046,
+          "filename": "acsdt5y2024-b23025.dat",
+          "format": "dat",
+          "sha256": "264a5bd9367c5f58d9773fa4966fa94fe1e02f9c7106bc2ab39168d6de7c3e4a",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat"
+        },
+        {
+          "bytes": 119572124,
+          "filename": "acsdt5y2024-b27001.dat",
+          "format": "dat",
+          "sha256": "af9b1cad8178ebc85fa96a32b615a3f7a5f98ead7afabc68922614c68eb976ad",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27001.dat"
+        },
+        {
+          "bytes": 34424487,
+          "filename": "acsdt5y2024-c18108.dat",
+          "format": "dat",
+          "sha256": "8116247db31952c99ba053e6b0c767675a9674703b6b32e7705f1e4952f3b426",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c18108.dat"
+        },
+        {
+          "bytes": 65043091,
+          "filename": "acsdt5y2024-b08201.dat",
+          "format": "dat",
+          "sha256": "2f64e698223ba83f97b67dde4a34961a02f230e0359ffc69b9657b89a3df6b4d",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08201.dat"
+        },
+        {
+          "bytes": 45827971,
+          "filename": "acsdt5y2024-b11001.dat",
+          "format": "dat",
+          "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat"
+        },
+        {
+          "bytes": 83256772,
+          "filename": "acsdt5y2024-b03002.dat",
+          "format": "dat",
+          "sha256": "ef1a9310905393bf477820de8edb2935c1e9bdb356be65b5ee5fb6fceda911c1",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat"
+        },
+        {
+          "bytes": 56262227,
+          "filename": "acsdt5y2024-c16002.dat",
+          "format": "dat",
+          "sha256": "00a4427940568a454995afb64aaf34a29156943d659453bf5b7e066299a7d1f0",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c16002.dat"
+        }
+      ],
+      "geography_vintage": 2024,
+      "limitations": "Period estimates, sampling and nonsampling error, and table-specific geographic coverage.",
+      "organization": "U.S. Census Bureau",
+      "period_end": "2024-12-31",
+      "period_start": "2020-01-01",
+      "processing": "Verify table shells and geography; preserve values, MOEs and annotations; join compatible 2024 TIGER/Line.",
+      "published_on": "2026-01-29",
+      "redistribution": "Federal public-domain products. Cite the U.S. Census Bureau and the original release. Local research candidate only in this project.",
+      "release": "2020\u20132024 ACS 5-year",
+      "resolution": "Block group for selected detailed tables; tract or larger otherwise",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "title": "American Community Survey 5-Year Detailed Tables, Table-Based Summary File"
+    },
+    "pl2020": {
+      "cadence": "Decennial",
+      "coverage": "Texas file; whole state, county, tract, block group and block",
+      "documentation_url": "https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf",
+      "files": [
+        {
+          "bytes": 99593751,
+          "filename": "tx2020.pl.zip",
+          "format": "zip",
+          "sha256": "6fee8ca5759eb4942db25a59b8cbd3439ad4188279fccff87dac70a89ceca6ff",
+          "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/tx2020.pl.zip"
+        }
+      ],
+      "geography_vintage": 2020,
+      "limitations": "Disclosure avoidance affects small-area counts. Population refers to April 1, 2020.",
+      "organization": "U.S. Census Bureau",
+      "period_end": "2020-04-01",
+      "period_start": "2020-04-01",
+      "processing": "Join P1 and P5 segments to the geographical header by LOGRECNO.",
+      "published_on": "2021-08-12",
+      "redistribution": "Federal public-domain products. Cite the U.S. Census Bureau and the original release. Local research candidate only in this project.",
+      "release": "2020 Texas FTP release",
+      "resolution": "Counts to tabulation block",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "title": "2020 Census State Redistricting Data (P.L. 94-171) Legacy Summary File"
+    },
+    "tiger2020": {
+      "cadence": "Annual vintage and periodic layer revisions",
+      "coverage": "National state and county archives; Texas small-area archives",
+      "documentation_url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html",
+      "files": [
+        {
+          "bytes": 9757887,
+          "filename": "tl_2020_us_state.zip",
+          "format": "zip",
+          "sha256": "b22aca04fa63faadad6998dbd7c33aa0c612d8f92394d8df097a4f0e6507a97f",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2020/STATE/tl_2020_us_state.zip"
+        },
+        {
+          "bytes": 80644766,
+          "filename": "tl_2020_us_county.zip",
+          "format": "zip",
+          "sha256": "a490d33145b8cd308b0b53113d4bb31575b84a2b4cf6ec28fa5855be37559d8d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2020/COUNTY/tl_2020_us_county.zip"
+        },
+        {
+          "bytes": 31735429,
+          "filename": "tl_2020_48_tract.zip",
+          "format": "zip",
+          "sha256": "344ff6fc7d9618c15948f21742f94a811827312b4fda146dda0bd012166a23ef",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_48_tract.zip"
+        },
+        {
+          "bytes": 48945324,
+          "filename": "tl_2020_48_bg.zip",
+          "format": "zip",
+          "sha256": "c41e2e1da261d381fe87385640afc1230cbc7fb17e9e1d2a585c2e642ae23acb",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2020/BG/tl_2020_48_bg.zip"
+        },
+        {
+          "bytes": 746348959,
+          "filename": "tl_2020_48_tabblock20.zip",
+          "format": "zip",
+          "sha256": "c0e71f4bf463c2126e8fc3635eadc1465235e19c7fa45468606e3bcdfa989205",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_48_tabblock20.zip"
+        }
+      ],
+      "geography_vintage": 2020,
+      "limitations": "TIGER geography is designed for statistical purposes. Internal points are not household locations.",
+      "organization": "U.S. Census Bureau",
+      "period_end": "2020-01-01",
+      "period_start": "2020-01-01",
+      "processing": "Validate polygon and parent containment and retain original boundary references.",
+      "published_on": "2021-02-02",
+      "redistribution": "Federal public-domain products. Cite the U.S. Census Bureau and the original release. Local research candidate only in this project.",
+      "release": "2020 geographic vintage",
+      "resolution": "Full-resolution NAD83 polygons and representative internal points",
+      "tabblock20_population_update_published_on": "2022-02-23",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "title": "TIGER/Line Shapefiles"
+    },
+    "tiger2024": {
+      "cadence": "Annual vintage and periodic layer revisions",
+      "coverage": "National state and county archives; Texas small-area archives",
+      "documentation_url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html",
+      "files": [
+        {
+          "bytes": 9954307,
+          "filename": "tl_2024_us_state.zip",
+          "format": "zip",
+          "sha256": "ad00cbe66c7177091b668cee202e93d4a1ddcee271c28d1c9f9874af59c04b92",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2024/STATE/tl_2024_us_state.zip"
+        },
+        {
+          "bytes": 83913260,
+          "filename": "tl_2024_us_county.zip",
+          "format": "zip",
+          "sha256": "04e668d3502757c837c13444730547cd967f28a2c49aeffb873d1792ab2cb97b",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip"
+        },
+        {
+          "bytes": 32628659,
+          "filename": "tl_2024_48_tract.zip",
+          "format": "zip",
+          "sha256": "aca646a9adcf777ce2e9a8f9fc86c51f8270a14ca5f68f84a2749c3b6e4e69a1",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_48_tract.zip"
+        },
+        {
+          "bytes": 50301029,
+          "filename": "tl_2024_48_bg.zip",
+          "format": "zip",
+          "sha256": "289491f56d9c12d3646656625fd3047ea540047ad2245bc2e3e6b662be124573",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2024/BG/tl_2024_48_bg.zip"
+        }
+      ],
+      "geography_vintage": 2024,
+      "limitations": "TIGER geography is designed for statistical purposes. Internal points are not household locations.",
+      "organization": "U.S. Census Bureau",
+      "period_end": "2024-01-01",
+      "period_start": "2024-01-01",
+      "processing": "Validate polygon and parent containment and retain original boundary references.",
+      "published_on": "2024-09-25",
+      "redistribution": "Federal public-domain products. Cite the U.S. Census Bureau and the original release. Local research candidate only in this project.",
+      "release": "2024 geographic vintage",
+      "resolution": "Full-resolution NAD83 polygons and representative internal points",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "title": "TIGER/Line Shapefiles"
+    }
+  },
+  "state_abbreviation": "TX",
+  "state_fips": "48",
+  "version": "1.0.0"
+}
