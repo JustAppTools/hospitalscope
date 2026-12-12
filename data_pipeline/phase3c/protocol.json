@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "facility_evidence_as_of": "2026-12-11",
+  "oldest_positive_evidence": "2025-12-11",
+  "population_reference_date": "2020-04-01",
+  "study_counties": ["48077", "48485"],
+  "search_counties": [
+    "40031", "40033", "40067", "40085", "40137", "40141",
+    "48009", "48023", "48077", "48237", "48337", "48485", "48487", "48497", "48503"
+  ],
+  "federal_inventory_states": ["AR", "LA", "NM", "OK", "TX"],
+  "distance_thresholds_km": [10, 25, 50],
+  "maximum_campus_uncertainty_m": 250,
+  "coverage_rule": "Require corroborated inventory inside the reviewed area, bounded unresolved candidates, and a strict lower distance bound to all omitted search space beyond the selected distance upper bound.",
+  "pathway": "A dated official premises, construction, parcel or facility-map record must independently tie the service entrance or occupied hospital building to a public, documented coordinate or footprint. Record lineage, point definition, uncertainty and an independently sourced premises cross-check. Establish the provider-to-campus relationship independently of the proposed point. Apply rights checks to each field and dependent result.",
+  "service_rule": "Require positive dated campus-specific operating, service and general-public access evidence. Model general acute inpatient and general emergency separately. Evaluate conflicts and verified exclusions by campus."
+}
