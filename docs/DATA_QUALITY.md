@@ -1,5 +1,9 @@
 # Phase 2A Texas inventory findings
 
+## Phase 5A financial data quality
+
+The five CMS PUFs yielded 2,903 Texas reports for 620 distinct CCNs, with 156 short and 28 extended fiscal periods. The worksheet checks flagged 32 balance-sheet differences and 13 same-scope inpatient-day totals above available bed days. These and other anomalies remain visible in the local report. The separate HCRIS audit matched 429 exact report identities from the 584 Texas 2024 PUF reports and found 154 same-provider, same-period observations with another report number. [Complete Phase 5A findings](HOSPITAL_FINANCIAL_DATA.md)
+
 ## Phase 3B publication quality
 
 The source-approved and byte-verified projection covers 254 counties and 6,896 tracts in 254 county partitions, plus the Texas comparison row. The display audit verified 254 county features and 6,896 tract features against their matching 2024 TIGER GEOIDs. Source and output coverage passed shared-edge and polygon validity checks. [Measured display results](DISPLAY_GEOGRAPHY.md) · [Release checks](POPULATION_PUBLICATION.md)

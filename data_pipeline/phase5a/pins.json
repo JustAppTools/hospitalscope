@@ -1,0 +1,143 @@
+{
+  "cadence": "Annual PUF snapshots; earlier cohorts can be refreshed or corrected",
+  "coverage": "National public-use cost reports for Medicare-certified institutional hospital reporting entities present in the CMS extract",
+  "dictionary": {
+    "bytes": 377560,
+    "filename": "dictionary.pdf",
+    "format": "pdf",
+    "sha256": "40342bb506d4c39ad6a3306d188f414e97e683c8c7241aa5e0975bdc59c87b81",
+    "url": "https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf"
+  },
+  "hcris_fy2024": {
+    "archive_last_modified": "2026-10-05T23:50:08Z",
+    "bytes": 135705434,
+    "filename": "HOSP10FY2024.ZIP",
+    "format": "zip",
+    "members": {
+      "HOSP10_2024_alpha.csv": 145534467,
+      "HOSP10_2024_nmrc.csv": 673482184,
+      "HOSP10_2024_rpt.csv": 584815
+    },
+    "release_date": "2026-10-06",
+    "retrieved_at_utc": "2026-12-12T05:02:32+00:00",
+    "sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2",
+    "update_date": "2026-09-30",
+    "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP"
+  },
+  "methodology": {
+    "bytes": 44553,
+    "filename": "methodology.pdf",
+    "format": "pdf",
+    "sha256": "a3e710413d8ef8d4f083f894c56526823b561af7a0e8bbebdf0b18d056063153",
+    "url": "https://data.cms.gov/sites/default/files/2026-09/16b44b10-5cc2-49cf-8f06-0af2bb28fb8b/Hospital%20Provider%20Cost%20Report%20Methodology.pdf"
+  },
+  "methodology_extract_date": "2026-09-18",
+  "missing": "Empty columns indicate unavailable PUF cells. A literal zero is preserved independently.",
+  "organization": "Centers for Medicare & Medicaid Services",
+  "processing": "Validate the complete national CSV before selecting reported state. Preserve each report, exact source fields and fiscal dates, and compare exact provider identifiers without campus inference.",
+  "quality": "Administrative submissions, with distinct reporting and extract dates and incomplete field coverage. Billing charges, revenues, costs and expenses have different scopes.",
+  "releases": [
+    {
+      "catalog_label": "Hospital Provider Cost Report : 2020-12-04",
+      "catalog_modified_on": "2026-09-30",
+      "catalog_temporal": ["2020-01-01", "2020-12-31"],
+      "cohort": 2020,
+      "column_count": 117,
+      "data": {
+        "bytes": 4127703,
+        "filename": "CostReport_2020_Final.csv",
+        "format": "csv",
+        "sha256": "1c9eb532587ed02e4703a1bf954900dc2e886132419ec722fb101919a3680883",
+        "url": "https://data.cms.gov/sites/default/files/2026-09/3751e76b-c99e-48d0-b1e5-0706d9eeaf4d/CostReport_2020_Final.csv"
+      },
+      "header_sha256": "5622e50c6c41ad7e1cedbca4c045f31c0a614f39b9b159621d75710090ee76fd",
+      "official_created_on": null,
+      "retrieved_at_utc": "2026-12-12T05:00:59+00:00",
+      "rows": 6060,
+      "version": "4ebc26db-f8f2-4f7e-89cd-a5bc84dcbfbd"
+    },
+    {
+      "catalog_label": "Hospital Provider Cost Report : 2021-12-05",
+      "catalog_modified_on": "2026-10-05",
+      "catalog_temporal": ["2021-01-01", "2021-12-31"],
+      "cohort": 2021,
+      "column_count": 117,
+      "data": {
+        "bytes": 4133308,
+        "filename": "CostReport_2021_Final.csv",
+        "format": "csv",
+        "sha256": "9ad1c3655dab084e7c9666c2103aba6422f555b5acb1e860d5c80a572acfb6af",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/8b21076c-309e-4eff-a3fe-bd11dff527ca/CostReport_2021_Final.csv"
+      },
+      "header_sha256": "5622e50c6c41ad7e1cedbca4c045f31c0a614f39b9b159621d75710090ee76fd",
+      "official_created_on": null,
+      "retrieved_at_utc": "2026-12-12T05:00:59+00:00",
+      "rows": 6058,
+      "version": "98b7383e-ad67-44d5-a7d8-0a80a92a72c1"
+    },
+    {
+      "catalog_label": "Hospital Provider Cost Report : 2022-12-06",
+      "catalog_modified_on": "2026-10-05",
+      "catalog_temporal": ["2022-01-01", "2022-12-31"],
+      "cohort": 2022,
+      "column_count": 117,
+      "data": {
+        "bytes": 4132213,
+        "filename": "CostReport_2022_Final.csv",
+        "format": "csv",
+        "sha256": "4633eaa53eed156bb6480ba76c4fad426236a3b4f7a345a77f12bd511c427a4f",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/1be4ec08-6d9d-4e05-b871-c4d74fe81089/CostReport_2022_Final.csv"
+      },
+      "header_sha256": "5622e50c6c41ad7e1cedbca4c045f31c0a614f39b9b159621d75710090ee76fd",
+      "official_created_on": null,
+      "retrieved_at_utc": "2026-12-12T05:01:00+00:00",
+      "rows": 6069,
+      "version": "8457c184-a531-40db-8597-2497fec80c7a"
+    },
+    {
+      "catalog_label": "Hospital Provider Cost Report : 2023-12-06",
+      "catalog_modified_on": "2026-10-05",
+      "catalog_temporal": ["2023-01-01", "2023-12-31"],
+      "cohort": 2023,
+      "column_count": 117,
+      "data": {
+        "bytes": 4155060,
+        "filename": "CostReport_2023_Final.csv",
+        "format": "csv",
+        "sha256": "0412fb0050b58260b1c94d4d7cbe43e249d30f37deed9e6727df705fd648b878",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/e48e1326-aeeb-4ad4-acf6-a506871b6d20/CostReport_2023_Final.csv"
+      },
+      "header_sha256": "5622e50c6c41ad7e1cedbca4c045f31c0a614f39b9b159621d75710090ee76fd",
+      "official_created_on": null,
+      "retrieved_at_utc": "2026-12-12T05:00:59+00:00",
+      "rows": 6109,
+      "version": "f08d4c46-c0e4-4bcb-a54a-c62c87d59251"
+    },
+    {
+      "catalog_label": "Hospital Provider Cost Report : 2024-01-02",
+      "catalog_modified_on": "2026-10-05",
+      "catalog_temporal": ["2024-01-01", "2024-12-31"],
+      "cohort": 2024,
+      "column_count": 117,
+      "data": {
+        "bytes": 4153389,
+        "filename": "CostReport_2024_Final.csv",
+        "format": "csv",
+        "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv"
+      },
+      "header_sha256": "5622e50c6c41ad7e1cedbca4c045f31c0a614f39b9b159621d75710090ee76fd",
+      "official_created_on": "2026-10-02",
+      "retrieved_at_utc": "2026-12-12T05:00:59+00:00",
+      "rows": 6109,
+      "version": "bcddce31-68ff-4475-9024-77f6eb3a1e96"
+    }
+  ],
+  "resolution": "Cost report, keyed by HCRIS report number and CMS CCN; actual fiscal dates accompany each record",
+  "reuse": "Public use file; CMS general public-domain guidance applies to federal work. No dataset-specific restriction identified. Attribute CMS, retain the release identity and disclose project calculations.",
+  "source_catalog": "https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report",
+  "source_catalog_url": "https://data.cms.gov/data.json",
+  "terms_url": "https://data.cms.gov/about",
+  "title": "Hospital Provider Cost Report",
+  "version": "1.0.0"
+}

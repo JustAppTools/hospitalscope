@@ -1,0 +1,27 @@
+# Financial indicators
+
+The [versioned indicator catalog](../data_pipeline/phase5a/indicators.py) defines each supported PUF column, worksheet, scope and unit. The CMS data dictionary supplies the source definitions. Codes retain their source meaning even if dataset labels shorten a definition. [CMS data dictionary](https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf)
+
+| Reported group           | Measures and source context                                                                                                                                                                                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Patient revenue          | Inpatient and outpatient revenue from G2 I 28, and total patient revenue, deductions and net patient revenue from G3 lines 1–3. Deductions include contractual adjustments, discounts and other revenue deductions.                                              |
+| Expenses and net results | G3 operating expenses, patient-service income, other income, income subtotal, other expenses and net income. Worksheet A salary expense, A7 depreciation, and Worksheet C total costs and combined gross charges have their separate scopes.                     |
+| Balance sheet            | Worksheet G cash on hand and in banks, accounts receivable, current/fixed/other/total assets, current and long-term liabilities, total liabilities and fund balances. Cash retains the worksheet definition, which includes certain deposits and instruments.    |
+| Uncompensated care       | Worksheet S10 charity care cost, total bad debt expense, non-Medicare uncompensated care cost, and total unreimbursed and uncompensated care cost. The bad debt item uses the CMS charge-based definition. These measures overlap and are retained individually. |
+| Payer measures           | S10 Medicaid net revenue, Medicaid charges and stand-alone CHIP net revenue. Worksheet E reports DRG amounts other than outliers, disproportionate share adjustment, and IME payments. These are specific items and do not exhaust the payer's payments.         |
+
+PUF gross charges describe billed amounts. The file also reports costs, income, liabilities, and selected reimbursement measures under separate definitions. The project has not verified audited statements for these reporting entities. Historical dollars remain nominal and unadjusted for inflation. Reported money and FTEs use exact decimal text, original reported syntax and sign. Counts are JSON integers. Derived decimals use half-even rounding to four places. Display precision can be lower in a future release.
+
+## Derived financial measures
+
+| Name                        | Formula                               | Unit and limits                                                                                                                            |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Patient-service margin      | G3 line 5 ÷ line 3 × 100              | Percent. Patient-service income relative to net patient revenue.                                                                           |
+| Report-total margin         | G3 line 29 ÷ (line 3 + line 25) × 100 | Percent. Net income per net patient revenue plus other income. G3 line 26 is an income subtotal that already subtracts operating expenses. |
+| Current ratio               | G line 11 ÷ line 45                   | Ratio. Negative current assets make this interpretation invalid.                                                                           |
+| Liabilities-to-assets ratio | G line 51 ÷ line 36                   | Ratio. Negative liabilities make this interpretation invalid.                                                                              |
+| Patient revenue deductions  | G3 line 2 ÷ line 1 × 100              | Percent. Includes the full range of reported deductions.                                                                                   |
+
+Each ratio requires valid fiscal dates, documented compatible scope, available inputs and a positive denominator. A blank cell, invalid number, ambiguous source field or invalid denominator remains explicit. Signed financial values and large ratios are preserved. Specific ratios whose absolute value exceeds 100% are flagged for review. The pipeline intentionally leaves broader operating margin, a charity-care burden ratio and general financial distress measures for separate definition and evidence. One loss or outlier does not establish financial distress.
+
+The accounting checks use reported worksheet relationships, including G3 net revenue and patient-service income, total income and net income, G asset and liability components, and balance-sheet equality. The tolerance is $2 in nominal source dollars, and incomplete equations remain insufficient. Flagged differences are retained. These checks do not compare costs or charges across unlike worksheets and do not offset missing components with zeros.

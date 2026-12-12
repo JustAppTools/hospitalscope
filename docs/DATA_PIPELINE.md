@@ -1,5 +1,25 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 5A
+
+Use pinned Python 3.14.11. The PUF build uses the Python standard library. The existing locked population dependencies remain part of the repository's complete test setup. The provider reconciliation uses the already pinned POS and Care Compare cache. Use `python -m data_pipeline acquire` if that cache is absent. Fetch the five exact PUF CSVs and two reference PDFs once, then build and verify offline.
+
+```sh
+python -m data_pipeline.phase5a acquire
+python -m data_pipeline.phase5a build --state TX
+python -m data_pipeline.phase5a verify bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f
+python -m data_pipeline.phase5a benchmark bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f
+python -m unittest discover -s tests/data_pipeline -v
+```
+
+For the optional HCRIS audit, place the official FY 2024 archive at `.hospital-data/phase5a/hcris/HOSP10FY2024.ZIP`. The audit verifies the exact byte count, digest and archive members before streaming the selected tables. The ZIP is independent of normal builds and tests. [Official archive](https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP) · [Source lock](../data_pipeline/phase5a/pins.json)
+
+```sh
+python -m data_pipeline.phase5a audit-hcris --state TX
+```
+
+The snapshot includes the report and pair ledgers, quality summary, source and worksheet provenance, and the local-only candidate files. Verification checks all content paths, lengths and digests. Wall time, peak memory and gzip measurements are reported separately from the content digest.
+
 ## Reproduce Phase 3C
 
 Use Python 3.14.11 and the pinned population and development requirements. The offline replay expects the existing verified CMS raw files, Phase 3A snapshot and county ZIP, and Phase 2B.1 HIFLD GeoPackage. Use the prior reproduction commands to restore those inputs if needed. The HRSA capture is a mutable-service retrieval. Run the optional acquisition command only to create a fresh retrieval, then select its returned digest if examining that new snapshot.

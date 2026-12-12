@@ -1,5 +1,9 @@
 # Data sources
 
+## Phase 5A research sources
+
+The CMS Hospital Provider Cost Report PUF is the primary financial source. The selected 2020–2024 editions share a verified 117-column layout and retain distinct version UUIDs and source fiscal periods. The FY 2024 CMS HCRIS raw archive separately verifies selected worksheet cells and report provenance. Both are CMS public-use products. Source rights, dates and known limits are documented with the exact local pins. [Financial source assessment](HOSPITAL_FINANCIAL_DATA.md#verified-source-releases) · [Source lock](../data_pipeline/phase5a/pins.json)
+
 ## Phase 3C research sources
 
 HRSA supplied a mutable EPSG:4326 retrieval for five states. The captured geographic records lack a verified official edition, coordinate verification metadata and specific redistribution rights. Federal provider files and Census geography remain pinned to their prior releases. The local source assessment records HRSA lineage, source versions, retrieval windows, state and operator evidence and units. [Source assessment and snapshot digests](FACILITY_NETWORK_VALIDATION.md)
