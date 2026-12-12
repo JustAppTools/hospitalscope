@@ -1,6 +1,22 @@
-# Draft Texas hospital data permission requests
+# Draft hospital data permission requests
 
-These two drafts are for an authorized project representative. The current evidence policy keeps transformed Texas records local while written permission is unresolved. The HHSC Hospital Licensing team handles these facility types. DSHS Center for Health Statistics GIS publishes a GIS Service Requests channel and can route data-owner questions. Ask either recipient to forward the question to the appropriate licensing or legal contact. Texas public-records access is a separate process from permission to republish a transformed dataset. [HHSC licensing contacts](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/contact-hcfr-program-staff) · [DSHS GIS Service Requests](https://www.dshs.texas.gov/center-health-statistics/geographic-information-system-gis/gis-service-requests) · [HHSC open records](https://www.hhs.texas.gov/contact/open-records-policy-procedures)
+## Draft for the HRSA GIS program
+
+**Suggested subject** — Release documentation and reuse terms for CMS Approved Facilities hospital geography
+
+Hello HRSA GIS team,
+
+I am writing on behalf of HospitalScope, an open-source project researching geographic proximity to hospital services. We examined the Hospitals and Critical Access Hospitals layers in the CMS Approved Facilities MapServer. Could you identify the source CMS extract and effective date represented by the layer, any dated downloadable edition, and the refresh schedule? We would also appreciate documentation of how the coordinates were assigned, what they represent, whether accuracy or verification dates are available, and whether any locator or premises data came from a separate provider.
+
+Could you confirm the applicable permissions for publishing selected coordinate fields and for reusing and distributing geographic results derived from them? We would use the information in an attributed research application and downloadable results. Please specify applicable attribution, restrictions, or the appropriate office that can make this determination.
+
+Thank you,
+
+[Authorized HospitalScope representative]
+
+## Texas agency contacts
+
+These drafts are for an authorized project representative. The current evidence policy keeps transformed Texas records local while written permission is unresolved. The HHSC Hospital Licensing team handles these facility types. DSHS Center for Health Statistics GIS publishes a GIS Service Requests channel and can route data-owner questions. Ask either recipient to forward the question to the appropriate licensing or legal contact. Texas public-records access is a separate process from permission to republish a transformed dataset. [HHSC licensing contacts](https://www.hhs.texas.gov/providers/health-care-facilities-regulation/contact-hcfr-program-staff) · [DSHS GIS Service Requests](https://www.dshs.texas.gov/center-health-statistics/geographic-information-system-gis/gis-service-requests) · [HHSC open records](https://www.hhs.texas.gov/contact/open-records-policy-procedures)
 
 ## Draft for HHSC Hospital Licensing
 

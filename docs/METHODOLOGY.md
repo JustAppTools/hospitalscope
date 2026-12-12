@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 5A finance and utilization
+
+Cost reports retain the fiscal period and reporting entity as supplied. Signed monetary observations use exact decimals and nominal source units. Historical occupancy divides same-scope inpatient days by available bed days. Other derived ratios and worksheet checks preserve denominator and scope constraints. Provider-level reconciliation and structural longitudinal screening run separately. [Fiscal methods](COST_REPORT_METHODOLOGY.md) · [Financial measures](FINANCIAL_INDICATORS.md) · [Operational measures](OPERATIONAL_INDICATORS.md)
+
 ## Phase 3C service-specific proximity
 
 The regional protocol independently screens each campus position, provider relationship, operation, service and general-public access. The proximity engine uses spherical geographic distance, Census representative point weights and conservative bounds for campus uncertainty and omitted alternatives. Search geography and inventory completeness are separate. The pilot held regional observed results. [Protocol](REGIONAL_RESEARCH_PILOT.md) · [Analytical methods](OBSERVED_ACCESSIBILITY.md)
