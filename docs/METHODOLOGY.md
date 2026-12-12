@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 3C service-specific proximity
+
+The regional protocol independently screens each campus position, provider relationship, operation, service and general-public access. The proximity engine uses spherical geographic distance, Census representative point weights and conservative bounds for campus uncertainty and omitted alternatives. Search geography and inventory completeness are separate. The pilot held regional observed results. [Protocol](REGIONAL_RESEARCH_PILOT.md) · [Analytical methods](OBSERVED_ACCESSIBILITY.md)
+
 ## Phase 3B descriptive population analysis
 
 County and tract comparisons use matching ACS periods and statistical universes. Texas comparisons use the Census-published statewide estimate and uncertainty. Mapped classes use fixed Texas quantiles by geographic level, and the profile shows decennial counts separately. No change measure is derived from the two population products. [Explorer and comparison methods](COMMUNITY_POPULATION_EXPLORER.md) · [Display limits](DISPLAY_GEOGRAPHY.md)

@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 3B · Community Population Explorer**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace.
+Current development phase is **Phase 3C · Regional hospital proximity research**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace.
+
+## December 11, 2026 · Phase 3B integration and Phase 3C regional research
+
+- Reviewed Phase 3B's source allowlist, the geographic and statistical validation, browser loading, export protection, and release boundaries. Reproduced all 511 assets byte for byte under manifest `a5446580a45bc2719013e29aefbb74f72c416deb54812895a3dee44f0c1de6c2` and verified the Phase 3A snapshot. PR #10 at `4b56ab82867b378acf75aa1b4b73c25352c81249` had two successful jobs and no blocking findings or conflicts. Merged at `b9b0659d82f4c0e205f2aa20759f7d6fcca0b4b8`, synchronized local `main`, and verified both post-merge jobs. [PR #10](https://github.com/JustAppTools/hospitalscope/pull/10) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/48929523856)
+- Captured and replayed 1,435 HRSA rows from two layers across five states. Screened 45 regional provider IDs and two unlinked leads. Municipal, state, operator and federal evidence clarified site identity and service leads. None reached geographic Level 2, campus Level 3, or Level 4 for either service. Source reuse, premises point accuracy, current operations and network completeness remain unresolved. [Source and facility findings](FACILITY_NETWORK_VALIDATION.md)
+- Reconciled all 139,568 Wichita–Clay residents in 3,531 validated 2020 Census points. Zero residents were excluded and all 139,568 have unresolved hospital coverage. Adding Oklahoma improved the geographic bound for a 25 km search from 3,019 to 139,568 resident weight. Geometry and completeness remain separate. [Pilot and protocol](REGIONAL_RESEARCH_PILOT.md)
+- Implemented the offline proximity and uncertainty engine, site and release decisions, county and tract reporting, and synthetic population resolution and hypothetical removal checks. Validated up to 449,044 fictional origins against independent scalar distance samples. Withheld the observed release and interface. [Engine](OBSERVED_ACCESSIBILITY.md) · [Benchmarks and sensitivity](ACCESSIBILITY_SENSITIVITY.md)
+- Passed 90 Python tests, 56 application unit tests, four integration tests and 21 Chromium tests, including keyboard and axe checks. Formatting, linting, strict TypeScript, production build and dependency audits also passed. Next, obtain independent dated premises geometry with publishable rights and complete campus-level operation, service, public-access and coverage adjudication before reviewing a public pilot.
 
 ## December 11, 2026 · Phase 3A review and Phase 3B publication
 

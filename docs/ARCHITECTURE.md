@@ -1,5 +1,9 @@
 # Architecture
 
+## Phase 3C regional proximity research boundary
+
+`data_pipeline/phase3c` separates mutable HRSA retrieval and replay, pinned federal reconciliation, independent evidence and rights evaluation, study-population extraction, service-specific proximity, coverage bounds and synthetic benchmarking. Restricted inputs and research diagnostics live under `.hospital-data/phase3c`. Vite has no Phase 3C input or route. [Research boundary](OBSERVED_ACCESSIBILITY.md)
+
 ## Phase 3B Community Population Explorer boundary
 
 `data_pipeline/phase3b` projects approved Census state, county and tract records from the pinned Phase 3A snapshot and validates the simplified display coverage. `src/population` separates manifest and observation validation, requests, indicator measurements, map rendering, profile and comparison rendering, and exports. Vite verifies every committed asset during an offline build. One county release and map load on entry. County-specific tract requests occur when the user opens a region. Leaflet renders local display geometry without tile requests. The CMS, population, and synthetic workspaces load their data independently. [Publication workflow](POPULATION_PUBLICATION.md)
