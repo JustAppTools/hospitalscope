@@ -6,12 +6,20 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { releaseManifest, validateDirectory } from "./src/provider/dataset.ts";
 import sourceLock from "./data_pipeline/sources.json" with { type: "json" };
+import { verifyPopulationRelease } from "./src/population/build.ts";
 
 export default defineConfig({
   base: "./",
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: "verify-population-release",
+      apply: "build",
+      buildStart() {
+        verifyPopulationRelease();
+      },
+    },
     {
       name: "verify-provider-release",
       apply: "build",
