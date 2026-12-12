@@ -1,5 +1,7 @@
 # Hospital financial and operational data
 
+Phase 5B approved the PUF-only browser projection after replaying the Phase 5A snapshot. Release 1.0.0 includes all 2,903 Texas reports and 620 CCNs. The raw HCRIS audit and expanded research snapshot remain local. [Public release, reproduction and measurements](FINANCIAL_PUBLICATION.md)
+
 Phase 5A builds a local, provider-level research snapshot from the CMS Hospital Provider Cost Report public-use file. It covers 2,903 Texas observations for 620 CCNs across five cohorts, with 52 reported indicators and eight derived indicators. Source CSVs, research evidence and candidate outputs live under `.hospital-data/phase5a`. The application continues to serve its independently approved provider and population releases and its fictional simulation. [Cost report methodology](COST_REPORT_METHODOLOGY.md) · [Financial indicators](FINANCIAL_INDICATORS.md) · [Operational indicators](OPERATIONAL_INDICATORS.md)
 
 ## Verified source releases

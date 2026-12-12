@@ -1,5 +1,9 @@
 # Data sources
 
+## Phase 5B approved financial projection
+
+The public application uses the five Phase 5A CMS Hospital Provider Cost Report PUF editions for 2020–2024. The source lock records each edition, URL, modification and retrieval dates, expected schema, checksum and coverage. Observations represent Medicare institutional reporting entities that reported Texas addresses in these files. CMS revises PUF cohorts periodically. Check the actual files, dictionaries, release notes and reuse terms before any refresh. Phase 5B publishes scoped ratios and measures with original fiscal periods, explicit missingness and CMS attribution. HCRIS audit values and state and campus evidence remain local. [Source lock](../data_pipeline/phase5a/pins.json) · [Publication review](FINANCIAL_PUBLICATION.md)
+
 ## Phase 5A research sources
 
 The CMS Hospital Provider Cost Report PUF is the primary financial source. The selected 2020–2024 editions share a verified 117-column layout and retain distinct version UUIDs and source fiscal periods. The FY 2024 CMS HCRIS raw archive separately verifies selected worksheet cells and report provenance. Both are CMS public-use products. Source rights, dates and known limits are documented with the exact local pins. [Financial source assessment](HOSPITAL_FINANCIAL_DATA.md#verified-source-releases) · [Source lock](../data_pipeline/phase5a/pins.json)

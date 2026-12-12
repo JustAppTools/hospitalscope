@@ -53,6 +53,10 @@ The offline engine and bounded Wichita–Clay study document geographic distance
 
 The local cost-report pipeline verifies five CMS editions and processes Texas provider reports with their actual fiscal periods, source definitions, validated financial and operational measures, and field provenance. It also checks selected values against the separately released HCRIS archive. Candidate publication files are measured locally for a future Financial and Operational Explorer. [Financial data and findings](docs/HOSPITAL_FINANCIAL_DATA.md) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-5a)
 
+## Phase 5B · Hospital Financial and Operational Explorer
+
+Browse all 2,903 approved Texas CMS cost reports across 620 reporting CCNs from the 2020–2024 cohorts. Inspect actual fiscal periods, source values and formulas for 52 reported and eight derived indicators. Apply descriptive peer filters, compare up to three report observations, or download documented CSV and JSON. The financial workspace uses separate static assets and preserves each source's dated evidence. [Explorer guide](docs/FINANCIAL_OPERATIONAL_EXPLORER.md) · [Publication and reproduction](docs/FINANCIAL_PUBLICATION.md) · [Comparison rules](docs/REPORT_COMPARISON.md)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

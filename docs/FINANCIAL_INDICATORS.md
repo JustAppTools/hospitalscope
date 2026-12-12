@@ -1,5 +1,7 @@
 # Financial indicators
 
+The Financial and Operational Explorer displays the original PUF column, worksheet and availability state for each approved field. Derived values expose their exact formula and source inputs. The overview uses eligible annual-length observations and reports valid denominators. [Report comparisons](REPORT_COMPARISON.md)
+
 The [versioned indicator catalog](../data_pipeline/phase5a/indicators.py) defines each supported PUF column, worksheet, scope and unit. The CMS data dictionary supplies the source definitions. Codes retain their source meaning even if dataset labels shorten a definition. [CMS data dictionary](https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf)
 
 | Reported group           | Measures and source context                                                                                                                                                                                                                                      |
