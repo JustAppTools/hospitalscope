@@ -1,5 +1,7 @@
 # Texas population data
 
+Phase 3B publishes a selected state, county, and tract projection of the specific Phase 3A snapshot. The approved browser assets keep immutable release hashes and source-specific values. [Static release](POPULATION_PUBLICATION.md)
+
 Phase 3A creates a local, versioned research snapshot. The source locks and generated schema identify each artifact, reporting period, geographic vintage, and source variable. Retrieval receipts record the verified SHA-256, byte count, official URL, and cache and verification times. The analytical snapshot excludes retrieval times. [Source lock](../data_pipeline/phase3a/sources.json) · [Reproduction](DATA_PIPELINE.md#reproduce-phase-3a)
 
 | Product                                    | Population reference                                                      | Publication                                                                    | Use                                                                                                |

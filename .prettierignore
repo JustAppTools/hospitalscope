@@ -1,6 +1,8 @@
 package-lock.json
 public/geography/*.geojson
 public/data/texas-cms-providers.v1.json
+public/population/
+src/population/release-pin.json
 dist/
 coverage/
 playwright-report/

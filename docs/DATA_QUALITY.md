@@ -1,5 +1,9 @@
 # Phase 2A Texas inventory findings
 
+## Phase 3B publication quality
+
+The source-approved and byte-verified projection covers 254 counties and 6,896 tracts in 254 county partitions, plus the Texas comparison row. The display audit verified 254 county features and 6,896 tract features against their matching 2024 TIGER GEOIDs. Source and output coverage passed shared-edge and polygon validity checks. [Measured display results](DISPLAY_GEOGRAPHY.md) · [Release checks](POPULATION_PUBLICATION.md)
+
 ## Phase 3A population results
 
 The source review and local run used 24 checksum-pinned Census files totaling 2,105,415,959 bytes. All selected population identifiers joined one-to-one to a boundary in the compatible vintage. The denominator in each cell is the full Texas population record count at that level. The audit found zero missing population-to-boundary or boundary-to-population records, duplicate identifiers or polygon geometries, invalid areas or polygons, and invalid or out-of-boundary internal points.

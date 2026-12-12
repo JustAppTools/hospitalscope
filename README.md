@@ -41,6 +41,10 @@ Open **Texas Provider Explorer** to browse 2,070 dated CMS observations across 1
 
 The local Census pipeline pins the 2020 Texas redistricting counts, 2020–2024 ACS estimates and uncertainty, and matching TIGER/Line geography. It produces reproducible population snapshots and candidate block weights for research. The static application continues to show the CMS Provider Explorer and synthetic workspace. [Population data](docs/POPULATION_DATA.md) · [Reproduction](docs/DATA_PIPELINE.md#reproduce-phase-3a)
 
+## Phase 3B · Community Population Explorer
+
+Browse all 254 Texas counties, open county-partitioned census tract maps and profiles, and compare ACS estimates with uncertainty. Export source-attributed profiles and filtered indicators for research. [Explorer guide](docs/COMMUNITY_POPULATION_EXPLORER.md) · [Publication reproduction](docs/POPULATION_PUBLICATION.md)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

@@ -12,12 +12,16 @@ import {
   ListFilter,
   MapPin,
   Menu,
+  UsersRound,
   Waypoints,
   X,
 } from "lucide-react";
 import { Information } from "./ui/Information";
 
 const ProviderExplorer = lazy(() => import("./provider/ProviderExplorer"));
+const PopulationExplorer = lazy(
+  () => import("./population/PopulationExplorer"),
+);
 const SyntheticWorkspace = lazy(() => import("./ui/SyntheticWorkspace"));
 
 const pages = {
@@ -31,6 +35,12 @@ const pages = {
     icon: ListFilter,
     subtitle:
       "Search the federal hospital directory and compare dated CMS provider observations.",
+  },
+  "community-population-explorer": {
+    title: "Community Population Explorer",
+    icon: UsersRound,
+    subtitle:
+      "Explore and compare Texas communities using Census counts and ACS estimates.",
   },
   "hospital-explorer": {
     title: "Hospital Explorer",
@@ -80,6 +90,7 @@ export default function App() {
   const interactive =
     page === "impact-simulator" || page === "hospital-explorer";
   const providerPage = page === "provider-explorer";
+  const populationPage = page === "community-population-explorer";
 
   useEffect(() => {
     function onHashChange() {
@@ -131,6 +142,10 @@ export default function App() {
           <span className="synthetic-badge observed-badge">
             <Database size={14} /> Observed CMS data
           </span>
+        ) : populationPage ? (
+          <span className="synthetic-badge observed-badge">
+            <Database size={14} /> Aggregate Census data
+          </span>
         ) : (
           interactive && (
             <span className="synthetic-badge">
@@ -154,7 +169,13 @@ export default function App() {
         </a>
         <nav className="side-nav" aria-label="Main navigation">
           <p>Workspace</p>
-          {(["overview", "provider-explorer"] as const).map((id) => {
+          {(
+            [
+              "overview",
+              "provider-explorer",
+              "community-population-explorer",
+            ] as const
+          ).map((id) => {
             const { icon: Icon, title } = pages[id];
             return (
               <a
@@ -211,7 +232,7 @@ export default function App() {
               </h1>
               <p>{subtitle}</p>
             </div>
-            {(interactive || providerPage) && (
+            {(interactive || providerPage || populationPage) && (
               <span className="region-badge">
                 <MapPin size={16} /> Texas, United States
               </span>
@@ -226,6 +247,16 @@ export default function App() {
               }
             >
               <ProviderExplorer />
+            </Suspense>
+          ) : populationPage ? (
+            <Suspense
+              fallback={
+                <section className="panel state-panel" role="status">
+                  Loading Community Population Explorer…
+                </section>
+              }
+            >
+              <PopulationExplorer />
             </Suspense>
           ) : interactive ? (
             <Suspense

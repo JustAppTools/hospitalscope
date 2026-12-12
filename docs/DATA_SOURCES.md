@@ -85,6 +85,8 @@ The isolated conversion used the two checksummed Census archives. Mapshaper 0.8.
 
 ### Population and geography
 
+Phase 3B publishes selected Texas county and tract profiles from the verified 2020 P.L. 94-171 and 2020–2024 ACS releases. Statewide comparison values are source-published. County and tract outlines are a 2024 TIGER/Line display derivative. Attribution travels with the application and research exports. [Publication release and source allowlist](POPULATION_PUBLICATION.md)
+
 Phase 3A selected the 2020 Texas P.L. 94-171 legacy release, 2020–2024 ACS five-year table-based Summary File, and 2020 and 2024 TIGER/Line archives. The original candidate assessments below provide context for changes or additional sources. The population guide records the actual release decision, reuse assessment, and PEP and relationship-file considerations. [Population guide](POPULATION_DATA.md) · [Phase 3A source lock](../data_pipeline/phase3a/sources.json)
 
 | Source                                       | Access, resolution, and cadence                                                                                                                                                                                    | Use and limitations                                                                                                                                                                                                                                                                                                                                                                                                                              |

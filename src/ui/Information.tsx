@@ -4,6 +4,7 @@ import {
   Building2,
   Database,
   FlaskConical,
+  UsersRound,
   Waypoints,
 } from "lucide-react";
 
@@ -47,6 +48,15 @@ export function Information({
                 <strong>Texas Provider Explorer</strong>
                 <span>
                   Search the dated CMS directory and inspect source evidence.
+                </span>
+                <ArrowRight size={17} />
+              </a>
+              <a href="#community-population-explorer">
+                <UsersRound size={23} />
+                <strong>Community Population Explorer</strong>
+                <span>
+                  Compare Texas counties and explore census tract profiles and
+                  uncertainty.
                 </span>
                 <ArrowRight size={17} />
               </a>
@@ -104,6 +114,19 @@ export function Information({
             </p>
             <a className="text-link" href="#provider-explorer">
               Open the provider directory <ArrowRight size={16} />
+            </a>
+          </section>
+          <section className="panel info-section">
+            <h2>
+              <UsersRound size={21} /> Aggregate Census population data
+            </h2>
+            <p>
+              The Explorer uses 2020 Census P.L. 94-171 counts and 2020–2024 ACS
+              estimates. The map uses simplified 2024 TIGER/Line boundaries for
+              display.
+            </p>
+            <a className="text-link" href="#community-population-explorer">
+              Open the population workspace <ArrowRight size={17} />
             </a>
           </section>
           <section className="panel info-section">

@@ -1,3 +1,5 @@
+import { csvCell } from "../data/csv";
+export { csvCell } from "../data/csv";
 import { fieldProvenance, METHOD_URL, releaseManifest } from "./dataset";
 import type { Directory, FieldName, Observation } from "./dataset";
 import {
@@ -49,22 +51,6 @@ export function makeProviderExport(
       };
     }),
   };
-}
-
-export function csvCell(value: unknown): string {
-  let displayed =
-    value == null
-      ? ""
-      : typeof value === "object"
-        ? JSON.stringify(value)
-        : String(value);
-  // Keep untrusted cells as text even when whitespace or format characters hide a formula prefix.
-  if (
-    /^[\p{White_Space}\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]/u.test(displayed) ||
-    /^[\t\r\n]/.test(displayed)
-  )
-    displayed = `'${displayed}`;
-  return `"${displayed.replaceAll('"', '""')}"`;
 }
 
 export function providerCsv(

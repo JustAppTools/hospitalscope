@@ -1,5 +1,7 @@
 # Texas demographic indicator catalog
 
+The Community Population Explorer uses this catalog for its county and tract profiles, map selector, comparison pages and exports. The indicator's source table defines the statistical universe. In the employment and age-specific measures, the selected denominator defines the subset used for the displayed percentage. [Explorer guide](COMMUNITY_POPULATION_EXPLORER.md)
+
 The 2020–2024 ACS five-year variables below use each listed table's paired `TABLE_E###` estimate and `TABLE_M###` 90% margin of error. The snapshot schema records the original source labels, statistical universes, and observed geographic availability from the pinned table shells and data files. Ranges in this table include both endpoints. [Summary File documentation](https://www.census.gov/programs-surveys/acs/data/summary-file.html)
 
 | Indicator                                            | Table  | Numerator line(s)                                                           | Denominator line(s) | Universe and unit                                                                                                                                                                                                     |
