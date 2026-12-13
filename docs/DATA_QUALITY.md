@@ -1,5 +1,9 @@
 # Phase 2A Texas inventory findings
 
+## Phase 5C historical evidence
+
+Of 2,283 adjacent pairs, the original structural screen passed 1,932. The additional enrollment transaction screen withheld five, giving 1,927 structural-only comparisons before indicator availability. The browser preserves all decision reasons and source references. Verify source dates, published sample denominators and the withholding behavior before any protocol revision. [Continuity results](REPORTING_ENTITY_CONTINUITY.md) · [Panel denominators](FINANCIAL_PANEL_METHODOLOGY.md)
+
 ## Phase 5B financial release checks
 
 The five published cohorts contain 577, 577, 578, 587 and 584 Texas observations respectively. The full set contains 2,719 annual-length, 156 short and 28 extended fiscal periods. Under the approved eligibility rules, 2,719 enter the initial summary denominator before indicator availability is applied. Among 2,903 observations, 1,381 have a report review flag, 614 have a history flag, and 550 have one or more invalid derived inputs. These groups can overlap. Each release row and field was matched to a pinned source replay. The financial view retains zero, missing and invalid inputs as distinct states, and shows uncapped historical occupancy proxies and extreme margins. [Financial figures and checks](HOSPITAL_FINANCIAL_DATA.md) · [Quality interface](FINANCIAL_OPERATIONAL_EXPLORER.md#descriptive-summaries-and-quality)

@@ -57,6 +57,10 @@ The local cost-report pipeline verifies five CMS editions and processes Texas pr
 
 Browse all 2,903 approved Texas CMS cost reports across 620 reporting CCNs from the 2020–2024 cohorts. Inspect actual fiscal periods, source values and formulas for 52 reported and eight derived indicators. Apply descriptive peer filters, compare up to three report observations, or download documented CSV and JSON. The financial workspace uses separate static assets and preserves each source's dated evidence. [Explorer guide](docs/FINANCIAL_OPERATIONAL_EXPLORER.md) · [Publication and reproduction](docs/FINANCIAL_PUBLICATION.md) · [Comparison rules](docs/REPORT_COMPARISON.md)
 
+## Phase 5C · Historical financial intelligence
+
+Use **Historical analysis** to inspect actual fiscal histories, compare supported report pairs, view monetary amounts in nominal or 2024 dollars, and examine balanced and unbalanced reporting panels. **Peer benchmarks** compares a selected observation with a documented descriptive group. The application now uses a horizontal research header and an expanded Population atlas. [Historical Explorer](docs/HISTORICAL_FINANCIAL_ANALYSIS.md) · [Design and screenshots](docs/VISUAL_IDENTITY.md) · [Windows reproduction](docs/HISTORICAL_FINANCIAL_PUBLICATION.md#windows-reproduction)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

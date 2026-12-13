@@ -1,5 +1,9 @@
 # Data sources
 
+## Phase 5C historical sources
+
+Three pinned transaction-only CMS CHOW releases supply dated enrollment changes. The BLS national all-items monthly CPI-U supports 2024-dollar comparisons for verified fiscal dates. The 2023-based CMS IPPS input-price basket and separately pinned FY 2024 HCRIS archive support local sensitivity checks. Observe source windows, release metadata and redistribution boundaries before changing any pin. The acquisition selects no owner-level datasets. [Phase 5C source lock](../data_pipeline/phase5c/pins.json) · [Source and publication rules](HISTORICAL_FINANCIAL_PUBLICATION.md)
+
 ## Phase 5B approved financial projection
 
 The public application uses the five Phase 5A CMS Hospital Provider Cost Report PUF editions for 2020–2024. The source lock records each edition, URL, modification and retrieval dates, expected schema, checksum and coverage. Observations represent Medicare institutional reporting entities that reported Texas addresses in these files. CMS revises PUF cohorts periodically. Check the actual files, dictionaries, release notes and reuse terms before any refresh. Phase 5B publishes scoped ratios and measures with original fiscal periods, explicit missingness and CMS attribution. HCRIS audit values and state and campus evidence remain local. [Source lock](../data_pipeline/phase5a/pins.json) · [Publication review](FINANCIAL_PUBLICATION.md)

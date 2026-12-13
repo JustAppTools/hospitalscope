@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Historical research overlays
+
+Historical observation positions reference the ordered Phase 5B index. Fiscal factors retain inclusive source dates and exact rational strings for flow and stock treatments. Decision rows reference earlier and later observation positions, a bounded reason code, the full reason list, applicable transaction positions and the original structural result. Transaction entries preserve effective date, subject role, type, and edition and CSV record ordinal. Panel rows retain fiscal end year, eligible and valid denominators and nearest-rank percentiles. Peer values are an explicitly projected 19-column subset of original measurements. [Artifacts and schemas](HISTORICAL_FINANCIAL_PUBLICATION.md)
+
 ## Public financial observations
 
 `public/finance/manifest.json` contains the approved identity source columns and full indicator catalog. Monetary values, FTEs and ratios use decimal text. Counts are JSON integers. Detailed records retain canonical values, original source strings, evidence states and unavailable reasons. Source edition, report number and CSV ordinal form the stable observation ID. Actual fiscal dates are ISO 8601 dates. Duration counts both its start and end dates. Browse and overview arrays use the manifest indicator order and share a report identity index. JSON research exports use named fields keyed by indicator ID. [Artifact structure](FINANCIAL_PUBLICATION.md#artifact-layout)

@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 5B · Hospital Financial and Operational Explorer**. The application displays an approved CMS cost-report projection alongside the Census, CMS provider and synthetic workspaces. Observed accessibility and advanced closure research are deferred pending independent evidence.
+Current development phase is **Phase 5C · Historical financial intelligence and independent visual identity**. The application displays the approved CMS and Census workspaces, historical finance and the synthetic demonstrations. Observed accessibility and advanced closure research are deferred pending independent evidence.
+
+## December 13, 2026 · Phase 5B integration and Phase 5C
+
+- Reviewed PR #13 at `5d0237fbe8c8a8a50be30cc79913b965bb7b7da1` with two passing jobs and no blocking reviews or conflicts. Verified all 633 Phase 5A snapshot files and replayed the 624 Phase 5B artifacts plus bindings. Passed 103 Python, 60 TypeScript unit, four integration and 28 Chromium tests and the audits. Merged at `dcef777287c45bb541a88fbb78c4285e007104f8`, synchronized `main` and verified both post-merge jobs. [PR #13](https://github.com/JustAppTools/hospitalscope/pull/13) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/49134246974)
+- Replaced the sidebar with horizontal research navigation. Authored the geographic mark and favicon, redesigned the workspace catalog and all existing routes, and enlarged the Census atlas. Preserved existing fragments and exact CCN links. Captured desktop and mobile layouts at six widths. [Design system](DESIGN_SYSTEM.md) · [Visual verification](VISUAL_IDENTITY.md)
+- Froze the financial comparison and peer protocol. Re-acquired seven federal inputs from an empty cache. Verified 71 BLS monthly cells, three CMS CHOW editions, their two documents and the CMS operating basket package. Audited the separate pinned HCRIS ledger. The resulting 1,927 structural pairs provide no independent continuity proof. The balanced panel has 216 CCNs and the unbalanced panel has 589. [Continuity and revision results](REPORTING_ENTITY_CONTINUITY.md) · [Sensitivity](PEER_BENCHMARKING.md)
+- Generated and replayed the four-file historical release `407a7c776beb20150a7b8b882e72b3662a429b709fb4f099aa31d309430d626a`. Integrated historical timelines, exact monetary conversion, panels, benchmarks and research exports. Passed 110 Python, 63 TypeScript unit, four integration and 33 Chromium tests. Formatting, lint checks, strict TypeScript, the static build, production and full npm audits and pinned Python advisory checks passed. Verified all 1,136 earlier approved financial, population and provider files in the build. [Reproduction and performance](HISTORICAL_FINANCIAL_PUBLICATION.md)
+- Recommended Phase 6 starts with a prespecified aggregate equity protocol, ACS uncertainty, comparison denominators and reproducible regional reports. Financial and geographic cross-workspace attribution requires independently corroborated entity and campus relationships. [Roadmap](ROADMAP.md)
 
 ## December 12, 2026 · Phase 5A integration and Phase 5B
 

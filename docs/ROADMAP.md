@@ -1,6 +1,6 @@
 # Roadmap
 
-Phase 5B adds the approved Financial and Operational Explorer. Phase 5C should validate historical reporting continuity, the effect of filing gaps, alternative peer definitions, comparable fiscal windows and any real-dollar convention before publishing trend estimates. Resume observed accessibility and advanced closure work after the independently located and dated service network is adequate. [Geographic evidence dependencies](GEOGRAPHIC_EVIDENCE_PLAN.md)
+Phase 5C adds historical report comparisons, purchasing-power equivalents, descriptive peers and an independent research design. Phase 6 can develop an equity and reporting protocol using approved aggregate Census and provider evidence. Observed accessibility and advanced closure work depend on an independently located and dated service network. [Geographic evidence dependencies](GEOGRAPHIC_EVIDENCE_PLAN.md)
 
 | Phase                                                | Scope and evidence needed                                                                                                                                                                                     |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

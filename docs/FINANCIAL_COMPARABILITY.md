@@ -1,5 +1,7 @@
 # Financial comparability
 
+Phase 5C preserves this structural baseline and adds an explicit dated enrollment transaction screen, actual fiscal-year panels and descriptive financial peers. Additional positive continuity, formal risk adjustment and campus attribution remain separate questions. [Phase 5C protocol](PHASE_5C_PROTOCOL.md) · [Observed decisions](REPORTING_ENTITY_CONTINUITY.md)
+
 The five verified cohorts share an exact ordered 117-column header and a CMS-linked dictionary. Matching names and order support a common parser. They do not prove unchanged filing instructions, reimbursement rules, accounting treatment, payer participation or reporting scope. The source references include Form CMS-2552-10 line identifiers and the actual cost report period. Comparisons across resolved reporting entities and policy periods need separate review.
 
 Candidate pairs have the same known CCN, adjacent reported annual-length periods without overlap, an unchanged fiscal start cycle, and agreement on available reported state, control code, broad provider type, CCN facility class, rurality, street and name. Unknown values and flagged competing or out-of-cohort reports block a structural candidate. Exact fiscal dates and available fields remain separately visible. The screen can withhold valid pairs when formatting changes. It cannot prove organizational continuity across ownership transitions, mergers, service-line changes, campus consolidation or reassignment of a CCN. A later directory observation does not update the historical cost record.

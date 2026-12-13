@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 import { chromium } from "@playwright/test";
 
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:4174/hospitalscope/";
-const out = ".hospital-data/phase5b";
+const out = process.argv[3] ?? ".hospital-data/phase5b";
 const screenshots = join(out, "screenshots");
 mkdirSync(screenshots, { recursive: true });
 const url = new URL("#financial-operational-explorer", baseUrl).href;
