@@ -178,6 +178,14 @@ test("keyboard users can skip, choose map facilities and navigate reference page
     "Methodology",
     "About",
   ]) {
+    if (title !== "Overview") {
+      const summary = nav.getByText(
+        title === "Hospital Explorer" ? "Simulations" : "Research & Methods",
+        { exact: true },
+      );
+      await summary.focus();
+      await page.keyboard.press("Enter");
+    }
     await nav.getByRole("link", { name: title }).focus();
     await page.keyboard.press("Enter");
     await expect(
@@ -202,10 +210,14 @@ test("mobile and tablet layouts fit without page-wide scrolling and navigation w
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("link", {
-      name: "HospitalScope Access & Resilience Intelligence",
-    }),
+    page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Overview" }),
   ).toBeFocused();
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByText("Simulations", { exact: true })
+    .click();
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Hospital Explorer" })

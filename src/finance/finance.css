@@ -1,6 +1,6 @@
 .finance-workspace {
-  --fin-accent: #126050;
-  --fin-pale: #e7f5ef;
+  --fin-accent: var(--brand);
+  --fin-pale: var(--violet-soft);
   display: grid;
   gap: 16px;
   min-width: 0;
@@ -12,16 +12,15 @@
   gap: 24px;
   align-items: center;
   padding: 24px;
-  border: 1px solid #c1dbd1;
-  border-radius: 14px;
-  background: linear-gradient(125deg, #e5f4ee, #f7fbf9);
+  border-block: 1px solid var(--violet-border);
+  border-radius: 0;
+  background: var(--violet-soft);
 }
 
 .fin-release h2,
 .fin-box h2 {
   margin: 0 0 8px;
-  font-size: 1.23rem;
-  font-weight: 700;
+  font: 600 1.49rem/1.18 var(--editorial);
   letter-spacing: -0.025em;
 }
 
@@ -51,16 +50,14 @@
   flex-direction: column-reverse;
   justify-content: center;
   padding: 12px 15px;
-  border: 1px solid #c9dfd6;
-  border-radius: 10px;
-  background: #fff;
+  border-left: 1px solid var(--violet-border);
 }
 
 .fin-release dd {
   margin: 0;
   font-size: clamp(1.15rem, 2vw, 1.7rem);
   font-weight: 750;
-  color: #123d34;
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -74,9 +71,9 @@
   flex-wrap: wrap;
   gap: 6px;
   padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fff;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
 }
 
 .fin-tabs button,
@@ -102,20 +99,20 @@
 
 .fin-tabs button[aria-pressed="true"],
 .fin-button[aria-pressed="true"] {
-  border-color: #acd0c0;
-  color: #155043;
-  background: var(--fin-pale, #e7f5ef);
+  border-color: var(--violet-border);
+  color: var(--brand);
+  background: var(--fin-pale, var(--violet-soft));
 }
 
 .fin-button.fin-primary {
-  border-color: #126050;
+  border-color: var(--brand);
   color: #fff;
-  background: #126050;
+  background: var(--brand);
 }
 
 .fin-button:is(:hover, :focus-visible):enabled,
 .fin-tabs button:hover {
-  box-shadow: inset 0 0 0 1px #508675;
+  box-shadow: inset 0 0 0 1px var(--brand);
 }
 
 .fin-button:disabled {
@@ -191,7 +188,7 @@
   padding: 5px 10px;
   border-radius: 6px;
   background: var(--fin-pale);
-  color: #155043;
+  color: var(--brand);
   font-size: 0.82rem;
   font-weight: 650;
 }
@@ -248,7 +245,7 @@
 }
 
 .fin-box summary {
-  color: #185c4d;
+  color: var(--brand);
   cursor: pointer;
   font-weight: 700;
 }
@@ -286,12 +283,12 @@
 }
 
 .fin-table thead th {
-  background: #edf3f6;
+  background: var(--violet-soft);
   vertical-align: middle;
 }
 
 .fin-table tr:nth-child(even) {
-  background: #f8fafb;
+  background: var(--paper-shade);
 }
 
 .fin-table tr[data-selected="true"],
@@ -396,9 +393,9 @@
 .fin-provenance {
   margin: 16px 0;
   padding: 13px;
-  border: 1px solid #c7ddd4;
+  border: 1px solid var(--violet-border);
   border-radius: 8px;
-  background: #f7fbfa;
+  background: var(--canvas);
 }
 
 .fin-counts {
@@ -437,7 +434,7 @@
 }
 
 .finance-workspace :focus-visible {
-  outline: 2px solid #126050;
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
 
