@@ -2,15 +2,19 @@ import { readHistory, readIndex, readManifest, readOverview } from "./dataset";
 import type { BrowseIndex, Manifest, Provider } from "./dataset";
 import pin from "./release-pin.json";
 
-async function fetchAsset(
+export async function fetchVerifiedAsset(
+  directory: "finance" | "financial-history",
   path: string,
   expected: typeof pin,
   signal?: AbortSignal,
 ): Promise<unknown> {
-  const response = await fetch(`${import.meta.env.BASE_URL}finance/${path}`, {
-    signal: signal ?? null,
-    cache: "no-cache",
-  });
+  const response = await fetch(
+    `${import.meta.env.BASE_URL}${directory}/${path}`,
+    {
+      signal: signal ?? null,
+      cache: "no-cache",
+    },
+  );
   if (!response.ok)
     throw new Error(
       `The financial file could not be downloaded (HTTP ${response.status}).`,
@@ -37,11 +41,13 @@ function asset(manifest: Manifest, path: string, signal?: AbortSignal) {
   const expected = manifest.artifacts[path];
   if (!expected)
     throw new Error("This financial file is not in the approved manifest.");
-  return fetchAsset(path, expected, signal);
+  return fetchVerifiedAsset("finance", path, expected, signal);
 }
 
 export async function loadFinancialIndex(signal: AbortSignal) {
-  const manifest = readManifest(await fetchAsset("manifest.json", pin, signal));
+  const manifest = readManifest(
+    await fetchVerifiedAsset("finance", "manifest.json", pin, signal),
+  );
   return {
     manifest,
     index: readIndex(await asset(manifest, "index.json", signal), manifest),
