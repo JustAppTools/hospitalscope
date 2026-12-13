@@ -3,6 +3,8 @@ public/geography/*.geojson
 public/data/texas-cms-providers.v1.json
 public/population/
 public/finance/
+public/financial-history/
+src/finance/history/release-pin.json
 src/finance/release-pin.json
 src/finance/provider-ccns.json
 src/population/release-pin.json
