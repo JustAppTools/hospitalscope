@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Public financial observations
+
+`public/finance/manifest.json` contains the approved identity source columns and full indicator catalog. Monetary values, FTEs and ratios use decimal text. Counts are JSON integers. Detailed records retain canonical values, original source strings, evidence states and unavailable reasons. Source edition, report number and CSV ordinal form the stable observation ID. Actual fiscal dates are ISO 8601 dates. Duration counts both its start and end dates. Browse and overview arrays use the manifest indicator order and share a report identity index. JSON research exports use named fields keyed by indicator ID. [Artifact structure](FINANCIAL_PUBLICATION.md#artifact-layout)
+
 ## Phase 5A cost-report schema
 
 `reports.jsonl` has one record per selected PUF observation. `source` contains the version, file digest and one-based record ordinal. `identity_reported` retains the raw CCN, report number, name, physical address fields, reported facility and control codes and fiscal dates. `fiscal.days` is inclusive. `reported` and `derived` separate exact values, reasons, and states. `directory_evidence` links dated provider sources without replacing report fields. `history-pairs.jsonl` records structural comparison flags and observed fields. `quality.json` supplies national source and selected-state denominators. The candidate manifest defines transport fields and indicator order. [Indicator fields](../data_pipeline/phase5a/indicators.py)

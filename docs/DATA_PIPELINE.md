@@ -1,5 +1,16 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 5B
+
+Verify the approved Phase 5A snapshot and replay the pinned CMS public-use files. The financial publisher reconciles the output against the snapshot and writes the static projection and build bindings. `--check` repeats source verification and fails if any public asset differs. Normal static builds verify the versioned, checked-in assets without acquiring source files.
+
+```sh
+python -m data_pipeline.phase5b.publish
+python -m data_pipeline.phase5b.publish --check
+```
+
+[Inputs, exact commands and artifact layout](FINANCIAL_PUBLICATION.md)
+
 ## Reproduce Phase 5A
 
 Use pinned Python 3.14.11. The PUF build uses the Python standard library. The existing locked population dependencies remain part of the repository's complete test setup. The provider reconciliation uses the already pinned POS and Care Compare cache. Use `python -m data_pipeline acquire` if that cache is absent. Fetch the five exact PUF CSVs and two reference PDFs once, then build and verify offline.

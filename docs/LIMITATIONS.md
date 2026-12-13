@@ -1,5 +1,9 @@
 # Limitations
 
+## Financial and Operational Explorer
+
+CMS cost reports are historical administrative filings, with gaps, changing reporting scopes, and limited information on submission status and revisions. CCNs support exact links between federal releases. Establishing a campus, current staffed capacity, occupancy or operational continuity requires separate evidence. Report-level distributions describe the chosen reports and retain nominal amounts. Risk adjustment, real-dollar trends, causal interpretation and current service assessments require independent methods and evidence. [Comparison rules](REPORT_COMPARISON.md)
+
 ## Phase 5A financial reporting
 
 The CMS extract describes administrative reporting entities and may include multiple campuses and subproviders. Blank values, revisions, fiscal periods and accounting scope can affect comparability. The raw HCRIS status and date evidence came from a separate release and does not establish a complete revision history. Dollar amounts are nominal. The historical operational ratios cannot establish live capacity, and the recorded financial measures do not predict distress or closure. [Research limits and comparison policy](FINANCIAL_COMPARABILITY.md)

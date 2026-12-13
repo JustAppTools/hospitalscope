@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Historical financial and operating observations
+
+Phase 5B presents dated CMS cost-report observations and explicitly selected descriptive comparisons. The source facility class, ownership or control, fiscal dates and original worksheet definitions travel with each observation. Summary percentiles are weighted by report and conditional on annual-length eligibility and indicator availability. The application preserves nominal amounts, separate missing states and unreconciled anomalies. [Comparison methodology](REPORT_COMPARISON.md)
+
 ## Phase 5A finance and utilization
 
 Cost reports retain the fiscal period and reporting entity as supplied. Signed monetary observations use exact decimals and nominal source units. Historical occupancy divides same-scope inpatient days by available bed days. Other derived ratios and worksheet checks preserve denominator and scope constraints. Provider-level reconciliation and structural longitudinal screening run separately. [Fiscal methods](COST_REPORT_METHODOLOGY.md) · [Financial measures](FINANCIAL_INDICATORS.md) · [Operational measures](OPERATIONAL_INDICATORS.md)

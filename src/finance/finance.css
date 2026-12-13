@@ -1,0 +1,483 @@
+.finance-workspace {
+  --fin-accent: #126050;
+  --fin-pale: #e7f5ef;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fin-release {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid #c1dbd1;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #e5f4ee, #f7fbf9);
+}
+
+.fin-release h2,
+.fin-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.23rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.fin-release p {
+  margin: 0 0 10px;
+  max-width: 58ch;
+}
+
+.fin-release a,
+.finance-workspace a {
+  color: var(--fin-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fin-release dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(85px, 1fr));
+  align-self: stretch;
+  gap: 10px;
+  margin: 0;
+}
+
+.fin-release dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  padding: 12px 15px;
+  border: 1px solid #c9dfd6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.fin-release dd {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  font-weight: 750;
+  color: #123d34;
+  white-space: nowrap;
+}
+
+.fin-release dt {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.fin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.fin-tabs button,
+.fin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid #ced9e2;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.fin-tabs button {
+  border-color: transparent;
+}
+
+.fin-tabs button[aria-pressed="true"],
+.fin-button[aria-pressed="true"] {
+  border-color: #acd0c0;
+  color: #155043;
+  background: var(--fin-pale, #e7f5ef);
+}
+
+.fin-button.fin-primary {
+  border-color: #126050;
+  color: #fff;
+  background: #126050;
+}
+
+.fin-button:is(:hover, :focus-visible):enabled,
+.fin-tabs button:hover {
+  box-shadow: inset 0 0 0 1px #508675;
+}
+
+.fin-button:disabled {
+  color: #627086;
+  background: #f1f4f6;
+  cursor: default;
+}
+
+.fin-tab-count {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 20px;
+  background: #dcece6;
+  font-size: 0.75rem;
+}
+
+.fin-box {
+  padding: 20px;
+  min-width: 0;
+}
+
+.fin-box h3,
+.fin-box h4 {
+  margin: 20px 0 9px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fin-box p,
+.fin-note {
+  margin: 6px 0 12px;
+  line-height: 1.5;
+}
+
+.fin-note,
+.fin-table small {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.fin-heading-row,
+.fin-pagination,
+.fin-export-row,
+.fin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.fin-heading-row,
+.fin-pagination,
+.fin-export-row {
+  justify-content: space-between;
+}
+
+.fin-heading-row h2,
+.fin-heading-row p {
+  margin: 0;
+}
+
+.fin-results-heading {
+  margin-bottom: 6px;
+}
+
+.fin-small {
+  min-height: 35px;
+}
+
+.fin-count {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--fin-pale);
+  color: #155043;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.fin-filters label,
+.fin-filter-control,
+.fin-selection {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.fin-search,
+.fin-selection {
+  max-width: 520px;
+  margin: 12px 0;
+}
+
+.fin-search-field {
+  position: relative;
+}
+
+.fin-search-field svg {
+  position: absolute;
+  top: 12px;
+  left: 11px;
+  color: var(--fin-accent);
+}
+
+.fin-filters input,
+.fin-filters select,
+.fin-selection select {
+  min-height: 40px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #aebdca;
+  border-radius: 7px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+
+.fin-filters input {
+  padding-left: 37px;
+}
+
+.fin-filter-details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.fin-box summary {
+  color: #185c4d;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.fin-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.fin-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.fin-table {
+  width: 100%;
+  min-width: 575px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.fin-table :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.fin-table th {
+  font-weight: 650;
+}
+
+.fin-table thead th {
+  background: #edf3f6;
+  vertical-align: middle;
+}
+
+.fin-table tr:nth-child(even) {
+  background: #f8fafb;
+}
+
+.fin-table tr[data-selected="true"],
+.fin-table .fin-table-divider {
+  background: var(--fin-pale);
+}
+
+.fin-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fin-table small {
+  display: block;
+  margin-top: 3px;
+}
+
+.fin-table td code,
+.fin-definitions dd code {
+  overflow-wrap: anywhere;
+}
+
+.fin-value,
+.fin-mono {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fin-value {
+  font-weight: 650;
+}
+
+.fin-unavailable {
+  color: #4f5d72;
+  font-style: italic;
+}
+
+.fin-inventory th:first-child {
+  width: 34%;
+}
+
+.fin-inventory th:last-child,
+.fin-inventory td:last-child {
+  white-space: nowrap;
+}
+
+.fin-pagination {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.fin-definitions,
+.fin-breakdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+}
+
+.fin-definitions {
+  margin: 12px 0;
+}
+
+.fin-definitions div {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.fin-definitions dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.fin-definitions dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.fin-flags,
+.fin-cautions {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.fin-cautions {
+  margin: 12px 0;
+  padding: 12px 15px 12px 31px;
+  border: 1px solid #e1c57e;
+  border-radius: 7px;
+  background: #fdf6e6;
+  color: #5d400c;
+}
+
+.fin-provenance {
+  margin: 16px 0;
+  padding: 13px;
+  border: 1px solid #c7ddd4;
+  border-radius: 8px;
+  background: #f7fbfa;
+}
+
+.fin-counts {
+  min-width: 0;
+}
+
+.fin-counts td {
+  white-space: nowrap;
+}
+
+.fin-comparison th:first-child,
+.fin-measures th:first-child,
+.fin-distributions th:first-child {
+  min-width: 165px;
+}
+
+.fin-comparison td {
+  min-width: 155px;
+}
+
+.fin-export-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.fin-export {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fin-footer {
+  margin: 0;
+}
+
+.finance-workspace :focus-visible {
+  outline: 2px solid #126050;
+  outline-offset: 3px;
+}
+
+.finance-workspace :is(h2, h3)[tabindex="-1"] {
+  scroll-margin-top: 78px;
+}
+
+@media (max-width: 1050px) {
+  .fin-release {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fin-box,
+  .fin-release {
+    padding: 14px;
+  }
+
+  .fin-release dl div {
+    padding: 8px;
+  }
+
+  .fin-release dl {
+    gap: 5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fin-release dd {
+    font-size: 1.05rem;
+  }
+
+  .fin-release dt {
+    font-size: 0.73rem;
+  }
+
+  .fin-tabs button {
+    justify-content: flex-start;
+    padding: 7px;
+    font-size: 0.81rem;
+  }
+}

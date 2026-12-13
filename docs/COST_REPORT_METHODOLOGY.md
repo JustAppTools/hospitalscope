@@ -1,5 +1,7 @@
 # Cost-report identity and fiscal methodology
 
+The Phase 5B Explorer preserves the report identity and fiscal rules below. Its selection unit is the complete source observation. Distribution eligibility and nearest-rank denominators are documented alongside the descriptive comparison workflow. [Comparison rules](REPORT_COMPARISON.md) · [Approved static release](FINANCIAL_PUBLICATION.md)
+
 ## Source and grain
 
 The CMS Hospital Provider Cost Report public-use file (PUF) is an annual, selected-column extract from HCRIS Form CMS-2552-10. It includes CMS provider identifiers, facility-reported characteristics, activity, and amounts from multiple cost-report schedules. The Phase 5A source lock records the publisher, URLs, version UUIDs, exact bytes and SHA-256 digests, source catalog periods, dates, header digests, and schema size. The linked CMS dictionary is identical across all five catalog entries. The pinned methodology identifies September 18, 2026 as the underlying SAS data vintage. The separate HCRIS fiscal-year archive has an October 6, 2026 release date. [CMS PUF](https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report) · [CMS methodology](https://data.cms.gov/resources/hospital-provider-cost-report-methodology) · [Source lock](../data_pipeline/phase5a/pins.json)

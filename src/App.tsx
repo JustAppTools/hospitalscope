@@ -3,6 +3,7 @@ import {
   Activity,
   BookOpen,
   Building2,
+  ChartNoAxesCombined,
   ChevronRight,
   Database,
   FlaskConical,
@@ -23,6 +24,7 @@ const PopulationExplorer = lazy(
   () => import("./population/PopulationExplorer"),
 );
 const SyntheticWorkspace = lazy(() => import("./ui/SyntheticWorkspace"));
+const FinancialExplorer = lazy(() => import("./finance/FinancialExplorer"));
 
 const pages = {
   overview: {
@@ -47,6 +49,11 @@ const pages = {
     icon: Building2,
     subtitle:
       "Locate and inspect facilities in the synthetic Texas hospital network.",
+  },
+  "financial-operational-explorer": {
+    title: "Hospital Financial and Operational Explorer",
+    icon: ChartNoAxesCombined,
+    subtitle: "Explore historical Texas hospital cost reports from CMS.",
   },
   "impact-simulator": {
     title: "Impact Simulator",
@@ -77,7 +84,7 @@ const pages = {
 type Page = keyof typeof pages;
 
 function readPage(): Page {
-  const value = window.location.hash.slice(1);
+  const value = window.location.hash.slice(1).split("?")[0] ?? "";
   return Object.hasOwn(pages, value) ? (value as Page) : "impact-simulator";
 }
 
@@ -91,6 +98,7 @@ export default function App() {
     page === "impact-simulator" || page === "hospital-explorer";
   const providerPage = page === "provider-explorer";
   const populationPage = page === "community-population-explorer";
+  const financePage = page === "financial-operational-explorer";
 
   useEffect(() => {
     function onHashChange() {
@@ -138,7 +146,7 @@ export default function App() {
           <ChevronRight className="breadcrumb-root" size={15} />
           <strong>{title}</strong>
         </div>
-        {providerPage ? (
+        {providerPage || financePage ? (
           <span className="synthetic-badge observed-badge">
             <Database size={14} /> Observed CMS data
           </span>
@@ -174,6 +182,7 @@ export default function App() {
               "overview",
               "provider-explorer",
               "community-population-explorer",
+              "financial-operational-explorer",
             ] as const
           ).map((id) => {
             const { icon: Icon, title } = pages[id];
@@ -232,7 +241,7 @@ export default function App() {
               </h1>
               <p>{subtitle}</p>
             </div>
-            {(interactive || providerPage || populationPage) && (
+            {(interactive || providerPage || populationPage || financePage) && (
               <span className="region-badge">
                 <MapPin size={16} /> Texas, United States
               </span>
@@ -257,6 +266,16 @@ export default function App() {
               }
             >
               <PopulationExplorer />
+            </Suspense>
+          ) : financePage ? (
+            <Suspense
+              fallback={
+                <section className="panel state-panel" role="status">
+                  Loading Financial and Operational Explorer…
+                </section>
+              }
+            >
+              <FinancialExplorer />
             </Suspense>
           ) : interactive ? (
             <Suspense

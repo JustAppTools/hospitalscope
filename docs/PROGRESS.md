@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 5A · Hospital financial and operational data infrastructure**. The application displays an approved Census projection, the CMS Provider Explorer, and the separate synthetic workspace. Observed accessibility and advanced closure research are deferred pending independent evidence.
+Current development phase is **Phase 5B · Hospital Financial and Operational Explorer**. The application displays an approved CMS cost-report projection alongside the Census, CMS provider and synthetic workspaces. Observed accessibility and advanced closure research are deferred pending independent evidence.
+
+## December 12, 2026 · Phase 5A integration and Phase 5B
+
+- Reviewed PR #12 at `9e489fdacc88b0f16da1bce42518d64356927884` with two passing CI jobs and no blocking reviews or conflicts. Reproduced all 633 Phase 5A snapshot files at `bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f`. Independently matched all 2,903 source identities and recomputed all 21,863 available ratios from pinned CMS columns. Merged at `5710a51f75c6a7bdb23b2767df59b921975ceae5`, synchronized local `main`, and verified both post-merge jobs. [PR #12](https://github.com/JustAppTools/hospitalscope/pull/12) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/48998008032)
+- Generated and independently replayed the PUF-only public release. The publication includes 2,903 Texas cost-report observations, 620 CCNs, 52 reported measures and eight derived measures. The browser build validates 624 release files and confines finance data to its own route. Byte-verified the existing production CMS directory and all 511 Census assets. [Release digest and workflow](FINANCIAL_PUBLICATION.md)
+- Implemented report and provider filtering, descriptive financial and operational summaries, source profiles, two- or three-report comparisons, missingness and review flags, six export scopes and exact CCN directory links. Kept historical cost-report scope independent of observed campus evidence. [Explorer guide](FINANCIAL_OPERATIONAL_EXPLORER.md) · [Methods](REPORT_COMPARISON.md)
+- Passed 103 Python, 60 TypeScript unit, four integration and 28 Chromium tests. Production browser verification covered isolated requests, filters, focus, provenance, compare and export flows, tampering, retry, mobile layout and axe. Both npm audits and PyPI and OSV checks on the four locked Python packages found zero known advisories. [Performance and reproduction](FINANCIAL_PUBLICATION.md#performance)
+- Phase 5C should predefine the continuity, comparability and coverage rules before evaluating historical estimates. Defer any geographic financial interpretation until separately validated reporting entity and campus relationships are available. [Roadmap](ROADMAP.md)
 
 ## December 11, 2026 · Phase 3C integration and Phase 5A financial research
 

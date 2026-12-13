@@ -1,5 +1,7 @@
 # Operational indicators
 
+The operational overview and profiles expose the distinct S-3 and wage-index scopes, actual fiscal periods and availability. Historical period-end beds, same-scope occupancy proxies and days per discharge retain their documented interpretations in the browser and research downloads. [Explorer guide](FINANCIAL_OPERATIONAL_EXPLORER.md)
+
 The PUF reports facility aggregate measures over the actual cost-report period. The [indicator catalog](../data_pipeline/phase5a/indicators.py) stores the original headers and worksheet scope. [CMS data dictionary](https://data.cms.gov/sites/default/files/2024-03/9756088d-5280-4090-80b9-449d31ef25a3/Cost%20Report%20Data%20Dictionary%20Update.pdf)
 
 | Scope              | Measures                                                                                                                                                                       |

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, X } from "lucide-react";
+import { financialProfileLink } from "../finance/links";
 import { CARE, POS, fieldProvenance, sourceDate, sourceNames } from "./dataset";
 import type { Directory, FieldName, Observation, Source } from "./dataset";
 import {
@@ -62,6 +63,7 @@ export function ProviderDetails({
   const right = care.find((row) => row.id === rightId);
   const source = directory.sources[current.source];
   const flags = qualityFlags(current);
+  const financialLink = financialProfileLink(initial.provider_id);
 
   useEffect(() => {
     const node = dialog.current;
@@ -104,6 +106,19 @@ export function ProviderDetails({
         </button>
       </div>
       <div className="provider-dialog-body">
+        <p>
+          {financialLink ? (
+            <a
+              className="button secondary"
+              href={financialLink}
+              onClick={close}
+            >
+              View CMS cost report history
+            </a>
+          ) : (
+            "Cost report history unavailable in the 2020–2024 CMS cohorts."
+          )}
+        </p>
         <div
           className="provider-switch"
           aria-label="Provider details view"

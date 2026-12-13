@@ -1,5 +1,9 @@
 # Architecture
 
+## Financial and Operational Explorer
+
+The finance route lazily imports its workspace alongside the existing provider, population and synthetic workspaces. Schema validation and file verification live in `src/finance/dataset.ts` and `load.ts`. Pure selection and exact-decimal presentation live in `exploration.ts` and `measures.ts`. Views share report-level filter state and hold up to three explicitly selected detailed observations in memory. The finance route fetches the approved manifest and browse index first, then loads overview, history or export data when needed. The directory's compiled CCN allowlist enables exact links without requesting financial data. The app has no finance-to-campus, finance-to-population or finance-to-simulator data joins. [Artifact and integrity design](FINANCIAL_PUBLICATION.md)
+
 ## Phase 5A financial research boundary
 
 `data_pipeline/phase5a` reuses the existing CMS acquisition and CSV validation boundary. It separates cost-report identities and periods, indicator definitions and decimal measures, dated provider reconciliation, quality summaries, and candidate projections. The optional HCRIS audit has a separately pinned source and report join. It does not enrich the earlier PUF silently. The offline financial workspace is `.hospital-data/phase5a`. Browser builds consume no Phase 5A files. [Cost report architecture and methodology](COST_REPORT_METHODOLOGY.md)
