@@ -413,6 +413,22 @@
   }
 }
 
+@media (max-width: 420px) {
+  .research-nav-row {
+    column-gap: 12px;
+  }
+
+  .research-brand {
+    gap: 5px;
+    font-size: clamp(1.22rem, 5.6vw, 1.47rem);
+  }
+
+  .research-brand img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

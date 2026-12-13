@@ -54,28 +54,28 @@ Chromium 159.0.8154.6 used five fresh contexts for each profile under a local pr
 | Local action, median milliseconds                       | Desktop | Mobile |
 | ------------------------------------------------------- | ------: | -----: |
 | Phase 5B initial browse readiness                       |     927 |  1,586 |
-| Phase 5C initial browse readiness                       |     943 |  1,785 |
+| Phase 5C initial browse readiness                       |     956 |  1,434 |
 | Phase 5B browse filter                                  |      20 |     68 |
-| Phase 5C browse filter                                  |      28 |    102 |
-| Open historical view and panel data                     |     880 |    976 |
-| Load selected provider history and chart                |     122 |    294 |
-| Render a different indicator on the loaded chart        |      22 |     68 |
-| Open peer view with provider and load inputs            |     256 |  1,008 |
-| Calculate and render peer comparison from loaded inputs |      22 |    103 |
-| Generate benchmark JSON                                 |     202 |    180 |
+| Phase 5C browse filter                                  |      29 |     82 |
+| Open historical view and panel data                     |     878 |    935 |
+| Load selected provider history and chart                |     123 |    253 |
+| Render a different indicator on the loaded chart        |      21 |     63 |
+| Open peer view with provider and load inputs            |     245 |  1,063 |
+| Calculate and render peer comparison from loaded inputs |      25 |    125 |
+| Generate benchmark JSON                                 |     216 |    232 |
 
-The matched rerun of the Phase 5B benchmark reached browse readiness at 956 ms desktop and 1,497 ms mobile. Its existing report comparison rose from 48 to 69 ms desktop and from 115 to 165 ms mobile. One mobile report-comparison trial took 262 ms. This benchmark loads and compares two existing Phase 5B reports. The new peer benchmark uses its separate inputs listed above.
+The matched rerun of the Phase 5B benchmark reached browse readiness at 953 ms desktop and 1,468 ms mobile. Its existing two-report comparison rose from 48 to 74 ms desktop and from 115 to 141 ms mobile. The highest final mobile comparison trial was 169 ms. The new peer benchmark uses the separate inputs listed above.
 
-Initial browse transfer was 286,603 bytes, up 2,198 bytes from Phase 5B. Transfer through the selected historical chart was 331,516 bytes, including 30,154 for Phase 5C manifest, evidence and panel files. The subsequent peer projection added 200,809 bytes on demand. Local preview measurements include the preview's response encoding and headers. They are not hosted latency measurements.
+Initial browse transfer was 286,655 bytes, up 2,250 bytes from Phase 5B. Transfer through the selected historical chart was 331,571 bytes, including 30,154 for Phase 5C manifest, evidence and panel files. The subsequent peer projection added 200,809 bytes on demand. Resource Timing records transfer over the local preview, including response encoding and headers.
 
 | File or build                   |  Raw bytes | Gzip bytes |
 | ------------------------------- | ---------: | ---------: |
-| Entry JavaScript                |    245,041 |     76,417 |
-| Shared entry CSS                |     44,530 |     13,817 |
-| Historical workspace JavaScript |     35,932 |     11,484 |
+| Entry JavaScript                |    245,041 |     76,419 |
+| Shared entry CSS                |     44,693 |     13,863 |
+| Historical workspace JavaScript |     35,932 |     11,487 |
 | Historical workspace CSS        |      2,414 |        896 |
 | Original SVG mark and favicon   |        294 |        214 |
 | Historical assets, four files   |    660,458 |    228,261 |
-| Entire production build         | 31,464,026 |  8,977,661 |
+| Entire production build         | 31,464,189 |  8,977,738 |
 
 Shared CSS grew from 42,273 raw bytes. The design reuses the existing 218,512 bytes of self-hosted font variants. The build verified all 1,136 existing provider, population and financial assets byte for byte. Captured 54 before and 66 after screenshots across six widths. The final captures had no page-wide horizontal overflow. Production Chromium and targeted axe checks covered navigation, focus, map alternatives, chart alternatives, data loading, error recovery and research exports. [Visual verification](VISUAL_IDENTITY.md)

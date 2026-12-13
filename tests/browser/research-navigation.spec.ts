@@ -41,6 +41,12 @@ test("mobile disclosure has no page overflow and the atlas keeps its geographic 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto("./#overview");
   const menu = page.getByRole("button", { name: "Open navigation" });
+  const brand = page.getByRole("link", {
+    name: "HospitalScope Access & Resilience Intelligence",
+  });
+  const mark = await brand.boundingBox();
+  const button = await menu.boundingBox();
+  expect(mark!.x + mark!.width).toBeLessThan(button!.x);
   await menu.focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
