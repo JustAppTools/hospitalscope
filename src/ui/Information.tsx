@@ -1,16 +1,55 @@
 import {
   ArrowRight,
   BookOpen,
-  Building2,
   ChartNoAxesCombined,
   Database,
   FlaskConical,
   UsersRound,
-  Waypoints,
 } from "lucide-react";
 
 const repository = "https://github.com/JustAppTools/hospitalscope";
 const docs = `${repository}/blob/main/docs`;
+
+const catalog = [
+  {
+    routes: [["provider-explorer", "Texas Provider Explorer"]],
+    coverage: "2,070 observations · 1,602 CMS identifiers",
+    source: "CMS Provider of Services and Care Compare",
+    description:
+      "Search the federal directory, compare dated source records and inspect field-level evidence.",
+  },
+  {
+    routes: [
+      ["community-population-explorer", "Community Population Explorer"],
+    ],
+    coverage: "254 counties · 6,896 census tracts",
+    source: "2020 Census and 2020–2024 American Community Survey",
+    description:
+      "Read the Texas atlas, compare communities and examine statistical uncertainty.",
+  },
+  {
+    routes: [
+      [
+        "financial-operational-explorer",
+        "Hospital Financial and Operational Explorer",
+      ],
+    ],
+    coverage: "2,903 cost reports · 620 reporting CCNs",
+    source: "CMS Hospital Provider Cost Report, 2020–2024 cohorts",
+    description:
+      "Study financial statements, operational measures and comparable fiscal periods.",
+  },
+  {
+    routes: [
+      ["hospital-explorer", "Hospital Explorer"],
+      ["impact-simulator", "Impact Simulator"],
+    ],
+    coverage: "15 fictional hospitals · 32 modeled population locations",
+    source: "HospitalScope synthetic research fixtures",
+    description:
+      "Inspect a fictional hospital network and simulate straight-line access under a hypothetical closure.",
+  },
+] as const;
 
 const planned = [
   [
@@ -35,59 +74,60 @@ export function Information({
   switch (page) {
     case "overview":
       return (
-        <div className="info-stack">
-          <section className="panel info-section">
-            <h2>Explore the Texas prototype</h2>
-            <p>
-              HospitalScope helps researchers, hospital administrators, and
-              policymakers examine how changes to a hospital network could alter
-              geographic coverage.
-            </p>
-            <div className="info-options">
-              <a href="#provider-explorer">
-                <Database size={23} />
-                <strong>Texas Provider Explorer</strong>
-                <span>
-                  Search the dated CMS directory and inspect source evidence.
-                </span>
-                <ArrowRight size={17} />
-              </a>
-              <a href="#community-population-explorer">
-                <UsersRound size={23} />
-                <strong>Community Population Explorer</strong>
-                <span>
-                  Compare Texas counties and explore census tract profiles and
-                  uncertainty.
-                </span>
-                <ArrowRight size={17} />
-              </a>
-              <a href="#financial-operational-explorer">
-                <ChartNoAxesCombined size={23} />
-                <strong>Hospital Financial and Operational Explorer</strong>
-                <span>
-                  Inspect historical CMS cost reports and compare financial and
-                  operational measures.
-                </span>
-                <ArrowRight size={17} />
-              </a>
-              <a href="#hospital-explorer">
-                <Building2 size={23} />
-                <strong>Hospital Explorer</strong>
-                <span>
-                  Browse synthetic facilities and inspect their network status.
-                </span>
-                <ArrowRight size={17} />
-              </a>
-              <a href="#impact-simulator">
-                <Waypoints size={23} />
-                <strong>Impact Simulator</strong>
-                <span>
-                  Model a closure and compare straight-line distances across
-                  population locations.
-                </span>
-                <ArrowRight size={17} />
+        <div className="research-overview">
+          <section
+            className="research-introduction"
+            aria-labelledby="research-intro"
+          >
+            <div>
+              <h2 id="research-intro">Hospital infrastructure in context</h2>
+              <p>
+                Use public federal data to investigate hospital reporting
+                entities, Texas communities and institutional finances. Explore
+                geographic resilience through a clearly labeled fictional
+                network.
+              </p>
+              <a className="text-link" href="#methodology">
+                Explore the methodology <ArrowRight size={16} />
               </a>
             </div>
+            <aside aria-label="Evidence boundary">
+              <strong>Texas research coverage</strong>
+              <p>
+                Provider and cost-report records describe federal reporting
+                entities. Observed campus-level accessibility requires
+                independently verified sites and services.
+              </p>
+              <a className="text-link" href="#data-sources">
+                Read source coverage <ArrowRight size={16} />
+              </a>
+            </aside>
+          </section>
+          <section
+            className="research-catalog"
+            aria-labelledby="research-catalog"
+          >
+            <h2 id="research-catalog">Research workspaces</h2>
+            <ul>
+              {catalog.map(({ routes, coverage, source, description }) => (
+                <li key={routes[0][0]}>
+                  <div className="research-catalog-main">
+                    <h3>
+                      {routes.map(([route, label]) => (
+                        <a href={`#${route}`} key={route}>
+                          {label} <ArrowRight size={18} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </h3>
+                    <p>{description}</p>
+                  </div>
+                  <p className="research-catalog-source">
+                    <strong>{coverage}</strong>
+                    <span>{source}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
           </section>
           <section className="panel info-section">
             <h2>Planned research and features</h2>

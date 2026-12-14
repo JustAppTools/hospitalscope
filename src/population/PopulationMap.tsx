@@ -17,10 +17,10 @@ function style(geoid: string, props: Props): L.PathOptions {
   const selected = props.selected === geoid;
   const value = props.values.get(geoid)?.value ?? null;
   return {
-    color: selected ? "#873d09" : "#526d82",
+    color: selected ? "#874c12" : "#66596e",
     weight: selected ? 3 : 0.8,
     fillColor:
-      value === null ? "#e3e6eb" : palette[classIndex(value, props.cuts)],
+      value === null ? "#e6dfd4" : palette[classIndex(value, props.cuts)],
     fillOpacity: 1,
     dashArray: value === null ? "3 3" : undefined,
   };

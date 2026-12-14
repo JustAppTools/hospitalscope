@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
+import "./ui/research.css";
 import App from "./App";
 
 const root = document.getElementById("root");

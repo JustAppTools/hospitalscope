@@ -1,5 +1,14 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 5C
+
+With the approved Phase 5A snapshot and Phase 5B projection available, run the publisher to acquire missing approved federal inputs and generate the historical assets. Repeat with `--check` to verify every published byte without network access. The optional market basket and HCRIS sensitivity outputs stay in the ignored workspace. [Exact Windows commands and source constraints](HISTORICAL_FINANCIAL_PUBLICATION.md#windows-reproduction)
+
+```powershell
+python -m data_pipeline.phase5c.publish --acquire
+python -m data_pipeline.phase5c.publish --check
+```
+
 ## Reproduce Phase 5B
 
 Verify the approved Phase 5A snapshot and replay the pinned CMS public-use files. The financial publisher reconciles the output against the snapshot and writes the static projection and build bindings. `--check` repeats source verification and fails if any public asset differs. Normal static builds verify the versioned, checked-in assets without acquiring source files.

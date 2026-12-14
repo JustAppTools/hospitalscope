@@ -1,5 +1,9 @@
 # Architecture
 
+## Research navigation and historical finance
+
+`src/ui/ResearchNavigation.tsx` and `research.css` provide the horizontal shell and shared tokens. Existing data routes and exact CCN fragments keep their destinations. `src/finance/history` is a lazy financial subworkspace. It separates strict overlay schemas and verified fetches, exact value calculations, charts, data tables and exports. `data_pipeline/phase5c` independently verifies source bytes, records adjudication and CPI factors, and produces a four-file overlay without replacing the Phase 5B release. Vite binds that overlay to its original data, federal pins and frozen protocol. [Design system](DESIGN_SYSTEM.md) · [Publication architecture](HISTORICAL_FINANCIAL_PUBLICATION.md)
+
 ## Financial and Operational Explorer
 
 The finance route lazily imports its workspace alongside the existing provider, population and synthetic workspaces. Schema validation and file verification live in `src/finance/dataset.ts` and `load.ts`. Pure selection and exact-decimal presentation live in `exploration.ts` and `measures.ts`. Views share report-level filter state and hold up to three explicitly selected detailed observations in memory. The finance route fetches the approved manifest and browse index first, then loads overview, history or export data when needed. The directory's compiled CCN allowlist enables exact links without requesting financial data. The app has no finance-to-campus, finance-to-population or finance-to-simulator data joins. [Artifact and integrity design](FINANCIAL_PUBLICATION.md)

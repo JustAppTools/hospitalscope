@@ -321,6 +321,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
   });
   const [regionalAttempt, setRegionalAttempt] = useState(0);
   const [mode, setMode] = useState<"browse" | "compare">("browse");
+  const [expanded, setExpanded] = useState(false);
   const [indicator, setIndicator] = useState("population");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("name");
@@ -534,7 +535,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
 
       {mode === "browse" ? (
         <>
-          <div className="pop-workspace">
+          <div className="pop-workspace" data-expanded={expanded}>
             <section
               className="panel pop-panel pop-map-panel"
               aria-labelledby="pop-map-heading"
@@ -556,24 +557,34 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                     </p>
                   )}
                 </div>
-                {level === "tract" ? (
+                <div className="pop-map-actions">
                   <button
                     type="button"
                     className="pop-button"
-                    onClick={() => changeLevel("county")}
+                    aria-pressed={expanded}
+                    onClick={() => setExpanded((value) => !value)}
                   >
-                    <ArrowLeft size={14} /> Counties
+                    Wide map
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="pop-button pop-primary"
-                    disabled={!selected}
-                    onClick={() => changeLevel("tract")}
-                  >
-                    Explore tracts <ArrowRight size={15} />
-                  </button>
-                )}
+                  {level === "tract" ? (
+                    <button
+                      type="button"
+                      className="pop-button"
+                      onClick={() => changeLevel("county")}
+                    >
+                      <ArrowLeft size={14} /> Counties
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="pop-button pop-primary"
+                      disabled={!selected}
+                      onClick={() => changeLevel("tract")}
+                    >
+                      Explore tracts <ArrowRight size={15} />
+                    </button>
+                  )}
+                </div>
               </div>
               {rows.length > 0 ? (
                 <GeographyMap

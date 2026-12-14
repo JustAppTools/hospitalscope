@@ -1,0 +1,97 @@
+{
+  "chow": {
+    "catalog": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-change-of-ownership",
+    "coverage": "Currently approved Medicare hospital enrollments, qualifying events since January 2016. CMS excludes some records for PECOS data quality.",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "references": {
+      "chow-dictionary.pdf": {
+        "bytes": 195830,
+        "filename": "chow-dictionary.pdf",
+        "retrieved": "2026-12-13T16:38:34.943952+00:00",
+        "sha256": "bbabf640d628e02807f254b74794a25e212374f3b48a987795114f547b69ef9a",
+        "url": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Dictionary.pdf"
+      },
+      "chow-guidance.pdf": {
+        "bytes": 277827,
+        "filename": "chow-guidance.pdf",
+        "retrieved": "2026-12-13T16:38:35.178936+00:00",
+        "sha256": "27b4d7d912b97c012a95a82d4622913569deabe224cee510570d77f4d19a373d",
+        "url": "https://data.cms.gov/sites/default/files/2026-07/Hospital_CHOW_Data_Guidance.pdf"
+      }
+    },
+    "releases": {
+      "chow-2022q1": {
+        "bytes": 155465,
+        "catalog_modified": "2022-05-04",
+        "catalog_period": ["2022-01-01", "2022-03-31"],
+        "edition": "2b26bbaa-61e8-4a94-aa3f-eaf5719b78b1",
+        "effective_period": ["2016-01-01", "2022-01-01"],
+        "encoding": "cp1252",
+        "filename": "chow-2022q1.csv",
+        "header_sha256": "5680fa86a5c9dfdd43036ca0ac1ac89e7fb811f3a9940fb7a64025a956263195",
+        "retrieved": "2026-12-13T16:38:34.020603+00:00",
+        "rows": 490,
+        "sha256": "d0543ba7a4f6a41bd47cadb4e6c4f9db949307202c404979670e72756cbb185c",
+        "url": "https://data.cms.gov/sites/default/files/2022-04/Hospital_CHOW_2022Q1.csv"
+      },
+      "chow-2025q1": {
+        "bytes": 232067,
+        "catalog_modified": "2025-05-15",
+        "catalog_period": ["2025-01-01", "2025-03-31"],
+        "edition": "1e14cc57-1490-4640-8eba-547e042858b3",
+        "effective_period": ["2016-01-01", "2025-02-03"],
+        "encoding": "cp1252",
+        "filename": "chow-2025q1.csv",
+        "header_sha256": "5680fa86a5c9dfdd43036ca0ac1ac89e7fb811f3a9940fb7a64025a956263195",
+        "retrieved": "2026-12-13T16:38:34.486052+00:00",
+        "rows": 715,
+        "sha256": "3ff97f6a0c2d43f6a81a8ffd2a317de3df4d47dcbf7b2f1732160fcc65860a68",
+        "url": "https://data.cms.gov/sites/default/files/2025-05/211e6b65-6a6d-4e08-8ef2-1735ab22ffd6/Hospital_CHOW_2025.04.01.csv"
+      },
+      "chow-2026q3": {
+        "bytes": 253613,
+        "catalog_modified": "2026-10-19",
+        "catalog_period": ["2026-07-01", "2026-09-30"],
+        "edition": "c04031db-54ce-461c-85d1-d2613d71f167",
+        "effective_period": ["2016-01-01", "2026-06-01"],
+        "encoding": "cp1252",
+        "filename": "chow-2026q3.csv",
+        "header_sha256": "5680fa86a5c9dfdd43036ca0ac1ac89e7fb811f3a9940fb7a64025a956263195",
+        "retrieved": "2026-12-13T16:38:34.723533+00:00",
+        "rows": 779,
+        "sha256": "a8cb5111dee64780f2c5bd9b10fdd304140848eeeee2e4b2c5012c7421533648",
+        "url": "https://data.cms.gov/sites/default/files/2026-10/f94c78c7-c3b0-4935-bc54-a1f4126703c0/Hospital_CHOW_2026.09.29.csv"
+      }
+    },
+    "terms": "https://data.cms.gov/about",
+    "title": "Hospital Change of Ownership"
+  },
+  "cpi": {
+    "base": "1982\u201384 = 100",
+    "bytes": 10345,
+    "filename": "cpi-api-get.json",
+    "month_bounds": ["2019-10", "2025-08"],
+    "observations_sha256": "78012ecf2d758d7828b2721a2e023c8cf2a721211eda0ae3309c5c3717bcfd05",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "reference": "313.689",
+    "retrieved": "2026-12-13T16:36:32.853575+00:00",
+    "series": "CUUR0000SA0",
+    "sha256": "2854c1ee98b49b27e2ce6b852ea3c8d1f0206f4e829a4cac81356eb190ee0ca5",
+    "terms": "https://www.bls.gov/bls/linksite.htm",
+    "title": "CPI-U, U.S. city average, all items, not seasonally adjusted",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2018&endyear=2026&annualaverage=true"
+  },
+  "market": {
+    "bytes": 25610,
+    "catalog": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-program-rates-statistics/market-basket-data",
+    "edition": "2026Q2",
+    "filename": "market-basket.zip",
+    "historical_through": "2026-Q1",
+    "member": "Summary Web Table_2026Q2.csv",
+    "publisher": "CMS / IHS Global Inc.",
+    "retrieved": "2026-12-13T16:38:35.561278+00:00",
+    "sha256": "0f04f6808e82819fcad3b4329af70db2d552018386dffa174cacc74fc044a2da",
+    "title": "2023-based IPPS Hospital operating market basket",
+    "url": "https://www.cms.gov/files/zip/summary-market-basket-history-forecasts.zip"
+  }
+}

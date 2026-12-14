@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 5C historical finance
+
+Compare actual consecutive fiscal intervals only when the structural screen passes. Preserve documented enrollment transactions as separate evidence and withhold affected changes. Report balanced and unbalanced panel denominators and descriptive peer membership. CPI-U conversion uses fiscal day weights for monetary flows and the close-month index for balance-sheet stocks. [Frozen protocol](PHASE_5C_PROTOCOL.md)
+
 ## Historical financial and operating observations
 
 Phase 5B presents dated CMS cost-report observations and explicitly selected descriptive comparisons. The source facility class, ownership or control, fiscal dates and original worksheet definitions travel with each observation. Summary percentiles are weighted by report and conditional on annual-length eligibility and indicator availability. The application preserves nominal amounts, separate missing states and unreconciled anomalies. [Comparison methodology](REPORT_COMPARISON.md)

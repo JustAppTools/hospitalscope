@@ -1,0 +1,11 @@
+# Historical Financial Analysis
+
+In the Financial and Operational Explorer, **Historical analysis** provides a provider and indicator selector, optional CPI-U valuation, an actual fiscal date plot and exact observations. A circle marks an observation involved in an eligible structural pair with values. A diamond marks other observations. Dashed lines identify dated transaction evidence within the plot window. Exact fiscal dates, separate CMS cohorts, availability and flags appear in the table. The detailed table preserves all original report values and exposes adjusted money alongside them.
+
+The pair table shows actual fiscal endpoints, the decision and reasons, and changes when supported. Percent changes require a positive earlier value and nonnegative later value. Changes in margins are percentage points. Reported ratios retain their own units. Missing fiscal years and CMS cohorts appear separately. Source evidence, report numbers and exact price factors are exportable. No independently corroborated organization-level continuity was established.
+
+The replay calculated net patient revenue differences for 1,919 of 1,927 structurally eligible pairs. Of these, 1,917 met the ordinary percentage conditions. Across the 1,919 available absolute differences, the median was $2,507,315 in nominal dollars and $825,531.17 in 2024 dollars. The paired distribution describes matched reports and differs from a difference between two annual panel medians.
+
+The same view provides balanced and unbalanced statewide distributions. The peer workspace supports explicit selection of a subject report, optional peer criteria, sensitivity controls, exact-value interval annotations and an inspectable membership list. The research downloads provide provider series, audited pair decisions, panel distributions, selected benchmark summaries and membership as attributable CSV or JSON. Import CCNs and report numbers as text when opening CSV files in spreadsheet software.
+
+[Reporting entity evidence](REPORTING_ENTITY_CONTINUITY.md) · [Inflation](INFLATION_ADJUSTMENT.md) · [Panel findings](FINANCIAL_PANEL_METHODOLOGY.md) · [Peer findings](PEER_BENCHMARKING.md) · [Publication](HISTORICAL_FINANCIAL_PUBLICATION.md)

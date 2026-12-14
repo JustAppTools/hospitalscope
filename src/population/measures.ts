@@ -117,7 +117,7 @@ export function marginText(pair: Pair, unit: string): string {
   return `${unavailableStates[margin[0]]}${margin[2] ? ` (${margin[2]})` : ""}`;
 }
 
-export const palette = ["#deeffa", "#a7d3ea", "#63b1d6", "#297fad", "#114772"];
+export const palette = ["#eee5f4", "#cebbdf", "#ad91c4", "#805b9f", "#4e326e"];
 export function classIndex(value: number, cuts: number[]) {
   const index = cuts.findIndex((cut) => value <= cut);
   return index === -1 ? cuts.length : index;

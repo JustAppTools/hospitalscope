@@ -6,10 +6,12 @@ import {
   ChevronRight,
   ClipboardList,
   FileBarChart,
+  History,
+  ChartNoAxesCombined,
   Rows3,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { BrowseIndex, Detail, Manifest } from "./dataset";
 import { categoryLabel, facilityLabels } from "./measures";
 import { ExportControls, FilterPanel, ResourceMessage } from "./FinControls";
@@ -27,11 +29,15 @@ import { DataQuality, Overview } from "./Summaries";
 import { useResource } from "./useResource";
 import "./finance.css";
 
+const HistoryWorkspace = lazy(() => import("./history/HistoryWorkspace"));
+
 const views = [
   { key: "browse", label: "Browse providers", Icon: Building2 },
   { key: "financial", label: "Financial overview", Icon: FileBarChart },
   { key: "operational", label: "Operational overview", Icon: Rows3 },
   { key: "compare", label: "Compare reports", Icon: ClipboardList },
+  { key: "history", label: "Historical analysis", Icon: History },
+  { key: "peers", label: "Peer benchmarks", Icon: ChartNoAxesCombined },
   { key: "quality", label: "Data quality", Icon: ShieldCheck },
 ] as const;
 type View = (typeof views)[number]["key"];
@@ -221,6 +227,7 @@ function Workspace({
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [page, setPage] = useState(0);
   const [compared, setCompared] = useState<Detail[]>([]);
+  const [analysisCcn, setAnalysisCcn] = useState("");
   const matches = useMemo(
     () => filterInventory(index.providers, filters),
     [filters, index],
@@ -243,6 +250,8 @@ function Workspace({
   }, []);
 
   function show(next: View) {
+    if ((next === "history" || next === "peers") && provider)
+      setAnalysisCcn(provider.ccn);
     if (ccn !== null) {
       window.history.replaceState(null, "", financialRoute);
       setCcn(null);
@@ -354,6 +363,24 @@ function Workspace({
           clear={() => setCompared([])}
           browse={() => show("browse")}
         />
+      ) : view === "history" || view === "peers" ? (
+        <Suspense
+          fallback={
+            <ResourceMessage
+              loading="Loading the historical research workspace…"
+              error={undefined}
+              retry={() => {}}
+            />
+          }
+        >
+          <HistoryWorkspace
+            mode={view}
+            financial={manifest}
+            index={index}
+            ccn={analysisCcn}
+            selectProvider={setAnalysisCcn}
+          />
+        </Suspense>
       ) : (
         <>
           <FilterPanel

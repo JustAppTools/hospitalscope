@@ -1,23 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import {
-  Activity,
-  BookOpen,
-  Building2,
-  ChartNoAxesCombined,
-  ChevronRight,
-  Database,
-  FlaskConical,
-  GitBranch,
-  Info,
-  LayoutDashboard,
-  ListFilter,
-  MapPin,
-  Menu,
-  UsersRound,
-  Waypoints,
-  X,
-} from "lucide-react";
+import { Database, FlaskConical, MapPin } from "lucide-react";
 import { Information } from "./ui/Information";
+import { ResearchNavigation } from "./ui/ResearchNavigation";
 
 const ProviderExplorer = lazy(() => import("./provider/ProviderExplorer"));
 const PopulationExplorer = lazy(
@@ -29,60 +13,52 @@ const FinancialExplorer = lazy(() => import("./finance/FinancialExplorer"));
 const pages = {
   overview: {
     title: "Overview",
-    icon: LayoutDashboard,
-    subtitle: "Explore the geography of hospital access and resilience.",
+    subtitle:
+      "Open research on Texas hospital infrastructure, communities and resilience.",
   },
   "provider-explorer": {
     title: "Texas Provider Explorer",
-    icon: ListFilter,
     subtitle:
-      "Search the federal hospital directory and compare dated CMS provider observations.",
+      "Search the federal directory and compare dated CMS provider observations.",
   },
   "community-population-explorer": {
     title: "Community Population Explorer",
-    icon: UsersRound,
     subtitle:
-      "Explore and compare Texas communities using Census counts and ACS estimates.",
+      "Examine Texas communities through Census counts, survey estimates and display geography.",
   },
   "hospital-explorer": {
     title: "Hospital Explorer",
-    icon: Building2,
     subtitle:
-      "Locate and inspect facilities in the synthetic Texas hospital network.",
+      "Explore the locations and modeled availability of facilities in the fictional Texas network.",
   },
   "financial-operational-explorer": {
     title: "Hospital Financial and Operational Explorer",
-    icon: ChartNoAxesCombined,
-    subtitle: "Explore historical Texas hospital cost reports from CMS.",
+    subtitle:
+      "Investigate historical CMS cost reports for Texas hospital reporting entities.",
   },
   "impact-simulator": {
     title: "Impact Simulator",
-    icon: Waypoints,
     subtitle:
-      "Model how a hypothetical hospital closure changes geographic access across Texas.",
+      "Model how a hypothetical closure changes straight-line distances across the fictional network.",
   },
   "data-sources": {
     title: "Data Sources",
-    icon: Database,
     subtitle:
-      "Review the observed CMS releases and the synthetic demonstration data.",
+      "Find the releases, coverage, provenance and publication rules behind each workspace.",
   },
   methodology: {
     title: "Methodology",
-    icon: BookOpen,
     subtitle:
-      "Understand the distance model, population measures, and scenario assumptions.",
+      "Read the methods, assumptions and evidence limits for HospitalScope research.",
   },
   about: {
     title: "About",
-    icon: Info,
     subtitle:
-      "An open-source platform for exploring healthcare infrastructure.",
+      "An independent, open-source healthcare infrastructure research project.",
   },
 } as const;
 
 type Page = keyof typeof pages;
-
 function readPage(): Page {
   const value = window.location.hash.slice(1).split("?")[0] ?? "";
   return Object.hasOwn(pages, value) ? (value as Page) : "impact-simulator";
@@ -94,11 +70,19 @@ export default function App() {
   const heading = useRef<HTMLHeadingElement>(null);
   const firstPage = useRef(page);
   const { title, subtitle } = pages[page];
-  const interactive =
-    page === "impact-simulator" || page === "hospital-explorer";
-  const providerPage = page === "provider-explorer";
-  const populationPage = page === "community-population-explorer";
-  const financePage = page === "financial-operational-explorer";
+  const demo = page === "impact-simulator" || page === "hospital-explorer";
+  const population = page === "community-population-explorer";
+  const workspace =
+    demo ||
+    population ||
+    page === "provider-explorer" ||
+    page === "financial-operational-explorer";
+  const evidence = demo
+    ? "Synthetic data"
+    : population
+      ? "Aggregate Census data"
+      : "Observed CMS data";
+  const EvidenceIcon = demo ? FlaskConical : Database;
 
   useEffect(() => {
     function onHashChange() {
@@ -119,7 +103,7 @@ export default function App() {
   }, [page, title]);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-workspace={page}>
       <a
         className="skip-link"
         href="#main-content"
@@ -130,172 +114,52 @@ export default function App() {
       >
         Skip to main content
       </a>
-      <header className="topbar">
-        <div className="breadcrumb">
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label={menu ? "Close navigation" : "Open navigation"}
-            aria-controls="workspace-navigation"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X size={20} /> : <Menu size={20} />}
-          </button>
-          <span className="breadcrumb-root">Workspace</span>
-          <ChevronRight className="breadcrumb-root" size={15} />
-          <strong>{title}</strong>
-        </div>
-        {providerPage || financePage ? (
-          <span className="synthetic-badge observed-badge">
-            <Database size={14} /> Observed CMS data
-          </span>
-        ) : populationPage ? (
-          <span className="synthetic-badge observed-badge">
-            <Database size={14} /> Aggregate Census data
-          </span>
-        ) : (
-          interactive && (
-            <span className="synthetic-badge">
-              <FlaskConical size={14} /> Synthetic data
-            </span>
-          )
-        )}
-      </header>
-      <aside
-        className={`sidebar ${menu ? "sidebar--open" : ""}`}
-        id="workspace-navigation"
-      >
-        <a className="brand" href="#overview">
-          <span className="brand-icon">
-            <Activity size={23} strokeWidth={2.1} />
-          </span>
-          <span>
-            <strong>HospitalScope</strong>
-            <small>Access &amp; Resilience Intelligence</small>
-          </span>
-        </a>
-        <nav className="side-nav" aria-label="Main navigation">
-          <p>Workspace</p>
-          {(
-            [
-              "overview",
-              "provider-explorer",
-              "community-population-explorer",
-              "financial-operational-explorer",
-            ] as const
-          ).map((id) => {
-            const { icon: Icon, title } = pages[id];
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => setMenu(false)}
-              >
-                <Icon size={18} /> {title}
-              </a>
-            );
-          })}
-          <p>Synthetic demo</p>
-          {(["hospital-explorer", "impact-simulator"] as const).map((id) => {
-            const { icon: Icon, title } = pages[id];
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => setMenu(false)}
-              >
-                <Icon size={18} /> {title}
-              </a>
-            );
-          })}
-          <p>Reference</p>
-          {(["data-sources", "methodology", "about"] as const).map((id) => {
-            const { icon: Icon, title } = pages[id];
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => setMenu(false)}
-              >
-                <Icon size={18} /> {title}
-              </a>
-            );
-          })}
-        </nav>
-        <div className="sidebar-footer">
-          <a href="https://github.com/JustAppTools/hospitalscope">
-            <GitBranch size={17} /> <span>GitHub repository</span>
-          </a>
-        </div>
-      </aside>
-      <div className="app-body">
-        <main className="main-content" id="main-content" tabIndex={-1}>
-          <header className="page-head">
-            <div>
-              <h1 tabIndex={-1} ref={heading}>
-                {title}
-              </h1>
-              <p>{subtitle}</p>
-            </div>
-            {(interactive || providerPage || populationPage || financePage) && (
-              <span className="region-badge">
-                <MapPin size={16} /> Texas, United States
-              </span>
+      <ResearchNavigation page={page} open={menu} setOpen={setMenu} />
+      <main className="main-content" id="main-content" tabIndex={-1}>
+        <header className="page-head">
+          <div>
+            {workspace && (
+              <div className="research-context">
+                <span>
+                  <MapPin size={15} aria-hidden="true" /> Texas research
+                </span>
+                <span className={demo ? "research-fictional" : undefined}>
+                  <EvidenceIcon size={15} aria-hidden="true" /> {evidence}
+                </span>
+              </div>
             )}
-          </header>
-          {providerPage ? (
-            <Suspense
-              fallback={
-                <section className="panel state-panel" role="status">
-                  Loading Provider Explorer…
-                </section>
-              }
-            >
-              <ProviderExplorer />
-            </Suspense>
-          ) : populationPage ? (
-            <Suspense
-              fallback={
-                <section className="panel state-panel" role="status">
-                  Loading Community Population Explorer…
-                </section>
-              }
-            >
-              <PopulationExplorer />
-            </Suspense>
-          ) : financePage ? (
-            <Suspense
-              fallback={
-                <section className="panel state-panel" role="status">
-                  Loading Financial and Operational Explorer…
-                </section>
-              }
-            >
-              <FinancialExplorer />
-            </Suspense>
-          ) : interactive ? (
-            <Suspense
-              fallback={
-                <section className="panel state-panel" role="status">
-                  Loading the synthetic demonstration…
-                </section>
-              }
-            >
-              <SyntheticWorkspace page={page} />
-            </Suspense>
+            <h1 tabIndex={-1} ref={heading}>
+              {title}
+            </h1>
+            <p>{subtitle}</p>
+          </div>
+        </header>
+        <Suspense
+          fallback={
+            <section className="panel state-panel" role="status">
+              Loading {title}…
+            </section>
+          }
+        >
+          {page === "provider-explorer" ? (
+            <ProviderExplorer />
+          ) : page === "community-population-explorer" ? (
+            <PopulationExplorer />
+          ) : page === "financial-operational-explorer" ? (
+            <FinancialExplorer />
+          ) : demo ? (
+            <SyntheticWorkspace page={page} />
           ) : (
             <Information page={page} />
           )}
-          <footer className="app-footer">
-            <span>HospitalScope</span>
-            <span>Hospital Access &amp; Resilience Intelligence</span>
-          </footer>
-        </main>
-      </div>
+        </Suspense>
+        <footer className="app-footer">
+          <span>HospitalScope</span>
+          <span>Hospital Access &amp; Resilience Intelligence</span>
+          <a href="#methodology">Methods</a>
+          <a href="#data-sources">Data sources</a>
+        </footer>
+      </main>
     </div>
   );
 }

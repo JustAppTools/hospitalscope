@@ -1,5 +1,9 @@
 # Limitations
 
+## Phase 5C continuity and peer scope
+
+Structural eligibility supports descriptive comparison of dated public reports. Reporting-entity continuity remains unresolved in the absence of independent positive evidence. CMS transactions have enrollment and publication limits. HCRIS alternate reports lack complete revision chronology. CPI-U measures general purchasing power, and peer positions describe the selected filing sample. Geographic attribution, risk adjustment, causal conclusions and closure prediction require additional research evidence. [Historical limits](REPORTING_ENTITY_CONTINUITY.md) · [Peer sensitivity](PEER_BENCHMARKING.md)
+
 ## Financial and Operational Explorer
 
 CMS cost reports are historical administrative filings, with gaps, changing reporting scopes, and limited information on submission status and revisions. CCNs support exact links between federal releases. Establishing a campus, current staffed capacity, occupancy or operational continuity requires separate evidence. Report-level distributions describe the chosen reports and retain nominal amounts. Risk adjustment, real-dollar trends, causal interpretation and current service assessments require independent methods and evidence. [Comparison rules](REPORT_COMPARISON.md)
