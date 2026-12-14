@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Display } from "./dataset";
@@ -7,14 +7,19 @@ import { classIndex, palette } from "./measures";
 type Props = {
   display: Display;
   selected: string;
+  selectedIds?: ReadonlySet<string>;
   label: string;
   cuts: number[];
   values: Map<string, { value: number | null; text: string }>;
   select: (geoid: string) => void;
 };
 
+function isSelected(geoid: string, props: Props) {
+  return props.selected === geoid || Boolean(props.selectedIds?.has(geoid));
+}
+
 function style(geoid: string, props: Props): L.PathOptions {
-  const selected = props.selected === geoid;
+  const selected = isSelected(geoid, props);
   const value = props.values.get(geoid)?.value ?? null;
   return {
     color: selected ? "#874c12" : "#66596e",
@@ -26,7 +31,7 @@ function style(geoid: string, props: Props): L.PathOptions {
   };
 }
 
-export default function PopulationMap(props: Props) {
+export default memo(function PopulationMap(props: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.GeoJSON | null>(null);
@@ -97,8 +102,10 @@ export default function PopulationMap(props: Props) {
       if (
         path instanceof L.Path &&
         "feature" in path &&
-        (path.feature as { properties: { geoid: string } }).properties.geoid ===
-          props.selected
+        isSelected(
+          (path.feature as { properties: { geoid: string } }).properties.geoid,
+          props,
+        )
       )
         path.bringToFront();
     });
@@ -126,4 +133,4 @@ export default function PopulationMap(props: Props) {
       </button>
     </div>
   );
-}
+});
