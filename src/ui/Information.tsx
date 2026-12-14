@@ -21,6 +21,7 @@ const catalog = [
   {
     routes: [
       ["community-population-explorer", "Community Population Explorer"],
+      ["community-reports", "Community Reports"],
     ],
     coverage: "254 counties · 6,896 census tracts",
     source: "2020 Census and 2020–2024 American Community Survey",

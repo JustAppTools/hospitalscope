@@ -9,6 +9,7 @@ const PopulationExplorer = lazy(
 );
 const SyntheticWorkspace = lazy(() => import("./ui/SyntheticWorkspace"));
 const FinancialExplorer = lazy(() => import("./finance/FinancialExplorer"));
+const CommunityReports = lazy(() => import("./community/CommunityReports"));
 
 const pages = {
   overview: {
@@ -25,6 +26,11 @@ const pages = {
     title: "Community Population Explorer",
     subtitle:
       "Examine Texas communities through Census counts, survey estimates and display geography.",
+  },
+  "community-reports": {
+    title: "Community Reports",
+    subtitle:
+      "Define a Texas study area, compare Census indicators and prepare a reproducible research report.",
   },
   "hospital-explorer": {
     title: "Hospital Explorer",
@@ -71,7 +77,8 @@ export default function App() {
   const firstPage = useRef(page);
   const { title, subtitle } = pages[page];
   const demo = page === "impact-simulator" || page === "hospital-explorer";
-  const population = page === "community-population-explorer";
+  const population =
+    page === "community-population-explorer" || page === "community-reports";
   const workspace =
     demo ||
     population ||
@@ -145,6 +152,8 @@ export default function App() {
             <ProviderExplorer />
           ) : page === "community-population-explorer" ? (
             <PopulationExplorer />
+          ) : page === "community-reports" ? (
+            <CommunityReports />
           ) : page === "financial-operational-explorer" ? (
             <FinancialExplorer />
           ) : demo ? (

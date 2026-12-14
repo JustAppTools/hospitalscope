@@ -513,6 +513,9 @@ function Workspace({ manifest, counties: statewide }: Initial) {
             <ChartNoAxesCombined size={16} /> Compare counties
           </button>
         </div>
+        <a className="text-link" href="#community-reports">
+          Build a community report
+        </a>
         <label className="pop-indicator">
           Demographic indicator
           <select
