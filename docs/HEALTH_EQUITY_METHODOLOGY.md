@@ -1,0 +1,15 @@
+# Community health equity methodology
+
+The Census catalog covers 25 estimates and four additional context measures. Each share uses the denominator in its source table. Housing and household shares use households. Insurance and disability use their defined civilian noninstitutionalized populations, and age-specific indicators use their narrower age universe. Income is the 2024 inflation-adjusted median for households. The approved Census variable codes, universes, numerator and denominator components are preserved in the protocol and report exports. Race and Hispanic origin are presented as Census categories, without treating them as proxies for individual health or risk. [Protocol catalog](../data_pipeline/phase6/protocol.json) · [Approved Census data](POPULATION_DATA.md)
+
+## Uncertainty and comparisons
+
+- Display source ACS 90% margins, controlled margins and median bounds. An unavailable margin does not remove a usable point estimate. An open-ended median retains its source bound and fails numeric comparison.
+- When every component margin is usable, approximate the margin for a sum as the square root of the sum of squared component margins. The calculation assumes zero covariance. Shared survey design and aggregation of released approximate components can weaken that approximation.
+- For an aggregate share with numerator `N`, denominator `D`, proportion `p = N/D` and component margins `M_N` and `M_D`, use `100 × sqrt(M_N² − p² × M_D²) / D`. When that radicand is negative, use the Census general-ratio expression with addition. A displayed interval is the estimate plus or minus its margin. Bound shares to 0–100 and nonnegative physical estimates at zero. Retain the underlying margin and value in exports.
+- Compare compatible estimates in the same explicit universe. For shares, report percentage-point differences and a share ratio when the reference rate exceeds zero. For counts, income, land area and density, report differences in the corresponding units. Incompatible source, period, geography vintage or universe yields an unavailable difference.
+- Overlap is disclosed using the Texas geography hierarchy. All comparisons are descriptive. This release supplies neither covariance for cross-geography contrasts nor variances for differences and ratios. Neither overlapping nor disjoint individual intervals are significance tests. No multiple-comparison testing is performed.
+
+[Census derived estimates handbook](https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf) · [Census statistical testing tool](https://www.census.gov/programs-surveys/acs/guidance/statistical-testing-tool.html) · [Census ACS comparisons](https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html)
+
+Independent, validated outcome data would be required before any disease-specific analysis. CDC PLACES is a future candidate with distinct model-based estimates, geography, uncertainty and interpretation requirements. [CDC PLACES methodology](https://www.cdc.gov/places/methodology/index.html)

@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Community reporting
+
+Prespecified Census comparisons preserve source period, vintage, universe, 90% margin and unavailable states. Custom areas require nonoverlapping members, complete source counts and ratio-of-sums weighting. All geographic differences are descriptive. [Geographic aggregation](GEOGRAPHIC_AGGREGATION.md) · [Health equity methodology](HEALTH_EQUITY_METHODOLOGY.md)
+
 ## Phase 5C historical finance
 
 Compare actual consecutive fiscal intervals only when the structural screen passes. Preserve documented enrollment transactions as separate evidence and withhold affected changes. Report balanced and unbalanced panel denominators and descriptive peer membership. CPI-U conversion uses fiscal day weights for monetary flows and the close-month index for balance-sheet stocks. [Frozen protocol](PHASE_5C_PROTOCOL.md)

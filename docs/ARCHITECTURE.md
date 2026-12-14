@@ -1,5 +1,9 @@
 # Architecture
 
+## Community reports
+
+The lazy Community Reports route reuses integrity-validated population assets and optional CMS releases. The analytics module computes deterministic measures, aggregation and comparisons independently of browser state. A strict configuration boundary validates versions and source identities. One analysis model serves the preview, structured export and print layout. The atlas and report share verified geographic partition requests in memory. [Community reporting workflow](COMMUNITY_HEALTH_REPORTING.md)
+
 ## Research navigation and historical finance
 
 `src/ui/ResearchNavigation.tsx` and `research.css` provide the horizontal shell and shared tokens. Existing data routes and exact CCN fragments keep their destinations. `src/finance/history` is a lazy financial subworkspace. It separates strict overlay schemas and verified fetches, exact value calculations, charts, data tables and exports. `data_pipeline/phase5c` independently verifies source bytes, records adjudication and CPI factors, and produces a four-file overlay without replacing the Phase 5B release. Vite binds that overlay to its original data, federal pins and frozen protocol. [Design system](DESIGN_SYSTEM.md) · [Publication architecture](HISTORICAL_FINANCIAL_PUBLICATION.md)

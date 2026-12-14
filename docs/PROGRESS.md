@@ -1,6 +1,13 @@
 # Progress
 
-Current development phase is **Phase 5C · Historical financial intelligence and independent visual identity**. The application displays the approved CMS and Census workspaces, historical finance and the synthetic demonstrations. Observed accessibility and advanced closure research are deferred pending independent evidence.
+Current development phase is **Phase 6 · Community health intelligence and reporting**. The application connects the approved CMS and Census workspaces to a local community report builder. Observed accessibility and advanced closure research are deferred pending independent evidence.
+
+## December 13, 2026 · Phase 5C integration and Phase 6
+
+- Reviewed PR #14 at `71b99a9e77f6f12661e2f6a0f2e36f109e0fb5ac`. Both jobs passed with no blocking reviews or conflicts. Replayed the Phase 5C publication, verified the underlying finance and Census baselines and ran the pre-merge regression suite. Merged at `9c8a00560eb3458cb177eacf98a0381a6b387f75`, synchronized local `main` and confirmed both post-merge jobs. [PR #14](https://github.com/JustAppTools/hospitalscope/pull/14) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/49182418217)
+- Froze protocol version 1 and implemented Texas, county, tract and compatible custom study areas, 25 ACS indicators and four context measures, on-demand static partitions, descriptive comparisons and corresponding CSV, JSON, print and local configuration outputs. Added optional CHNA prompts and exact, separately scoped CMS evidence. [Protocol](PHASE_6_PROTOCOL.md) · [Report builder](REPORT_BUILDER.md)
+- Independently calculated seven prospective cases and matched the production reports to the reference values. Verified 2020 conservation, the weighted Harris–Montgomery denominator, controlled and high-uncertainty margins, true zero, withheld custom medians and configuration replay. [Study results and captures](COMMUNITY_HEALTH_REPORTING.md)
+- Passed 110 Python, 70 TypeScript unit, four integration and 38 Chromium tests. Reviewed responsive captures, Letter output and an A4 override. Formatting, lint, type checks, production build, npm audits and Python advisory checks passed. Desktop met the performance targets. Warm mobile updates and first loads on the constrained profile exceeded some targets. [Verification and performance](COMMUNITY_HEALTH_REPORTING.md#production-verification-and-performance)
 
 ## December 13, 2026 · Phase 5B integration and Phase 5C
 
