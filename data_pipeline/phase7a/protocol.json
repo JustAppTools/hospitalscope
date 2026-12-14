@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "frozen_on": "2026-12-13",
+  "baseline": {
+    "integration": "b88d62c675114c4115b2bd12c75997d65c0c9a62",
+    "community_protocol": "beedf52d991c4c006c33eaf1c7c84f48a5b895a5f39b0a4a2c5e7a400aa0c078",
+    "population": "a5446580a45bc2719013e29aefbb74f72c416deb54812895a3dee44f0c1de6c2",
+    "finance": "a8a231258a5b0e49e03bcdbb41eac0d5f01167db638d947e491c5f04cf017ea8",
+    "history": "407a7c776beb20150a7b8b882e72b3662a429b709fb4f099aa31d309430d626a"
+  },
+  "states": {
+    "48": {
+      "name": "Texas",
+      "postal": "TX",
+      "county": "county",
+      "county_plural": "counties",
+      "default_county": "48453",
+      "census_population": 29145505,
+      "county_count": 254,
+      "bounds": [-107, 25, -93, 37]
+    },
+    "40": {
+      "name": "Oklahoma",
+      "postal": "OK",
+      "county": "county",
+      "county_plural": "counties",
+      "default_county": "40109",
+      "census_population": 3959353,
+      "county_count": 77,
+      "bounds": [-104, 33, -94, 38]
+    },
+    "22": {
+      "name": "Louisiana",
+      "postal": "LA",
+      "county": "parish",
+      "county_plural": "parishes",
+      "default_county": "22071",
+      "census_population": 4657757,
+      "county_count": 64,
+      "bounds": [-95, 28, -88, 34]
+    }
+  },
+  "sources": {
+    "provider": "Pinned CMS Q3 2026 QIES POS and November 12, 2026 Care Compare",
+    "decennial": "Texas, Oklahoma and Louisiana August 2021 legacy P.L. 94-171 ZIP editions. April 1, 2020 counts, P1 and P5.",
+    "acs": "Unchanged 2020–2024 ACS five-year Detailed Tables from the Phase 3A lock.",
+    "geography": "Unchanged national 2020 and 2024 TIGER/Line state and county archives plus corresponding state tract archives.",
+    "finance": "Unchanged CMS Hospital Provider Cost Report national 2020–2024 cohort editions and Phase 5A dictionaries.",
+    "historical": "Unchanged Phase 5C CMS transaction snapshots, BLS CPI-U reference and historical protocol."
+  },
+  "rules": {
+    "provider": "Use source-reported state as the partition. Preserve source edition and ordinal, original directory fields, exact text CCN and all source-specific evidence. National-scope distinct counts must deduplicate identifiers.",
+    "geography": "Validate original polygons, coordinate ranges, native NAD83, full within-vintage hierarchy, interior nonoverlap and unique GEOIDs. Shared boundary contact is permissible. Retain independent state/county/tract structure and April 2020 counts. If geography IDs do not correspond, retain independent source records and withhold unmatched historical context. Matching IDs never prove unchanged footprints.",
+    "population": "Validate county and tract P.L. file counts independently to the state total and published Census apportionment resident total. Preserve the catalog, full numerator and denominator universes, true zero, annotations, official land area and ACS uncertainty. Do not impose ACS count conservation.",
+    "display": "Reuse the Phase 3B tolerances and pointwise precision. Measure validity, shared edges, parts, local distortion and displacement. Limit display geometry to confirmed release partitions.",
+    "finance": "Original state on each PUF observation selects its partition. Retain distinct source row identities, fiscal dates, exact decimals, indicator scopes, annotations and evidence limits. No campus allocation or state financial totals.",
+    "history": "Apply unchanged Phase 5C structural and organizational evidence, CPI-U, panel eligibility and peer rules. Benchmark selected states explicitly; exclude the subject CCN, deduplicate exact identities and keep small samples withheld. Do not extend a currency series by imputation.",
+    "reports": "Version 1 remains pinned to Texas. A new configuration records source editions, protocol and allowed state releases. Across states use the same definitions and periods, require additive inputs and compare descriptively. Audit nonoverlap by both vintages before corresponding aggregation. No constructed United States reference. Leave institutional reports and Census populations independently scoped.",
+    "publication": "Use validated state manifests under immutable release paths, referenced by an approved coverage manifest. Share algorithms, source editions and small release identity pins. Serve only allowlisted state assets over relative same-origin paths. A valid promotion includes every required partition and can revert by selecting a verified earlier manifest.",
+    "hosting": "Static files on a repository subpath, same-origin asset access, no paid services, no deployment. Evaluate both published site and repository limits. Record official limits and measured headroom."
+  },
+  "performance": {
+    "initial_report_transfer_bytes": 400000,
+    "desktop_initial_ms": 1500,
+    "mobile_initial_ms": 3000,
+    "constrained_initial_ms": 4000,
+    "desktop_warm_ms": 200,
+    "mobile_warm_ms": 400,
+    "contexts_per_profile": 3,
+    "mobile_mbps": 10,
+    "mobile_latency_ms": 60,
+    "constrained_mbps": 1.6,
+    "constrained_latency_ms": 150,
+    "mobile_cpu_multiplier": 4
+  },
+  "cases": {
+    "legacy": "Reproduce all seven previously frozen Texas cases.",
+    "states": ["40", "22"],
+    "urban": ["40109", "22071"],
+    "rural": ["40025", "22107"],
+    "tracts": "First ascending matching-vintage GEOID in each urban county-equivalent with positive B27001 denominator. Prefer a positive rate with numeric margin if available.",
+    "multigeography": ["40109", "22071"],
+    "reference": "Use each containing government where applicable, and compare Oklahoma statewide to Louisiana statewide.",
+    "provider_and_finance": "Lowest sorted CCN in each new state with an exact in-state directory observation and two eligible consecutive annual reports. Use the earliest eligible consecutive pair by fiscal end for historical and peer checks.",
+    "exceptions": "Exercise archived configuration, nested areas, missing MOEs and denominators, zero and open-ended values, incompatible periods and a withheld combined median."
+  }
+}
