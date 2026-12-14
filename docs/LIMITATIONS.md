@@ -1,5 +1,9 @@
 # Limitations
 
+## Community reports
+
+Published Census aggregates do not establish individual outcomes, disease prevalence, service use, hospital coverage, causality or institutional CHNA compliance. Custom ACS uncertainty uses a documented covariance approximation. Controlled margins and combined medians can remain unavailable. The geographic and service gates remain in force for CMS evidence. [Community reporting methodology](HEALTH_EQUITY_METHODOLOGY.md) · [CHNA scope](CHNA_RESEARCH_SUPPORT.md)
+
 ## Phase 5C continuity and peer scope
 
 Structural eligibility supports descriptive comparison of dated public reports. Reporting-entity continuity remains unresolved in the absence of independent positive evidence. CMS transactions have enrollment and publication limits. HCRIS alternate reports lack complete revision chronology. CPI-U measures general purchasing power, and peer positions describe the selected filing sample. Geographic attribution, risk adjustment, causal conclusions and closure prediction require additional research evidence. [Historical limits](REPORTING_ENTITY_CONTINUITY.md) · [Peer sensitivity](PEER_BENCHMARKING.md)

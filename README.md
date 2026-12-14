@@ -61,6 +61,10 @@ Browse all 2,903 approved Texas CMS cost reports across 620 reporting CCNs from 
 
 Use **Historical analysis** to inspect actual fiscal histories, compare supported report pairs, view monetary amounts in nominal or 2024 dollars, and examine balanced and unbalanced reporting panels. **Peer benchmarks** compares a selected observation with a documented descriptive group. The application now uses a horizontal research header and an expanded Population atlas. [Historical Explorer](docs/HISTORICAL_FINANCIAL_ANALYSIS.md) · [Design and screenshots](docs/VISUAL_IDENTITY.md) · [Windows reproduction](docs/HISTORICAL_FINANCIAL_PUBLICATION.md#windows-reproduction)
 
+## Phase 6 · Community Reports
+
+Open **Community Reports** from the Population Explorer or **Research & Methods**. Assemble a Texas study area, compare Census indicators with uncertainty, and generate reproducible reports. The workspace provides CSV, JSON, local configurations and browser printing. An optional CHNA template supports quantitative research and planning. Explicitly selected CMS records retain separate institutional scopes and periods. [Community reporting guide and cases](docs/COMMUNITY_HEALTH_REPORTING.md) · [Report Builder](docs/REPORT_BUILDER.md) · [Frozen protocol](docs/PHASE_6_PROTOCOL.md)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.

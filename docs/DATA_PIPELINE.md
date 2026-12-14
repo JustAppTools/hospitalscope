@@ -1,5 +1,7 @@
 # Phase 2A data pipeline
 
+For Phase 6, run `python -m data_pipeline.phase6.verify` against the approved, committed Phase 3B release. The verifier checks the frozen protocol and source digests, performs independent case calculations, and writes verification results under `.hospital-data/phase6/`. It uses no source downloads. Reproduce browser reports and print outputs with [the Phase 6 commands](COMMUNITY_HEALTH_REPORTING.md#reproduce-the-cases-locally).
+
 ## Reproduce Phase 5C
 
 With the approved Phase 5A snapshot and Phase 5B projection available, run the publisher to acquire missing approved federal inputs and generate the historical assets. Repeat with `--check` to verify every published byte without network access. The optional market basket and HCRIS sensitivity outputs stay in the ignored workspace. [Exact Windows commands and source constraints](HISTORICAL_FINANCIAL_PUBLICATION.md#windows-reproduction)

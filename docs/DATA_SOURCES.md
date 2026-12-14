@@ -1,5 +1,9 @@
 # Data sources
 
+## Phase 6 community reporting sources
+
+Phase 6 derives results from the Phase 3B Census publication and optionally reads exact approved CMS provider and cost-report observations. It inherits the sources' release, redistribution conditions, geographic scope and processing history. It adds no acquisition or public data copy. CDC PLACES remains a future candidate with separate model assumptions. [Census publication](POPULATION_PUBLICATION.md) · [Provider publication](PUBLICATION_READINESS.md) · [Financial publication](FINANCIAL_PUBLICATION.md)
+
 ## Phase 5C historical sources
 
 Three pinned transaction-only CMS CHOW releases supply dated enrollment changes. The BLS national all-items monthly CPI-U supports 2024-dollar comparisons for verified fiscal dates. The 2023-based CMS IPPS input-price basket and separately pinned FY 2024 HCRIS archive support local sensitivity checks. Observe source windows, release metadata and redistribution boundaries before changing any pin. The acquisition selects no owner-level datasets. [Phase 5C source lock](../data_pipeline/phase5c/pins.json) · [Source and publication rules](HISTORICAL_FINANCIAL_PUBLICATION.md)

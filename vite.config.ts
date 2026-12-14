@@ -9,6 +9,7 @@ import sourceLock from "./data_pipeline/sources.json" with { type: "json" };
 import { verifyPopulationRelease } from "./src/population/build.ts";
 import { verifyFinancialRelease } from "./src/finance/build.ts";
 import { verifyHistoricalRelease } from "./src/finance/history/build.ts";
+import { verifyCommunityProtocol } from "./src/community/build.ts";
 
 export default defineConfig({
   base: "./",
@@ -28,6 +29,7 @@ export default defineConfig({
       apply: "build",
       buildStart() {
         verifyPopulationRelease();
+        verifyCommunityProtocol();
       },
     },
     {

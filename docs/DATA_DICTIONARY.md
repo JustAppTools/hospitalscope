@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Community report projections
+
+Each community measure carries the source indicator definition, study vintage and period, statistical universe, estimate and margin pair, numerator and denominator pairs, geographic coverage, available 90% interval and calculation or exclusion. Source tuples retain Census annotations and original tokens. Exact CMS identifiers and financial decimals remain text where applicable. [Configuration and report exports](REPORT_CONFIGURATION.md)
+
 ## Historical research overlays
 
 Historical observation positions reference the ordered Phase 5B index. Fiscal factors retain inclusive source dates and exact rational strings for flow and stock treatments. Decision rows reference earlier and later observation positions, a bounded reason code, the full reason list, applicable transaction positions and the original structural result. Transaction entries preserve effective date, subject role, type, and edition and CSV record ordinal. Panel rows retain fiscal end year, eligible and valid denominators and nearest-rank percentiles. Peer values are an explicitly projected 19-column subset of original measurements. [Artifacts and schemas](HISTORICAL_FINANCIAL_PUBLICATION.md)

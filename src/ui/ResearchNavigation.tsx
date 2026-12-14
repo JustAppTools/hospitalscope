@@ -20,6 +20,7 @@ const sections = [
     title: "Research & Methods",
     links: [
       ["data-sources", "Data Sources"],
+      ["community-reports", "Community Reports"],
       ["methodology", "Methodology"],
       ["about", "About"],
     ],

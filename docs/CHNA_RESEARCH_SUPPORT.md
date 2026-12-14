@@ -1,0 +1,5 @@
+# CHNA research support
+
+The optional CHNA template assembles the same verified Census research evidence with structured prompts. They cover the community served, quantitative evidence, participation and methods, public health input, input representing underserved populations, prioritization, available resources, implementation planning, prior activity evaluation and institutional review and adoption.
+
+The study area is the researcher's geographic selection. Establishing an institution's community served requires independent institutional evidence. The report cannot attest to community consultation, identify legally sufficient inputs, establish priorities, certify adoption or determine regulatory compliance. Document those activities separately through the applicable institutional process. Optional notes are for non-sensitive text and remain distinguishable from HospitalScope's verified evidence. [IRS community health needs assessment guidance](https://www.irs.gov/charities-non-profits/community-health-needs-assessment-for-charitable-hospital-organizations-section-501r3)
