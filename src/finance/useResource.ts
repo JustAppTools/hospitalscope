@@ -3,31 +3,39 @@ import { useEffect, useState } from "react";
 export function useResource<T>(load: (signal: AbortSignal) => Promise<T>) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<
-    | { attempt: number; value: T; error?: never }
-    | { attempt: number; error: string; value?: never }
+    { attempt: number; load: typeof load } & (
+      { value: T; error?: never } | { error: string; value?: never }
+    )
   >();
   useEffect(() => {
     const controller = new AbortController();
     void load(controller.signal).then(
       (value) => {
-        if (!controller.signal.aborted) setResult({ attempt, value });
+        if (!controller.signal.aborted) setResult({ attempt, load, value });
       },
       (error: unknown) => {
         if (!controller.signal.aborted)
           setResult({
             attempt,
+            load,
             error:
               error instanceof Error
                 ? error.message
-                : "The financial file could not be read.",
+                : "The research file could not be read.",
           });
       },
     );
     return () => controller.abort();
   }, [attempt, load]);
   return {
-    value: result?.attempt === attempt ? result.value : undefined,
-    error: result?.attempt === attempt ? result.error : undefined,
+    value:
+      result?.attempt === attempt && result.load === load
+        ? result.value
+        : undefined,
+    error:
+      result?.attempt === attempt && result.load === load
+        ? result.error
+        : undefined,
     retry: () => setAttempt((n) => n + 1),
   };
 }

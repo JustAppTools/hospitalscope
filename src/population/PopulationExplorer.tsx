@@ -15,6 +15,13 @@ import type {
 } from "./dataset";
 import { loadDisplay, loadManifest, loadProfiles } from "./load";
 import {
+  isState,
+  scopedRoute,
+  scopes,
+  texas,
+  type StateCode,
+} from "../pilot/scopes";
+import {
   ComparisonTable,
   CommunityProfile,
   IndicatorDefinition,
@@ -65,18 +72,22 @@ function Retry({ label, onRetry }: { label: string; onRetry: () => void }) {
   );
 }
 
-export default function PopulationExplorer() {
+export default function PopulationExplorer({
+  state = texas,
+}: {
+  state?: StateCode;
+}) {
   const [result, setResult] = useState<Result<Initial>>({ status: "pending" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       try {
-        const manifest = await loadManifest(controller.signal);
+        const manifest = await loadManifest(controller.signal, state);
         const counties = await loadProfiles(
           manifest,
           "county",
-          "48",
+          state,
           controller.signal,
         );
         if (!controller.signal.aborted)
@@ -87,12 +98,12 @@ export default function PopulationExplorer() {
     }
     void load();
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, state]);
 
   if (result.status === "pending")
     return (
       <div className="panel pop-panel pop-message" role="status">
-        Loading Texas population profiles…
+        Loading {scopes[state].name} population profiles…
       </div>
     );
   if (result.status === "error")
@@ -107,7 +118,7 @@ export default function PopulationExplorer() {
         />
       </section>
     );
-  return <Workspace {...result.value} />;
+  return <Workspace {...result.value} state={state} />;
 }
 
 function GeographyMap({
@@ -161,6 +172,8 @@ function GeographyMap({
         />
       </div>
     );
+  const fips = parent.slice(0, 2);
+  const scope = scopes[isState(fips) ? fips : texas];
   return (
     <Suspense
       fallback={
@@ -173,8 +186,8 @@ function GeographyMap({
         display={result.value}
         label={
           level === "county"
-            ? "Texas county choropleth"
-            : "County census tract choropleth"
+            ? `${scope.name} ${scope.county} choropleth`
+            : `${scope.county === "parish" ? "Parish" : "County"} census tract choropleth`
         }
         selected={selected}
         values={values}
@@ -189,14 +202,20 @@ function Legend({
   cuts,
   unit,
   level,
+  state,
 }: {
   cuts: number[];
   unit: string;
   level: Level;
+  state: StateCode;
 }) {
   return (
     <section className="pop-legend" aria-label="Map legend">
-      <p>Fixed Texas {level} quintiles · 2020–2024 ACS</p>
+      <p>
+        Fixed {scopes[state].name}{" "}
+        {level === "county" ? scopes[state].county : level} quintiles ·
+        2020–2024 ACS
+      </p>
       <ul>
         {Array.from({ length: cuts.length + 1 }, (_, index) => {
           const lower = cuts[index - 1],
@@ -307,14 +326,33 @@ function ExportPanel({
   );
 }
 
-function Workspace({ manifest, counties: statewide }: Initial) {
+function Workspace({
+  manifest,
+  counties: statewide,
+  state,
+}: Initial & { state: StateCode }) {
+  const scope = scopes[state];
   const counties = useMemo(
-    () => statewide.filter((row) => row[0] !== "48"),
-    [statewide],
+    () => statewide.filter((row) => row[0] !== state),
+    [statewide, state],
   );
-  const texas = statewide.find((row) => row[0] === "48");
-  const [county, setCounty] = useState("48453");
-  const [level, setLevel] = useState<Level>("county");
+  const statewideProfile = statewide.find((row) => row[0] === state);
+  const requested = new URLSearchParams(window.location.hash.split("?")[1]).get(
+    "geoid",
+  );
+  const selectedCounty = counties.some(
+    (row) => row[0] === requested?.slice(0, 5),
+  )
+    ? requested!.slice(0, 5)
+    : scope.default_county;
+  const [county, setCounty] = useState<string>(selectedCounty);
+  const [level, setLevel] = useState<Level>(
+    requested?.length === 11 &&
+      requested.startsWith(state) &&
+      selectedCounty === requested.slice(0, 5)
+      ? "tract"
+      : "county",
+  );
   const [tract, setTract] = useState("");
   const [tracts, setTracts] = useState<Result<Profile[]>>({
     status: "pending",
@@ -352,14 +390,16 @@ function Workspace({ manifest, counties: statewide }: Initial) {
       (value) => {
         if (controller.signal.aborted) return;
         setTracts({ status: "ready", value });
-        setTract(value[0]?.[0] ?? "");
+        setTract(
+          value.find((row) => row[0] === requested)?.[0] ?? value[0]?.[0] ?? "",
+        );
       },
       (error) => {
         if (!controller.signal.aborted) setTracts(failure(error));
       },
     );
     return () => controller.abort();
-  }, [manifest, level, county, regionalAttempt]);
+  }, [manifest, level, county, regionalAttempt, requested]);
 
   const rows =
     level === "county"
@@ -426,11 +466,18 @@ function Workspace({ manifest, counties: statewide }: Initial) {
     .map((id) => counties.find((row) => row[0] === id))
     .filter((row): row is Profile => row !== undefined);
   const withTexas =
-    includeTexas && texas ? [...comparisonRows, texas] : comparisonRows;
+    includeTexas && statewideProfile
+      ? [...comparisonRows, statewideProfile]
+      : comparisonRows;
   const countyOptions = counties
     .map((row) => ({ id: row[0], name: profileName(row) }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  const phase = level === "county" ? "County" : "Census tract";
+  const phase =
+    level === "county"
+      ? scope.county === "parish"
+        ? "Parish"
+        : "County"
+      : "Census tract";
   const choice = definition.denominator.length > 0 ? "percent" : "";
   const exports = [
     {
@@ -438,7 +485,11 @@ function Workspace({ manifest, counties: statewide }: Initial) {
       label: "Selected community profile",
       rows: selected ? [selected] : [],
     },
-    { id: "all-counties", label: "All Texas counties", rows: counties },
+    {
+      id: "all-counties",
+      label: `All ${scope.name} ${scope.county_plural}`,
+      rows: counties,
+    },
     ...(comparisonRows.length >= 2
       ? [
           {
@@ -461,27 +512,32 @@ function Workspace({ manifest, counties: statewide }: Initial) {
 
   return (
     <div className="pop-stack">
-      <section className="pop-summary" aria-label="Texas population release">
+      <section
+        className="pop-summary"
+        aria-label={`${scope.name} population release`}
+      >
         <div className="pop-summary-context">
           <MapPin size={19} />
           <div>
-            <strong>Texas community data</strong>
+            <strong>{scope.name} community data</strong>
             <p>Decennial counts and ACS five-year estimates</p>
           </div>
         </div>
         <div>
           <span>2020 Census</span>
           <strong>
-            {texas ? formatMeasure(texas[3][2], "people") : "Unavailable"}
+            {statewideProfile
+              ? formatMeasure(statewideProfile[3][2], "people")
+              : "Unavailable"}
           </strong>
         </div>
         <div>
           <span>2020–2024 ACS</span>
           <strong>
-            {texas
+            {statewideProfile
               ? estimateText(
                   getObservation(
-                    texas,
+                    statewideProfile,
                     manifest,
                     manifest.indicators[0] ?? density,
                   )[0],
@@ -492,7 +548,9 @@ function Workspace({ manifest, counties: statewide }: Initial) {
         </div>
         <div>
           <span>Geographic coverage</span>
-          <strong>{manifest.coverage.counties} counties</strong>
+          <strong>
+            {manifest.coverage.counties} {scope.county_plural}
+          </strong>
         </div>
       </section>
 
@@ -510,10 +568,10 @@ function Workspace({ manifest, counties: statewide }: Initial) {
             aria-pressed={mode === "compare"}
             onClick={() => setMode("compare")}
           >
-            <ChartNoAxesCombined size={16} /> Compare counties
+            <ChartNoAxesCombined size={16} /> Compare {scope.county_plural}
           </button>
         </div>
-        <a className="text-link" href="#community-reports">
+        <a className="text-link" href={scopedRoute("community-reports", state)}>
           Build a community report
         </a>
         <label className="pop-indicator">
@@ -547,7 +605,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                 <div>
                   <h2 id="pop-map-heading" tabIndex={-1} ref={mapHeading}>
                     {level === "county"
-                      ? "Texas counties"
+                      ? `${scope.name} ${scope.county_plural}`
                       : `${countyRow ? profileName(countyRow) : "County"} tracts`}
                   </h2>
                   <p>
@@ -594,7 +652,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                   key={level === "county" ? "statewide" : county}
                   manifest={manifest}
                   level={level}
-                  parent={level === "county" ? "48" : county}
+                  parent={level === "county" ? state : county}
                   rows={rows}
                   selected={selectedId}
                   cuts={cutPoints}
@@ -616,7 +674,12 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                   )}
                 </div>
               )}
-              <Legend cuts={cutPoints} unit={unit} level={level} />
+              <Legend
+                cuts={cutPoints}
+                unit={unit}
+                level={level}
+                state={state}
+              />
               <IndicatorDefinition item={definition} />
               {level === "tract" && (
                 <p className="pop-note">
@@ -657,7 +720,8 @@ function Workspace({ manifest, counties: statewide }: Initial) {
               </label>
               <div className="pop-directory-controls">
                 <p role="status">
-                  {matches.length} {level === "county" ? "counties" : "tracts"}
+                  {matches.length}{" "}
+                  {level === "county" ? scope.county_plural : "tracts"}
                 </p>
                 <label>
                   Order by
@@ -764,12 +828,12 @@ function Workspace({ manifest, counties: statewide }: Initial) {
               manifest={manifest}
             />
           )}
-          {level === "tract" && selected && countyRow && texas && (
+          {level === "tract" && selected && countyRow && statewideProfile && (
             <ComparisonTable
               manifest={manifest}
-              rows={[selected, countyRow, texas]}
+              rows={[selected, countyRow, statewideProfile]}
               definition={definition}
-              heading="Tract, county, and Texas"
+              heading={`Tract, ${scope.county}, and ${scope.name}`}
             />
           )}
         </>
@@ -779,10 +843,12 @@ function Workspace({ manifest, counties: statewide }: Initial) {
             className="panel pop-panel pop-compare-controls"
             aria-labelledby="compare-picker-heading"
           >
-            <h2 id="compare-picker-heading">Choose counties to compare</h2>
+            <h2 id="compare-picker-heading">
+              Choose {scope.county_plural} to compare
+            </h2>
             <p>
-              Compare two or three counties using the same ACS indicator and
-              period.
+              Compare two or three {scope.county_plural} using the same ACS
+              indicator and period.
             </p>
             <div className="pop-compare-fields">
               {comparison.map((id, index) => (
@@ -800,7 +866,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                       );
                     }}
                   >
-                    <option value="">Choose a county</option>
+                    <option value="">Choose a {scope.county}</option>
                     {countyOptions.map((option) => (
                       <option
                         key={option.id}
@@ -824,7 +890,7 @@ function Workspace({ manifest, counties: statewide }: Initial) {
                   setIncludeTexas(event.currentTarget.checked)
                 }
               />{" "}
-              Include the Texas statewide estimate
+              Include the {scope.name} statewide estimate
             </label>
           </section>
           {comparisonRows.length >= 2 ? (
@@ -836,7 +902,8 @@ function Workspace({ manifest, counties: statewide }: Initial) {
             />
           ) : (
             <div className="panel pop-panel pop-message" role="status">
-              Select at least two counties to compare their estimates.
+              Select at least two {scope.county_plural} to compare their
+              estimates.
             </div>
           )}
         </>

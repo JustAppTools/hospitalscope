@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { scopes, stateForPostal } from "../../pilot/scopes";
 import type {
   BrowseIndex,
   Detail,
@@ -43,11 +44,13 @@ function PanelResults({
   data,
   indicator,
   real,
+  stateName,
 }: {
   historical: HistoricalManifest;
   data: HistoricalPanels;
   indicator: Indicator;
   real: boolean;
+  stateName: string;
 }) {
   const [group, setGroup] = useState<"unbalanced" | "balanced">("unbalanced");
   const results = data.panels[indicator.id]!;
@@ -66,7 +69,7 @@ function PanelResults({
   );
   return (
     <section className="history-section" aria-labelledby="history-panels">
-      <h3 id="history-panels">Texas reporting panels</h3>
+      <h3 id="history-panels">{stateName} reporting panels</h3>
       <p className="fin-note">
         {data.coverage.all_cohorts} CCNs appear in all five CMS cohorts. The
         analytical window uses actual fiscal end years. It contains{" "}
@@ -541,6 +544,7 @@ export function HistoricalSeries(props: DataProps) {
             </p>
           )}
           <PanelResults
+            stateName={scopes[stateForPostal(financial.scope)].name}
             historical={historical}
             data={resource.value.panels}
             indicator={indicator}

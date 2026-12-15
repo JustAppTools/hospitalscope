@@ -1,5 +1,6 @@
 import { ChevronDown, GitFork, Menu, X } from "lucide-react";
 import { useRef } from "react";
+import { scopedRoute, type StateCode } from "../pilot/scopes";
 
 const direct = [
   ["overview", "Overview"],
@@ -31,10 +32,12 @@ export function ResearchNavigation({
   page,
   open,
   setOpen,
+  state,
 }: {
   page: string;
   open: boolean;
   setOpen: (open: boolean) => void;
+  state: StateCode;
 }) {
   const navigation = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
@@ -72,7 +75,7 @@ export function ResearchNavigation({
       <div className="research-nav-row">
         <a
           className="research-brand"
-          href="#overview"
+          href={scopedRoute("overview", state)}
           aria-label="HospitalScope Access & Resilience Intelligence"
           onClick={close}
         >
@@ -104,7 +107,7 @@ export function ResearchNavigation({
         >
           {direct.map(([id, label]) => (
             <a
-              href={`#${id}`}
+              href={scopedRoute(id, state)}
               key={id}
               aria-current={page === id ? "page" : undefined}
               onClick={close}
@@ -131,7 +134,11 @@ export function ResearchNavigation({
               <div className="research-nav-disclosure">
                 {links.map(([id, label]) => (
                   <a
-                    href={`#${id}`}
+                    href={
+                      title === "Simulations"
+                        ? `#${id}`
+                        : scopedRoute(id, state)
+                    }
                     key={id}
                     aria-current={page === id ? "page" : undefined}
                     onClick={close}

@@ -150,7 +150,7 @@ export default function HistoryWorkspace(props: Props) {
       <p className="fin-note">
         {mode === "history"
           ? "Explore actual fiscal histories, select an indicator and inspect the evidence behind each usable comparison."
-          : "Compare an explicitly selected report with compatible Texas observations. Each sample shows who contributed and why values were unavailable."}
+          : `Compare an explicitly selected report with compatible observations from ${scopes[stateForPostal(financial.scope)].name} or the three pilot states.`}
       </p>
       {value ? (
         <Research {...props} historical={value} />
@@ -164,3 +164,4 @@ export default function HistoryWorkspace(props: Props) {
     </section>
   );
 }
+import { scopes, stateForPostal } from "../../pilot/scopes";

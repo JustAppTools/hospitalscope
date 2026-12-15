@@ -245,7 +245,8 @@ export function observationField(
   row: Observation,
   field: Exclude<FieldName, "reporting_period">,
 ): Evidence {
-  if (field === "state") return { state: "known", value: "TX" };
+  if (field === "state")
+    return { state: "known", value: row.reportedState ?? "TX" };
   if (field === "name" || field === "provider_id")
     return { state: "known", value: row[field] };
   return row[field];

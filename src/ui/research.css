@@ -436,3 +436,46 @@
     scroll-behavior: auto !important;
   }
 }
+.research-coverage {
+  align-self: end;
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 0.875rem;
+}
+
+.research-coverage select {
+  min-height: 37px;
+  border: 1px solid #82778a;
+  border-radius: 4px;
+  padding: 0 9px;
+  background: #fffdf8;
+  color: #29233a;
+}
+
+.research-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.research-search label {
+  display: grid;
+  max-width: 100%;
+  gap: 4px;
+  font-weight: 650;
+}
+
+.research-search :is(input, select) {
+  max-width: 100%;
+  min-height: 38px;
+  border: 1px solid #82778a;
+  border-radius: 4px;
+  padding: 5px 8px;
+  background: #fffdf8;
+}
+
+.research-search-results:empty {
+  display: none;
+}

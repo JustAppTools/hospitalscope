@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { scopes, texas, type StateCode } from "../pilot/scopes.ts";
 
 export const SNAPSHOT =
   "322a5c8bfd7cb84851f82d47624a264be542bb432960dc067f0fb1750bfcd779";
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
-const countyId = z.string().regex(/^48[0-9]{3}$/);
-const tractId = z.string().regex(/^48[0-9]{9}$/);
+const countyId = z.string().regex(/^[0-9]{5}$/);
+const tractId = z.string().regex(/^[0-9]{11}$/);
+const stateId = z.string().regex(/^[0-9]{2}$/);
 const sourceId = z.enum(["pl2020", "acs2024", "tiger2020", "tiger2024"]);
 const censusUrl = z.url().refine((url) => {
   const parsed = new URL(url);
@@ -69,7 +71,7 @@ const geometryQuality = z.strictObject({
 });
 const manifestSchema = z.strictObject({
   version: z.literal("1.0.0"),
-  snapshot_sha256: z.literal(SNAPSHOT),
+  snapshot_sha256: hash,
   attribution: z.string().startsWith("Source: U.S. Census Bureau"),
   methodology: z.literal(
     "https://github.com/JustAppTools/hospitalscope/blob/main/docs/COMMUNITY_POPULATION_EXPLORER.md",
@@ -91,8 +93,8 @@ const manifestSchema = z.strictObject({
     tract: z.record(indicatorId, z.array(z.number()).max(4)),
   }),
   coverage: z.strictObject({
-    counties: z.literal(254),
-    tracts: z.literal(6896),
+    counties: z.int().positive(),
+    tracts: z.int().positive(),
     partitions: z.record(countyId, z.int().positive()),
   }),
   artifacts: z.record(z.string(), artifact),
@@ -103,7 +105,10 @@ export type Indicator = z.infer<typeof indicator>;
 export type Level = "county" | "tract";
 export type Signature = { bytes: number; sha256: string };
 
-export function validateManifest(document: unknown): PopulationManifest {
+export function validateManifest(
+  document: unknown,
+  state: StateCode = texas,
+): PopulationManifest {
   const data = manifestSchema.parse(document);
   const sources = data.sources;
   const counties = Object.keys(data.coverage.partitions);
@@ -114,11 +119,15 @@ export function validateManifest(document: unknown): PopulationManifest {
   ];
   const indicators = data.indicators.map((item) => item.key);
   if (
-    counties.length !== 254 ||
+    (state === texas &&
+      (data.snapshot_sha256 !== SNAPSHOT || data.coverage.tracts !== 6896)) ||
+    counties.length !== scopes[state].county_count ||
+    counties.length !== data.coverage.counties ||
+    counties.some((id) => !id.startsWith(state)) ||
     Object.values(data.coverage.partitions).reduce(
       (sum, count) => sum + count,
       0,
-    ) !== 6896 ||
+    ) !== data.coverage.tracts ||
     Object.keys(data.artifacts).length !== artifacts.length ||
     artifacts.some((name) => !Object.hasOwn(data.artifacts, name)) ||
     indicators[0] !== "population" ||
@@ -150,7 +159,8 @@ export function validateManifest(document: unknown): PopulationManifest {
     const quality = data.geometry.quality[level];
     const classification = data.classification[level];
     if (
-      quality.features !== (level === "county" ? 254 : 6896) ||
+      quality.features !==
+        (level === "county" ? data.coverage.counties : data.coverage.tracts) ||
       quality.observed_max_area_change > quality.max_area_change ||
       quality.observed_max_displacement > quality.max_displacement ||
       Object.keys(classification).length !== 26 ||
@@ -230,7 +240,7 @@ const observation = z.tuple([
     .nullable(),
 ]);
 const rowSchema = z.tuple([
-  z.union([z.literal("48"), countyId, tractId]),
+  z.union([stateId, countyId, tractId]),
   z.string().min(1).max(200),
   z.int().nonnegative(),
   z.tuple([
@@ -244,7 +254,7 @@ const rowSchema = z.tuple([
 ]);
 const partitionSchema = z.strictObject({
   level: z.enum(["county", "tract"]),
-  parent: z.union([z.literal("48"), countyId]),
+  parent: z.union([stateId, countyId]),
   records: z.array(rowSchema).min(1),
 });
 
@@ -271,7 +281,7 @@ export function validateProfiles(
     unique.size !== expected ||
     data.records.length !== expected ||
     (level === "county" &&
-      (!unique.has("48") ||
+      (!unique.has(parent) ||
         Object.keys(manifest.coverage.partitions).some(
           (key) => !unique.has(key),
         )))
@@ -318,8 +328,8 @@ export function validateProfiles(
 }
 
 const point = z.tuple([
-  z.number().min(-107).max(-93),
-  z.number().min(25).max(37),
+  z.number().min(-180).max(180),
+  z.number().min(-90).max(90),
 ]);
 const ring = z
   .array(point)
@@ -350,13 +360,51 @@ const displaySchema = z.strictObject({
 });
 export type Display = z.infer<typeof displaySchema>;
 
-export function validateDisplay(input: unknown, records: Profile[]) {
+export function validateStateProfile(input: unknown, state: StateCode) {
+  const row = rowSchema.parse(input);
+  if (
+    row[0] !== state ||
+    row[3][2] !== scopes[state].census_population ||
+    row[3][3] > row[3][2]
+  )
+    throw new Error(
+      "The pilot state profile does not match its verified Census identity.",
+    );
+  return row;
+}
+
+export function validateDisplay(
+  input: unknown,
+  records: Profile[],
+  state: StateCode = texas,
+) {
   const data = displaySchema.parse(input);
-  const ids = new Set(records.map((row) => row[0]).filter((id) => id !== "48"));
+  const ids = new Set(
+    records.map((row) => row[0]).filter((id) => id !== state),
+  );
+  const [west, south, east, north] = scopes[state].bounds as [
+    number,
+    number,
+    number,
+    number,
+  ];
   for (const feature of data.features) {
     if (!ids.delete(feature.properties.geoid))
       throw new Error(
         "The population map contains an unexpected or duplicate GEOID.",
+      );
+    const geometry = feature.geometry;
+    const rings =
+      geometry.type === "Polygon"
+        ? geometry.coordinates
+        : geometry.coordinates.flat();
+    if (
+      rings.some((ring) =>
+        ring.some(([x, y]) => x < west || x > east || y < south || y > north),
+      )
+    )
+      throw new Error(
+        "A display boundary falls outside the approved state extent.",
       );
   }
   if (ids.size) throw new Error("The population map is missing features.");

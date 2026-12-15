@@ -6,6 +6,8 @@ import {
   FlaskConical,
   UsersRound,
 } from "lucide-react";
+import { scopedRoute, scopes, texas, type StateCode } from "../pilot/scopes";
+import pilot from "../../public/pilot/coverage.json" with { type: "json" };
 
 const repository = "https://github.com/JustAppTools/hospitalscope";
 const docs = `${repository}/blob/main/docs`;
@@ -69,9 +71,13 @@ const planned = [
 
 export function Information({
   page,
+  state = texas,
 }: {
   page: "overview" | "data-sources" | "methodology" | "about";
+  state?: StateCode;
 }) {
+  const scope = scopes[state];
+  const regional = state === texas ? undefined : pilot.releases[state].coverage;
   switch (page) {
     case "overview":
       return (
@@ -84,7 +90,7 @@ export function Information({
               <h2 id="research-intro">Hospital infrastructure in context</h2>
               <p>
                 Use public federal data to investigate hospital reporting
-                entities, Texas communities and institutional finances. Explore
+                entities, communities and institutional finances. Explore
                 geographic resilience through a clearly labeled fictional
                 network.
               </p>
@@ -93,7 +99,7 @@ export function Information({
               </a>
             </div>
             <aside aria-label="Evidence boundary">
-              <strong>Texas research coverage</strong>
+              <strong>{scope.name} research coverage</strong>
               <p>
                 Provider and cost-report records describe federal reporting
                 entities. Observed campus-level accessibility requires
@@ -115,15 +121,34 @@ export function Information({
                   <div className="research-catalog-main">
                     <h3>
                       {routes.map(([route, label]) => (
-                        <a href={`#${route}`} key={route}>
-                          {label} <ArrowRight size={18} aria-hidden="true" />
+                        <a
+                          href={
+                            route === "hospital-explorer" ||
+                            route === "impact-simulator"
+                              ? `#${route}`
+                              : scopedRoute(route, state)
+                          }
+                          key={route}
+                        >
+                          {label.replace("Texas", scope.name)}{" "}
+                          <ArrowRight size={18} aria-hidden="true" />
                         </a>
                       ))}
                     </h3>
                     <p>{description}</p>
                   </div>
                   <p className="research-catalog-source">
-                    <strong>{coverage}</strong>
+                    <strong>
+                      {regional && routes[0][0] === "provider-explorer"
+                        ? `${regional.observations.toLocaleString()} observations · ${regional.providers.toLocaleString()} CMS identifiers`
+                        : regional &&
+                            routes[0][0] === "community-population-explorer"
+                          ? `${regional.counties} ${scope.county_plural} · ${regional.tracts.toLocaleString()} census tracts`
+                          : regional &&
+                              routes[0][0] === "financial-operational-explorer"
+                            ? `${regional.reports.toLocaleString()} cost reports · ${regional.financial_providers} reporting CCNs`
+                            : coverage}
+                    </strong>
                     <span>{source}</span>
                   </p>
                 </li>

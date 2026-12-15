@@ -11,7 +11,14 @@ import {
   Rows3,
   ShieldCheck,
 } from "lucide-react";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import type { BrowseIndex, Detail, Manifest } from "./dataset";
 import { categoryLabel, facilityLabels } from "./measures";
 import { ExportControls, FilterPanel, ResourceMessage } from "./FinControls";
@@ -23,6 +30,13 @@ import {
 } from "./exploration";
 import type { Filters, Match, SortKey } from "./exploration";
 import { financialProfileLink, financialRoute } from "./links";
+import {
+  scopedRoute,
+  scopes,
+  stateForPostal,
+  texas,
+  type StateCode,
+} from "../pilot/scopes";
 import { loadCompleteRelease, loadFinancialIndex, loadHistory } from "./load";
 import { Comparison, Profile } from "./ReportViews";
 import { DataQuality, Overview } from "./Summaries";
@@ -64,10 +78,12 @@ function Browse({
   matches,
   page,
   setPage,
+  state,
 }: {
   matches: Match[];
   page: number;
   setPage: (page: number) => void;
+  state: StateCode;
 }) {
   const [sort, setSort] = useState<SortKey>("name");
   const [descending, setDescending] = useState(false);
@@ -168,7 +184,8 @@ function Browse({
                         <a
                           className="fin-link"
                           href={
-                            financialProfileLink(provider.ccn) ?? financialRoute
+                            financialProfileLink(provider.ccn, state) ??
+                            scopedRoute(financialRoute.slice(1), state)
                           }
                           aria-label={`Open profile for CCN ${provider.ccn}`}
                         >
@@ -253,7 +270,11 @@ function Workspace({
     if ((next === "history" || next === "peers") && provider)
       setAnalysisCcn(provider.ccn);
     if (ccn !== null) {
-      window.history.replaceState(null, "", financialRoute);
+      window.history.replaceState(
+        null,
+        "",
+        scopedRoute(financialRoute.slice(1), stateForPostal(manifest.scope)),
+      );
       setCcn(null);
     }
     setView(next);
@@ -289,7 +310,9 @@ function Workspace({
     <div className="finance-workspace">
       <section className="fin-release" aria-label="Approved financial release">
         <div className="fin-release-context">
-          <h2>Texas hospital cost reports</h2>
+          <h2>
+            {scopes[stateForPostal(manifest.scope)].name} hospital cost reports
+          </h2>
           <p>
             Historical financial statements and operations from the CMS Hospital
             Provider Cost Report. Cohort labels and actual fiscal dates are
@@ -393,7 +416,12 @@ function Workspace({
             manifest={manifest}
           />
           {view === "browse" && (
-            <Browse matches={matches} page={page} setPage={setPage} />
+            <Browse
+              matches={matches}
+              page={page}
+              setPage={setPage}
+              state={stateForPostal(manifest.scope)}
+            />
           )}
           {(view === "financial" || view === "operational") && (
             <Overview
@@ -455,8 +483,16 @@ function Workspace({
   );
 }
 
-export default function FinancialExplorer() {
-  const { value, error, retry } = useResource(loadFinancialIndex);
+export default function FinancialExplorer({
+  state = texas,
+}: {
+  state?: StateCode;
+}) {
+  const load = useCallback(
+    (signal: AbortSignal) => loadFinancialIndex(signal, state),
+    [state],
+  );
+  const { value, error, retry } = useResource(load);
   return value ? (
     <Workspace manifest={value.manifest} index={value.index} />
   ) : (

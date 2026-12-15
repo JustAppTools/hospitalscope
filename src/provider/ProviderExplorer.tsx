@@ -34,6 +34,7 @@ import {
 } from "./exploration";
 import type { DirectoryFilters, SortKey } from "./exploration";
 import { loadProviderDirectory } from "./load";
+import { scopes, texas, type StateCode } from "../pilot/scopes";
 import { ProviderDetails } from "./ProviderDetails";
 import { ProviderOverview } from "./ProviderOverview";
 import "./provider.css";
@@ -43,12 +44,16 @@ type DirectoryState =
   | { kind: "error"; message: string }
   | { kind: "ready"; directory: Directory };
 
-export default function ProviderExplorer() {
+export default function ProviderExplorer({
+  state = texas,
+}: {
+  state?: StateCode;
+}) {
   const [data, setData] = useState<DirectoryState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const request = new AbortController();
-    void loadProviderDirectory(request.signal)
+    void loadProviderDirectory(request.signal, state)
       .then((directory) => {
         if (!request.signal.aborted) setData({ kind: "ready", directory });
       })
@@ -63,7 +68,7 @@ export default function ProviderExplorer() {
           });
       });
     return () => request.abort();
-  }, [attempt]);
+  }, [attempt, state]);
 
   if (data.kind === "loading")
     return (
@@ -88,7 +93,7 @@ export default function ProviderExplorer() {
         </button>
       </section>
     );
-  return <DirectoryWorkspace directory={data.directory} />;
+  return <DirectoryWorkspace directory={data.directory} state={state} />;
 }
 
 const sortColumns: { key: SortKey; label: string; className?: string }[] = [
@@ -230,8 +235,21 @@ const historyHelp = {
   review: "POS observations with unknown or conflicting program status.",
 };
 
-function DirectoryWorkspace({ directory }: { directory: Directory }) {
-  const [filters, setFilters] = useState(defaultFilters);
+function DirectoryWorkspace({
+  directory,
+  state,
+}: {
+  directory: Directory;
+  state: StateCode;
+}) {
+  const [filters, setFilters] = useState(() => {
+    const ccn = new URLSearchParams(window.location.hash.split("?")[1]).get(
+      "ccn",
+    );
+    return ccn && /^[0-9]{2}[0-9A-Z]{4}$/.test(ccn)
+      ? { ...defaultFilters, search: ccn }
+      : defaultFilters;
+  });
   const [sort, setSort] = useState<{ key: SortKey; direction: "asc" | "desc" }>(
     { key: "name", direction: "asc" },
   );
@@ -565,8 +583,8 @@ function DirectoryWorkspace({ directory }: { directory: Directory }) {
               >
                 <table className="provider-table">
                   <caption className="sr-only">
-                    Reported Texas CMS provider observations. Activate a
-                    provider name for details.
+                    Reported {scopes[state].name} CMS provider observations.
+                    Activate a provider name for details.
                   </caption>
                   <thead>
                     <tr>

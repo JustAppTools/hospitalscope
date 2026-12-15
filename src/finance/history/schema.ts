@@ -80,7 +80,12 @@ export const historyManifest = z.strictObject({
     "peer-values.json": signature,
   }),
 });
-export type HistoricalManifest = z.infer<typeof historyManifest>;
+export const scopedHistoryManifest = historyManifest.extend({
+  financial_release_sha256: hash,
+  report_count: z.int().positive(),
+  provider_count: z.int().positive(),
+});
+export type HistoricalManifest = z.infer<typeof scopedHistoryManifest>;
 export type Scale = z.infer<typeof scale>;
 
 export function validateMeasures(
@@ -138,8 +143,8 @@ const event = z.tuple([
 ]);
 const evidenceSchema = z.strictObject({
   periods: z.array(fiscalPrice).min(1),
-  factor_index: z.array(nonnegative).length(2903),
-  decisions: z.array(decision).length(2283),
+  factor_index: z.array(nonnegative).min(1),
+  decisions: z.array(decision),
   events: z.record(ccn, z.array(event).min(1)),
 });
 export type HistoricalEvidence = z.infer<typeof evidenceSchema>;
@@ -154,6 +159,9 @@ export function validateEvidence(
 ) {
   const data = evidenceSchema.parse(raw);
   if (
+    index.reports.length !== manifest.report_count ||
+    index.providers.length !== manifest.provider_count ||
+    data.factor_index.length !== manifest.report_count ||
     index.reports.some((report, i) => {
       const prices = data.periods[data.factor_index[i]!];
       return !prices || prices[0] !== report.start || prices[1] !== report.end;
@@ -197,6 +205,7 @@ export function validateEvidence(
       );
   }
   if (
+    data.decisions.length !== expected.size ||
     data.decisions.some(
       ([first, second, status, reasons, events, original]) => {
         if (!expected.delete(`${first}:${second}`)) return true;

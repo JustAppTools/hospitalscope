@@ -123,8 +123,8 @@ export function classIndex(value: number, cuts: number[]) {
   return index === -1 ? cuts.length : index;
 }
 
-export function profileName(row: Profile) {
-  return row[1].replace(/, Texas$/, "");
+export function profileName(row: { 1: string }) {
+  return row[1].replace(/, (?:Texas|Oklahoma|Louisiana)$/, "");
 }
 
 export function searchProfiles(rows: Profile[], search: string) {

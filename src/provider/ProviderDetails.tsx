@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, X } from "lucide-react";
 import { financialProfileLink } from "../finance/links";
+import { stateForPostal } from "../pilot/scopes";
 import { CARE, POS, fieldProvenance, sourceDate, sourceNames } from "./dataset";
 import type { Directory, FieldName, Observation, Source } from "./dataset";
 import {
@@ -63,7 +64,10 @@ export function ProviderDetails({
   const right = care.find((row) => row.id === rightId);
   const source = directory.sources[current.source];
   const flags = qualityFlags(current);
-  const financialLink = financialProfileLink(initial.provider_id);
+  const financialLink = financialProfileLink(
+    initial.provider_id,
+    stateForPostal(initial.reportedState ?? "TX"),
+  );
 
   useEffect(() => {
     const node = dialog.current;
