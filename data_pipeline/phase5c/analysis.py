@@ -361,7 +361,7 @@ def peer_sample(
     return result
 
 
-def sensitivity(observations, decisions, adjustments, market):
+def sensitivity(observations, decisions, adjustments, market, peer_subjects=None):
     samples = {}
     cases = [
         ("default", {}),
@@ -372,12 +372,20 @@ def sensitivity(observations, decisions, adjustments, market):
         ("same_bed_scale", {"criteria": ("beds",)}),
         ("remove_indicator_flags", {"exclude_flagged": True}),
     ]
-    for ccn in ("450024", "451323"):
-        subject = max(
-            (item for item in observations if item.ccn == ccn and item.cohort == 2024),
-            key=lambda item: item.end,
-        )
-        samples[ccn] = {
+    if peer_subjects is None:
+        peer_subjects = [
+            max(
+                (
+                    item
+                    for item in observations
+                    if item.ccn == ccn and item.cohort == 2024
+                ),
+                key=lambda item: item.end,
+            )
+            for ccn in ("450024", "451323")
+        ]
+    for subject in peer_subjects:
+        samples[subject.ccn] = {
             metric: {
                 label: peer_sample(
                     subject, observations, tuple(METRICS).index(metric), **options
@@ -409,6 +417,8 @@ def sensitivity(observations, decisions, adjustments, market):
         timing.append(money_round(abs(first - Fraction(adjusted(value, stock)))))
         if row.classification == "STH":
             average = monthly_average(row.start, row.end, year_market)
+            if average is None:
+                continue
             expense_differences.append(
                 money_round(
                     abs(

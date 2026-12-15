@@ -117,6 +117,10 @@ def pack_value(measure):
 
 def make_release(folder: Path) -> tuple[dict[str, bytes], dict, list[str]]:
     inputs, histories, review = approved_records(folder)
+    return project_release(inputs, histories, review, "TX", BASELINE, (2903, 620))
+
+
+def project_release(inputs, histories, review, state, snapshot, expected_counts):
     payloads = {}
     index = []
     overview = []
@@ -134,7 +138,7 @@ def make_release(folder: Path) -> tuple[dict[str, bytes], dict, list[str]]:
             if (
                 not row.report_number
                 or row.fiscal.days is None
-                or row.identity["state"] != "TX"
+                or row.identity["state"] != state
             ):
                 raise PipelineError(
                     "Unadjudicated identity or fiscal period in approved release"
@@ -194,8 +198,8 @@ def make_release(folder: Path) -> tuple[dict[str, bytes], dict, list[str]]:
         index.append([provider, summaries])
         complete.append([provider, details])
         payloads[f"providers/{provider}.json"] = canonical([provider, details])
-    if (report_count, len(index)) != (2903, 620):
-        raise PipelineError("Approved Texas cost report totals did not reconcile")
+    if (report_count, len(index)) != expected_counts:
+        raise PipelineError("Approved cost report totals did not reconcile")
     payloads.update(
         {
             "index.json": canonical(index),
@@ -206,7 +210,7 @@ def make_release(folder: Path) -> tuple[dict[str, bytes], dict, list[str]]:
     provenance = inputs.metadata
     manifest = {
         "version": VERSION,
-        "snapshot": BASELINE,
+        "snapshot": snapshot,
         "catalog_version": CATALOG_VERSION,
         "organization": provenance["organization"],
         "title": provenance["title"],
@@ -215,7 +219,7 @@ def make_release(folder: Path) -> tuple[dict[str, bytes], dict, list[str]]:
         "dictionary_url": provenance["dictionary"]["url"],
         "methodology_url": provenance["methodology"]["url"],
         "source_extract": provenance["methodology_extract_date"],
-        "scope": "TX",
+        "scope": state,
         "providers": len(index),
         "reports": report_count,
         "identity_columns": PUBLIC_IDENTITY,
