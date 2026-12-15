@@ -1,5 +1,9 @@
 # Architecture
 
+## Cross-state static publication
+
+The research shell uses a canonical state code while honoring the existing implicit Texas routes. The approved coverage pin and per-state manifests bind data, sources and vintages through SHA-256. Each route lazily loads its selected state's resources. Community Reports validates each member against its own state release. Financial history and pooling retain state-scoped source observations and the Phase 5C eligibility boundary. [National architecture](NATIONAL_ARCHITECTURE.md) · [State publication](STATE_PUBLICATION.md)
+
 ## Community reports
 
 The lazy Community Reports route reuses integrity-validated population assets and optional CMS releases. The analytics module computes deterministic measures, aggregation and comparisons independently of browser state. A strict configuration boundary validates versions and source identities. One analysis model serves the preview, structured export and print layout. The atlas and report share verified geographic partition requests in memory. [Community reporting workflow](COMMUNITY_HEALTH_REPORTING.md)

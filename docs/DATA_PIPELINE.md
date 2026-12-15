@@ -1,5 +1,9 @@
 # Phase 2A data pipeline
 
+## Reproduce Phase 7A
+
+The state workflow verifies six pinned Census archives and reuses the national CMS and Census caches. It validates full-resolution source geometry and coverage before constructing display data. It publishes only allowlisted static files after candidate verification. Run the independent case verifier against the approved releases. Raw downloads, receipts, calculations and the release vault stay in the ignored workspace. [Windows and offline reproduction](STATE_PUBLICATION.md) · [Independent and geographic checks](CROSS_STATE_VALIDATION.md)
+
 For Phase 6, run `python -m data_pipeline.phase6.verify` against the approved, committed Phase 3B release. The verifier checks the frozen protocol and source digests, performs independent case calculations, and writes verification results under `.hospital-data/phase6/`. It uses no source downloads. Reproduce browser reports and print outputs with [the Phase 6 commands](COMMUNITY_HEALTH_REPORTING.md#reproduce-the-cases-locally).
 
 ## Reproduce Phase 5C

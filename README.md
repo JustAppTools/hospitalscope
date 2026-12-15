@@ -65,6 +65,12 @@ Use **Historical analysis** to inspect actual fiscal histories, compare supporte
 
 Open **Community Reports** from the Population Explorer or **Research & Methods**. Assemble a Texas study area, compare Census indicators with uncertainty, and generate reproducible reports. The workspace provides CSV, JSON, local configurations and browser printing. An optional CHNA template supports quantitative research and planning. Explicitly selected CMS records retain separate institutional scopes and periods. [Community reporting guide and cases](docs/COMMUNITY_HEALTH_REPORTING.md) · [Report Builder](docs/REPORT_BUILDER.md) · [Frozen protocol](docs/PHASE_6_PROTOCOL.md)
 
+## Phase 7A · Cross-state research pilot
+
+Use the state selector in the research header to explore Texas, Oklahoma and Louisiana. Provider, Population and Financial and Operational Explorers use the selected state's releases. Historical analysis uses its documented reporting cohorts. Peer Benchmarks can explicitly pool the pilot states. Community Reports can combine compatible geographies across state lines. Existing Texas bookmarks and archived configurations retain their original sources.
+
+[State coverage and reproducibility](docs/STATE_PUBLICATION.md) · [Verification cases and screenshots](docs/CROSS_STATE_VALIDATION.md) · [Performance](docs/LOW_BANDWIDTH_PERFORMANCE.md)
+
 ## Run locally
 
 Use Git, Node.js **24.15.0**, and npm **11.12.1**, the versions used for the initial lockfile and checks. The Phase 1 development and build commands require no Python installation, secrets, service accounts, or API keys.
@@ -74,7 +80,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The default entry is Impact Simulator. Use the sidebar to switch views.
+Open the URL Vite prints. The default entry is Impact Simulator. Use the research header to switch views.
 
 ## Test and build
 

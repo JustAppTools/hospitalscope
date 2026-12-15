@@ -1,5 +1,16 @@
 # Data sources
 
+## Phase 7A pilot inputs
+
+Oklahoma and Louisiana extend the existing CMS and Census releases using their original national files and six additional state-specific Census archives. The source lock records each archive's exact URL, vintage, retrieval date, size and checksum. Population uses official P.L. 94-171 blocks, TIGER vintages and 2020–2024 ACS five-year observations. Institutional projections preserve federal CMS identifiers, reporting periods, source scopes and suppression. [Pilot source lock](../data_pipeline/phase7a/sources.json) · [Publication guide](STATE_PUBLICATION.md)
+
+| Additional Census Bureau source                                                         | Observation and resolution                                               | Processing and limits                                                                                                                                                           |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| August 2021 legacy 2020 Census Redistricting Data (P.L. 94-171), Oklahoma and Louisiana | April 1, 2020 resident and group-quarters counts, down to Census blocks  | Use reported source counts and reconcile to the official hierarchy. Preserve Census disclosure avoidance and distinguish the count from later ACS estimates. Decennial edition. |
+| 2020 and 2024 TIGER/Line tract shapefiles, Oklahoma and Louisiana                       | State coverage at census-tract resolution in each named boundary vintage | Validate IDs, county hierarchy and topology before creating separately labeled display files. Recover no missing tract by matching names. TIGER/Line publishes annual vintages. |
+
+The additional sources are public U.S. federal Census files. Derived publication uses attributed Census data and display geography. Source bytes and receipts stay local. [Census geography sources and reuse](POPULATION_PUBLICATION.md)
+
 ## Phase 6 community reporting sources
 
 Phase 6 derives results from the Phase 3B Census publication and optionally reads exact approved CMS provider and cost-report observations. It inherits the sources' release, redistribution conditions, geographic scope and processing history. It adds no acquisition or public data copy. CDC PLACES remains a future candidate with separate model assumptions. [Census publication](POPULATION_PUBLICATION.md) · [Provider publication](PUBLICATION_READINESS.md) · [Financial publication](FINANCIAL_PUBLICATION.md)

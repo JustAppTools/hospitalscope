@@ -1,5 +1,9 @@
 # Phase 1 methodology
 
+## Phase 7A cross-state research
+
+The prospective pilot protocol specifies Census vintages, universes, allowed geographic memberships, financial eligibility and verification cases. State-to-state and cross-border study areas preserve Census periods, sum the source components for ratios and retain their uncertainty rules. Peer benchmarks use the same eligible fiscal and reporting definition in each included state. [Frozen protocol](PHASE_7A_PROTOCOL.md) · [Independent verification](CROSS_STATE_VALIDATION.md)
+
 ## Community reporting
 
 Prespecified Census comparisons preserve source period, vintage, universe, 90% margin and unavailable states. Custom areas require nonoverlapping members, complete source counts and ratio-of-sums weighting. All geographic differences are descriptive. [Geographic aggregation](GEOGRAPHIC_AGGREGATION.md) · [Health equity methodology](HEALTH_EQUITY_METHODOLOGY.md)
