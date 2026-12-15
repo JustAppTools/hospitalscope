@@ -1,4 +1,6 @@
 import { z } from "zod";
+import pilotPin from "../pilot/coverage-pin.json" with { type: "json" };
+import { isState, scopes, texas, type StateCode } from "../pilot/scopes";
 import {
   catalog,
   mapIndicators,
@@ -9,7 +11,13 @@ import {
 
 export const configLimit = 64 * 1024;
 export const configStorageKey = "hospitalscope.community-report.v1";
-export const geoid = z.string().regex(/^48(?:[0-9]{3}(?:[0-9]{6})?)?$/);
+export const geoid = z
+  .string()
+  .regex(/^[0-9]{2}(?:[0-9]{3}(?:[0-9]{6})?)?$/)
+  .refine(
+    (value) => isState(value.slice(0, 2)),
+    "Choose a GEOID in an approved pilot state.",
+  );
 export const area = z
   .array(geoid)
   .min(1)
@@ -33,11 +41,11 @@ export const reference = z.strictObject({
 const knownKeys = new Set(catalog.map((item) => item.key));
 const date = z.iso.date();
 
-const schema = z
+const common = z
   .strictObject({
-    schemaVersion: z.literal(1),
+    schemaVersion: z.union([z.literal(1), z.literal(2)]),
     protocolVersion: z.literal(protocol.version),
-    protocolSha256: z.literal(protocolDigest),
+    protocolSha256: z.string().regex(/^[a-f0-9]{64}$/),
     releases: z.strictObject({
       populationSnapshot: z.literal(protocol.releases.populationSnapshot),
       population: z.literal(protocol.releases.population),
@@ -106,10 +114,40 @@ const schema = z
       message: "Charted measures must be selected research indicators.",
     },
   );
-export type Configuration = z.infer<typeof schema>;
+const stateNames = z.enum(["48", "40", "22"]);
+const legacy = common
+  .safeExtend({
+    schemaVersion: z.literal(1),
+    protocolSha256: z.literal(protocolDigest),
+  })
+  .refine(
+    ({ study, references }) =>
+      [...study, ...references.flatMap(({ ids }) => ids)].every((id) =>
+        id.startsWith(texas),
+      ),
+    {
+      path: ["study"],
+      message: "Phase 6 configurations use the approved Texas release only.",
+    },
+  );
+const multistate = common.safeExtend({
+  schemaVersion: z.literal(2),
+  protocolVersion: z.literal(1),
+  protocolSha256: z.literal(pilotPin.protocol),
+  pilotCoverageSha256: z.literal(pilotPin.coverage.sha256),
+  institutionState: stateNames,
+});
+export type Configuration = z.infer<typeof legacy> | z.infer<typeof multistate>;
 
 export function parseConfiguration(input: unknown): Configuration {
-  const result = schema.safeParse(input);
+  const result = (
+    typeof input === "object" &&
+    input !== null &&
+    "schemaVersion" in input &&
+    input.schemaVersion === 2
+      ? multistate
+      : legacy
+  ).safeParse(input);
   if (result.success) return result.data;
   if (
     result.error.issues.some(({ path }) =>
@@ -118,6 +156,7 @@ export function parseConfiguration(input: unknown): Configuration {
         "protocolVersion",
         "protocolSha256",
         "releases",
+        "pilotCoverageSha256",
       ].includes(String(path[0])),
     )
   ) {
@@ -131,14 +170,36 @@ export function parseConfiguration(input: unknown): Configuration {
   );
 }
 
+export function withPilotCoverage(
+  configuration: Configuration,
+  state: StateCode,
+): Configuration {
+  return parseConfiguration({
+    ...configuration,
+    schemaVersion: 2,
+    protocolVersion: 1,
+    protocolSha256: pilotPin.protocol,
+    pilotCoverageSha256: pilotPin.coverage.sha256,
+    institutionState: state,
+  });
+}
+
+export function isPilotArea(ids: string[]) {
+  return ids.some((id) => !id.startsWith(texas));
+}
+
 export function decodeConfiguration(contents: string) {
   if (new TextEncoder().encode(contents).length > configLimit)
     throw new Error("Report configurations must be at most 64 KiB.");
   return parseConfiguration(JSON.parse(contents) as unknown);
 }
 
-export function defaultConfiguration(date: string): Configuration {
-  return parseConfiguration({
+export function defaultConfiguration(
+  date: string,
+  state: StateCode = texas,
+  geography = state as string,
+): Configuration {
+  const base = parseConfiguration({
     schemaVersion: 1,
     protocolVersion: protocol.version,
     protocolSha256: protocolDigest,
@@ -168,4 +229,13 @@ export function defaultConfiguration(date: string): Configuration {
     notes: "",
     evidence: null,
   });
+  if (state === texas && geography === state) return base;
+  const candidate = {
+    ...base,
+    title: `${scopes[state].name} community health profile`,
+    study: [geography],
+  };
+  return state === texas
+    ? parseConfiguration(candidate)
+    : withPilotCoverage(candidate, state);
 }

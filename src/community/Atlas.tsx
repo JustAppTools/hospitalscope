@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { useResource } from "../finance/useResource";
+import { isState, scopedRoute, scopes, type StateCode } from "../pilot/scopes";
+import geographyIndex from "../pilot/geography-index.json";
 import type { Display } from "../population/dataset";
 import {
   classIndex,
@@ -49,26 +51,37 @@ export function Atlas({
   study: string[];
   add: (id: string) => void;
 }) {
-  const [parent, setParent] = useState("48");
+  const [parent, setParent] = useState<string>(release.state);
+  const scope = scopes[release.state];
   const [key, setKey] = useState("uninsured");
   const [inspected, inspect] = useState("");
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(12);
+  const [showMap, setShowMap] = useState(false);
+  const countyIndex = geographyIndex.counties[release.state] as [
+    string,
+    string,
+  ][];
   const definition = mapIndicators.find((item) => item.key === key)!;
   const loadRows = useCallback(
-    async (signal: AbortSignal) =>
-      parent === "48"
-        ? release.counties.filter((row) => row[0] !== "48")
-        : release.getTracts(parent, signal),
-    [release, parent],
+    async (signal: AbortSignal) => {
+      if (parent !== release.state) return release.getTracts(parent, signal);
+      return showMap
+        ? (await release.getCounties(signal)).filter(
+            (row) => row[0] !== release.state,
+          )
+        : null;
+    },
+    [release, parent, showMap],
   );
   const rows = useResource(loadRows);
   const loadBoundaries = useCallback(
-    (signal: AbortSignal) => release.getDisplay(parent, signal),
-    [release, parent],
+    (signal: AbortSignal) =>
+      showMap ? release.getDisplay(parent, signal) : Promise.resolve(null),
+    [release, parent, showMap],
   );
   const boundaries = useResource(loadBoundaries);
-  const level = parent === "48" ? "county" : "tract";
+  const level = parent === release.state ? "county" : "tract";
   const cuts = release.manifest.classification[level][key]!;
   const values = useMemo(
     () =>
@@ -92,16 +105,18 @@ export function Atlas({
     () => new Set(study.map((id) => (level === "county" ? countyId(id) : id))),
     [study, level],
   );
-  const matches =
-    rows.value?.filter((row) =>
-      `${row[0]} ${row[1]}`.toLowerCase().includes(query.trim().toLowerCase()),
-    ) ?? [];
+  const entries = rows.value ?? (parent === release.state ? countyIndex : []);
+  const matches = entries.filter((row) =>
+    `${row[0]} ${row[1]}`.toLowerCase().includes(query.trim().toLowerCase()),
+  );
 
   return (
     <section className="community-panel" aria-labelledby="community-atlas">
       <div className="community-section-title">
         <h2 id="community-atlas">Study area atlas</h2>
-        <a href="#community-population-explorer">Population Explorer</a>
+        <a href={scopedRoute("community-population-explorer", release.state)}>
+          Population Explorer
+        </a>
       </div>
       <div className="community-atlas-controls">
         <label>
@@ -110,19 +125,20 @@ export function Atlas({
             value={parent}
             onChange={(event) => {
               setParent(event.target.value);
+              setShowMap(true);
               inspect("");
               setQuery("");
               setVisible(12);
             }}
           >
-            <option value="48">Texas counties</option>
-            {release.counties
-              .filter((row) => row[0] !== "48")
-              .map((row) => (
-                <option key={row[0]} value={row[0]}>
-                  {profileName(row)} tracts
-                </option>
-              ))}
+            <option value={release.state}>
+              {scope.name} {scope.county_plural}
+            </option>
+            {countyIndex.map((row) => (
+              <option key={row[0]} value={row[0]}>
+                {profileName(row)} tracts
+              </option>
+            ))}
           </select>
         </label>
         <label>
@@ -136,7 +152,11 @@ export function Atlas({
           </select>
         </label>
       </div>
-      {boundaries.error ? (
+      {!showMap ? (
+        <button type="button" onClick={() => setShowMap(true)}>
+          Load atlas map
+        </button>
+      ) : boundaries.error ? (
         <p role="alert">
           {boundaries.error}{" "}
           <button type="button" onClick={boundaries.retry}>
@@ -210,13 +230,18 @@ export function Atlas({
                       <button
                         className="community-text-button"
                         type="button"
-                        onClick={() => inspect(row[0])}
+                        onClick={() => {
+                          inspect(row[0]);
+                          setShowMap(true);
+                        }}
                       >
                         {profileName(row)}
                       </button>
                       <small>{row[0]}</small>
                     </th>
-                    <td>{values.get(row[0])?.text.split(" · ").at(-1)}</td>
+                    <td>
+                      {values.get(row[0])?.text.split(" · ").at(-1) ?? "—"}
+                    </td>
                     <td>
                       {study.includes(row[0]) ? (
                         "Included"
@@ -260,39 +285,60 @@ function rings(feature: Feature) {
     : geometry.coordinates.flat();
 }
 
-export function ReportMap({
-  release,
-  study,
-  definition,
-}: {
+type ReportMapProps = {
   release: ResearchRelease;
   study: string[];
   definition: Definition;
-}) {
+};
+
+export function ReportMap({ release, study, definition }: ReportMapProps) {
+  const states = [...new Set(study.map((id) => id.slice(0, 2)))].filter(
+    isState,
+  );
+  return states.map((state) => (
+    <StateReportMap
+      key={state}
+      state={state}
+      release={release}
+      study={study.filter((id) => id.startsWith(state))}
+      definition={definition}
+    />
+  ));
+}
+
+function StateReportMap({
+  release,
+  study,
+  definition,
+  state,
+}: ReportMapProps & { state: StateCode }) {
   const counties = study.filter((id) => id.length === 5);
   const tractParents = [
     ...new Set(study.filter((id) => id.length === 11).map(countyId)),
   ];
   const load = useCallback(
     async (signal: AbortSignal) => {
+      const selected = await release.forState(state, signal);
       const parents = [
         ...new Set(study.filter((id) => id.length === 11).map(countyId)),
       ];
-      const [base, ...tracts] = await Promise.all(
-        ["48", ...parents].map((id) => release.getDisplay(id, signal)),
-      );
-      const rows = await Promise.all(
-        parents.map((id) => release.getTracts(id, signal)),
-      );
+      const statewide = study.some((id) => id.length !== 11);
+      const [base, tracts, baseRows, rows] = await Promise.all([
+        statewide ? selected.getDisplay(state, signal) : null,
+        Promise.all(parents.map((id) => selected.getDisplay(id, signal))),
+        statewide ? selected.getCounties(signal) : [selected.profile],
+        Promise.all(parents.map((id) => selected.getTracts(id, signal))),
+      ]);
       return {
-        county: base!.features,
+        county: base?.features ?? [],
         tracts: tracts.flatMap((display) => display.features),
         profiles: new Map(
-          [release.counties, ...rows].flat().map((row) => [row[0], row]),
+          [baseRows, ...rows].flat().map((row) => [row[0], row]),
         ),
+        manifest: selected.manifest,
       };
     },
-    [release, study],
+    [release, study, state],
   );
   const resource = useResource(load);
   if (resource.error)
@@ -309,8 +355,8 @@ export function ReportMap({
       </p>
     );
   if (!resource.value) return <p role="status">Loading report map…</p>;
-  const { county, tracts, profiles } = resource.value;
-  const statewide = study.includes("48");
+  const { county, tracts, profiles, manifest } = resource.value;
+  const statewide = study.includes(state);
   const focus = new Set([...counties, ...tractParents]);
   const features = [
     ...county.filter(
@@ -319,7 +365,7 @@ export function ReportMap({
     ...tracts,
   ];
   const level = counties.length || statewide ? "county" : "tract";
-  const cuts = release.manifest.classification[level][definition.key]!;
+  const cuts = manifest.classification[level][definition.key]!;
   let west = Infinity,
     east = -Infinity,
     south = Infinity,
@@ -352,7 +398,7 @@ export function ReportMap({
   const units = measure(
     definition,
     [profiles.values().next().value!],
-    release.manifest,
+    manifest,
   ).unit;
   return (
     <figure className="community-figure">
@@ -369,7 +415,7 @@ export function ReportMap({
             level === "county" ? id.length === 11 : id.length !== 11;
           const value =
             row && !isContext
-              ? numeric(measure(definition, [row], release.manifest).value)
+              ? numeric(measure(definition, [row], manifest).value)
               : null;
           return (
             <path
@@ -391,9 +437,9 @@ export function ReportMap({
         })}
       </svg>
       <figcaption>
-        {definition.label} · {level === "county" ? "County" : "Tract"}{" "}
-        classification · 2024 TIGER/Line display boundaries. Outlines show study
-        members.
+        {definition.label} · {scopes[state].name}{" "}
+        {level === "county" ? scopes[state].county : "tract"} classification ·
+        2024 TIGER/Line display boundaries. Outlines show study members.
       </figcaption>
       <Legend cuts={cuts} unit={units} />
     </figure>

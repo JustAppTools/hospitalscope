@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Download, FileText, Printer } from "lucide-react";
 import { useResource } from "../finance/useResource";
@@ -9,6 +9,8 @@ import {
   configStorageKey,
   decodeConfiguration,
   defaultConfiguration,
+  isPilotArea,
+  withPilotCoverage,
   parseConfiguration,
   type Configuration,
 } from "./configuration";
@@ -22,6 +24,14 @@ import {
 import { catalog, domains, mapIndicators, overlap, protocol } from "./protocol";
 import { EvidenceControls } from "./EvidenceControls";
 import { Report } from "./Report";
+import {
+  isState,
+  scopes,
+  stateCodes,
+  texas,
+  type StateCode,
+} from "../pilot/scopes";
+import geographyIndex from "../pilot/geography-index.json";
 import "./community.css";
 
 const geoids = (value: string) => value.split(/[\s,]+/u).filter(Boolean);
@@ -35,28 +45,68 @@ type Preview = {
   configuration: Configuration;
   analysis: Analysis;
   evidence: InstitutionalEvidence;
+  manifests: Awaited<ReturnType<ResearchRelease["resolve"]>>["manifests"];
 };
 type ReferenceInput = { label: string; text: string };
 
 function Builder({ release }: { release: ResearchRelease }) {
-  const [draft, setDraft] = useState(() => defaultConfiguration(dateToday()));
-  const [study, setStudy] = useState("48");
+  const { state } = release;
+  const scope = scopes[state];
+  const [draft, setDraft] = useState(() =>
+    defaultConfiguration(dateToday(), state),
+  );
+  const [study, setStudy] = useState<string>(state);
   const [references, setReferences] = useState<ReferenceInput[]>([]);
   const [preview, setPreview] = useState<Preview>(() => ({
     configuration: draft,
     analysis: analyze(
       draft,
-      new Map(release.counties.map((row) => [row[0], row])),
+      new Map([[state, release.profile]]),
       release.manifest,
     ),
     evidence: null,
+    manifests: [{ state, name: scope.name, manifest: release.manifest }],
   }));
   const [working, setWorking] = useState(false);
+  const [showReportMaps, setShowReportMaps] = useState(false);
+  const [printing, setPrinting] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    if (!printing) return;
+    const article = document.getElementById("community-preview");
+    if (!article) return;
+    const expected = new Set(
+      preview.configuration.study.map((id) => id.slice(0, 2)),
+    ).size;
+    const observer = new MutationObserver(check);
+    const timer = window.setTimeout(() => {
+      observer.disconnect();
+      setPrinting(false);
+      setError(
+        "The report map is still unavailable. Retry the map or deselect it before printing.",
+      );
+    }, 15000);
+    function check() {
+      if (
+        article!.querySelectorAll(".community-figure svg").length !== expected
+      )
+        return;
+      observer.disconnect();
+      window.clearTimeout(timer);
+      window.print();
+      setPrinting(false);
+    }
+    observer.observe(article, { childList: true, subtree: true });
+    queueMicrotask(check);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [printing, preview.configuration.study]);
 
   const ids = useMemo(() => geoids(study), [study]);
   const candidate = {
@@ -81,7 +131,7 @@ function Builder({ release }: { release: ResearchRelease }) {
   function add(id: string) {
     if (ids.includes(id)) return;
     // Starting with Texas provides a usable report. An explicit atlas choice replaces the default statewide area.
-    const next = ids.length === 1 && ids[0] === "48" ? [id] : [...ids, id];
+    const next = ids.length === 1 && ids[0] === state ? [id] : [...ids, id];
     if (overlap(next)) {
       alert(
         "Remove the parent or child GEOID before adding overlapping geography.",
@@ -126,13 +176,22 @@ function Builder({ release }: { release: ResearchRelease }) {
     setStatus("");
     try {
       const configuration = await read();
-      const [profiles, evidence] = await Promise.all([
+      const [{ profiles, manifests }, evidence] = await Promise.all([
         release.resolve(configuration, request.signal),
-        resolveEvidence(configuration.evidence, request.signal),
+        resolveEvidence(
+          configuration.evidence,
+          request.signal,
+          configuration.schemaVersion === 2
+            ? configuration.institutionState
+            : texas,
+        ),
       ]);
       if (request.signal.aborted) return;
-      const analysis = analyze(configuration, profiles, release.manifest);
-      if (imported) {
+      const manifest = manifests.find(
+        (item) => item.state === configuration.study[0]!.slice(0, 2),
+      )!.manifest;
+      const analysis = analyze(configuration, profiles, manifest);
+      if (imported || configuration.schemaVersion !== draft.schemaVersion) {
         setDraft(configuration);
         setStudy(configuration.study.join(", "));
         setReferences(
@@ -142,7 +201,7 @@ function Builder({ release }: { release: ResearchRelease }) {
           })),
         );
       }
-      setPreview({ configuration, analysis, evidence });
+      setPreview({ configuration, analysis, evidence, manifests });
       setStatus(
         imported
           ? "Configuration restored and preview reproduced."
@@ -157,7 +216,15 @@ function Builder({ release }: { release: ResearchRelease }) {
   }
   function submit(event: FormEvent) {
     event.preventDefault();
-    void generate(() => parseConfiguration(candidate));
+    void generate(() =>
+      candidate.schemaVersion === 1 &&
+      isPilotArea([
+        ...candidate.study,
+        ...candidate.references.flatMap(({ ids }) => ids),
+      ])
+        ? withPilotCoverage(candidate, state)
+        : parseConfiguration(candidate),
+    );
   }
   function save() {
     try {
@@ -199,9 +266,12 @@ function Builder({ release }: { release: ResearchRelease }) {
   }
   const containing =
     ids.length === 1 && ids[0]?.length === 11 ? ids[0].slice(0, 5) : null;
-  const containingName = release.counties.find(
-    (row) => row[0] === containing,
-  )?.[1];
+  const containingState = containing?.slice(0, 2) ?? null;
+  const containingName = isState(containingState)
+    ? geographyIndex.counties[containingState].find(
+        (row) => row[0] === containing,
+      )?.[1]
+    : undefined;
   const evidenceKey = preview.configuration.evidence?.observation ?? "no-cms";
 
   return (
@@ -271,12 +341,13 @@ function Builder({ release }: { release: ResearchRelease }) {
                 />
               </label>
               <p id="community-geoid-help">
-                Select from the atlas or enter comma-separated Texas GEOIDs. Use
-                48 for Texas, five digits for a county or eleven for a tract.
+                Select from the atlas or enter comma-separated GEOIDs. Use a
+                two-digit pilot state code, five digits for a county or parish,
+                or eleven for a tract.
               </p>
               <div className="community-actions">
-                <button type="button" onClick={() => setStudy("48")}>
-                  Use Texas
+                <button type="button" onClick={() => setStudy(state)}>
+                  Use {scope.name}
                 </button>
                 <button type="button" onClick={() => setStudy("")}>
                   Clear area
@@ -332,9 +403,9 @@ function Builder({ release }: { release: ResearchRelease }) {
                 <button
                   type="button"
                   disabled={references.length >= 3}
-                  onClick={() => addReference("Texas", "48")}
+                  onClick={() => addReference(scope.name, state)}
                 >
-                  Add Texas reference
+                  Add {scope.name} reference
                 </button>
                 {containing && containingName && (
                   <button
@@ -353,6 +424,27 @@ function Builder({ release }: { release: ResearchRelease }) {
                   Add custom reference
                 </button>
               </div>
+              <label>
+                Other statewide reference
+                <select
+                  value=""
+                  disabled={references.length >= 3}
+                  onChange={(event) => {
+                    const selected = event.target.value;
+                    if (isState(selected))
+                      addReference(scopes[selected].name, selected);
+                  }}
+                >
+                  <option value="">Choose a state</option>
+                  {stateCodes
+                    .filter((option) => option !== state)
+                    .map((option) => (
+                      <option value={option} key={option}>
+                        {scopes[option].name}
+                      </option>
+                    ))}
+                </select>
+              </label>
             </fieldset>
             <details className="community-options">
               <summary>
@@ -505,6 +597,7 @@ function Builder({ release }: { release: ResearchRelease }) {
             </details>
             <EvidenceControls
               key={evidenceKey}
+              state={draft.schemaVersion === 2 ? draft.institutionState : texas}
               selected={draft.evidence}
               change={(value) =>
                 setDraft((current) => ({ ...current, evidence: value }))
@@ -549,7 +642,14 @@ function Builder({ release }: { release: ResearchRelease }) {
             <button
               type="button"
               className="community-primary"
-              onClick={() => window.print()}
+              disabled={printing}
+              onClick={() => {
+                if (!preview.configuration.sections.map) window.print();
+                else {
+                  setShowReportMaps(true);
+                  setPrinting(true);
+                }
+              }}
             >
               <Printer size={17} aria-hidden="true" /> Print / save PDF
             </button>
@@ -565,6 +665,7 @@ function Builder({ release }: { release: ResearchRelease }) {
                       release.manifest,
                       preview.evidence,
                       format,
+                      preview.manifests,
                     ),
                     `hospitalscope-community-report.${format}`,
                     format,
@@ -630,13 +731,24 @@ function Builder({ release }: { release: ResearchRelease }) {
         analysis={preview.analysis}
         release={release}
         evidence={preview.evidence}
+        manifests={preview.manifests}
+        showMaps={showReportMaps}
+        loadMaps={() => setShowReportMaps(true)}
       />
     </div>
   );
 }
 
-export default function CommunityReports() {
-  const resource = useResource(loadResearch);
+export default function CommunityReports({
+  state = texas,
+}: {
+  state?: StateCode;
+}) {
+  const load = useCallback(
+    (signal: AbortSignal) => loadResearch(signal, state),
+    [state],
+  );
+  const resource = useResource(load);
   if (resource.error)
     return (
       <section className="panel state-panel">

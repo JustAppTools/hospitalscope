@@ -8,7 +8,7 @@ import type { PopulationManifest } from "../population/dataset";
 import { numeric } from "../population/measures";
 import type { Analysis, AreaResult } from "./analytics";
 import type { Configuration } from "./configuration";
-import type { InstitutionalEvidence } from "./load";
+import type { InstitutionalEvidence, ResearchRelease } from "./load";
 import { protocol } from "./protocol";
 
 export { downloadExport };
@@ -19,6 +19,7 @@ export function researchExport(
   manifest: PopulationManifest,
   evidence: InstitutionalEvidence,
   format: "json" | "csv",
+  manifests: Awaited<ReturnType<ResearchRelease["resolve"]>>["manifests"] = [],
 ) {
   const provider = evidence?.provider ?? null;
   const finance = evidence?.finance ?? null;
@@ -28,6 +29,16 @@ export function researchExport(
         configuration,
         populationReleaseVersion: manifest.version,
         sources: manifest.sources,
+        ...(configuration.schemaVersion === 2
+          ? {
+              stateSources: manifests.map((entry) => ({
+                state: entry.state,
+                name: entry.name,
+                snapshot: entry.manifest.snapshot_sha256,
+                sources: entry.manifest.sources,
+              })),
+            }
+          : {}),
         attribution: manifest.attribution,
         methods: protocol.methods,
         analysis,
@@ -50,7 +61,14 @@ export function researchExport(
     protocol_version: configuration.protocolVersion,
     protocol_sha256: configuration.protocolSha256,
     population_release_version: manifest.version,
-    population_release_sha256: configuration.releases.population,
+    population_release_sha256:
+      configuration.schemaVersion === 1
+        ? configuration.releases.population
+        : "",
+    pilot_coverage_sha256:
+      configuration.schemaVersion === 2
+        ? configuration.pilotCoverageSha256
+        : "",
     source_id: "",
     source_title: "",
     source_url: "",
