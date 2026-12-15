@@ -4,6 +4,9 @@ public/data/texas-cms-providers.v1.json
 public/population/
 public/finance/
 public/financial-history/
+public/pilot/
+src/pilot/coverage-pin.json
+src/pilot/geography-index.json
 src/finance/history/release-pin.json
 src/finance/release-pin.json
 src/finance/provider-ccns.json
