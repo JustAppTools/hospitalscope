@@ -1,0 +1,47 @@
+{
+  "retrieved_on": "2026-12-13",
+  "files": [
+    {
+      "filename": "ok2020.pl.zip",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Oklahoma/ok2020.pl.zip",
+      "bytes": 24870369,
+      "sha256": "e95c99e6385f4ed3a5ea67962444a53ad7a731f26d1dd88df2efde504f101dff",
+      "format": "zip"
+    },
+    {
+      "filename": "tl_2020_40_tract.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_40_tract.zip",
+      "bytes": 6776168,
+      "sha256": "d4b52deb9e76e45b0458a5c0eb08ada2aa13a3fd70a9b6e707fadd655bb2f718",
+      "format": "zip"
+    },
+    {
+      "filename": "tl_2024_40_tract.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_40_tract.zip",
+      "bytes": 6918822,
+      "sha256": "d58e2a8a94f7644ca22636de0da6116652ca8ab89b57e293f083901575d0e677",
+      "format": "zip"
+    },
+    {
+      "filename": "la2020.pl.zip",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Louisiana/la2020.pl.zip",
+      "bytes": 23768295,
+      "sha256": "d8d9ea96195f2b848be70ef33dcb224d433d8d58025e11aaa0432c5211e5345c",
+      "format": "zip"
+    },
+    {
+      "filename": "tl_2020_22_tract.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_22_tract.zip",
+      "bytes": 8068358,
+      "sha256": "5d15625bb4c51bb98534d2de365a3e86006403d9bd0b23330e3f16e193434e92",
+      "format": "zip"
+    },
+    {
+      "filename": "tl_2024_22_tract.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_22_tract.zip",
+      "bytes": 8301667,
+      "sha256": "4b5620a124036aa28eab6a3092de3b161cb26948f168270c5b601f97057e3b34",
+      "format": "zip"
+    }
+  ]
+}
