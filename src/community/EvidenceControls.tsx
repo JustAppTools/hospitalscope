@@ -2,6 +2,7 @@ import { useState } from "react";
 import { sourceNames } from "../provider/dataset";
 import type { Configuration } from "./configuration";
 import { findFinancialReports, findObservations } from "./load";
+import { scopes, type StateCode } from "../pilot/scopes";
 
 type Selection = NonNullable<Configuration["evidence"]>;
 const message = (error: unknown) =>
@@ -12,9 +13,11 @@ const message = (error: unknown) =>
 export function EvidenceControls({
   selected,
   change,
+  state,
 }: {
   selected: Configuration["evidence"];
   change: (selection: Configuration["evidence"]) => void;
+  state: StateCode;
 }) {
   const [ccn, setCcn] = useState(selected?.ccn ?? "");
   const [directory, setDirectory] =
@@ -33,7 +36,9 @@ export function EvidenceControls({
     }
     setPending(true);
     try {
-      setDirectory(await findObservations(ccn, new AbortController().signal));
+      setDirectory(
+        await findObservations(ccn, new AbortController().signal, state),
+      );
     } catch (error) {
       setError(message(error));
     } finally {
@@ -45,7 +50,11 @@ export function EvidenceControls({
     setError("");
     try {
       setReports(
-        await findFinancialReports(selection.ccn, new AbortController().signal),
+        await findFinancialReports(
+          selection.ccn,
+          new AbortController().signal,
+          state,
+        ),
       );
     } catch (error) {
       setError(message(error));
@@ -57,8 +66,8 @@ export function EvidenceControls({
     <details className="community-options">
       <summary>Optional CMS reporting evidence</summary>
       <p>
-        Attach a named federal observation using its exact CCN. An optional cost
-        report belongs to the same reporting entity.
+        Attach a named {scopes[state].name} federal observation using its exact
+        CCN. An optional cost report belongs to the same reporting entity.
       </p>
       <label>
         CMS Certification Number

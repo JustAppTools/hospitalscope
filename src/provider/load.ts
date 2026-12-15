@@ -1,6 +1,19 @@
 import { releaseManifest, validateDirectory } from "./dataset";
+import { pilotAsset, pilotState } from "../pilot/assets";
+import { scopes, texas, type StateCode } from "../pilot/scopes";
 
-export async function loadProviderDirectory(signal: AbortSignal) {
+export async function loadProviderDirectory(
+  signal: AbortSignal,
+  state: StateCode = texas,
+) {
+  if (state !== texas) {
+    const release = await pilotState(state, signal);
+    return validateDirectory(
+      await pilotAsset(state, "providers.json", signal),
+      scopes[state].postal as "OK" | "LA",
+      release.manifest.assets["providers.json"].sha256,
+    );
+  }
   const response = await fetch(
     `${import.meta.env.BASE_URL}data/${releaseManifest.artifact}`,
     { signal, cache: "no-cache" },

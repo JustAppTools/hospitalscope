@@ -55,7 +55,9 @@ def load_polygons(path: Path, level: str) -> dict:
     return records
 
 
-def simplify(polygons: dict, level: str) -> tuple[dict, dict]:
+def simplify(
+    polygons: dict, level: str, bounds=(-107, 25, -93, 37)
+) -> tuple[dict, dict]:
     ids = sorted(polygons)
     original = [polygons[geoid] for geoid in ids]
     if not original or any(
@@ -84,10 +86,9 @@ def simplify(polygons: dict, level: str) -> tuple[dict, dict]:
                 f"Display geometry changed polygon parts or became invalid for {geoid}"
             )
         west, south, east, north = output.bounds
-        if not (-107 <= west <= east <= -93 and 25 <= south <= north <= 37):
-            raise PipelineError(
-                f"Display geometry outside expected Texas bounds for {geoid}"
-            )
+        w, s, e, n = bounds
+        if not (w <= west <= east <= e and s <= south <= north <= n):
+            raise PipelineError(f"Display geometry outside approved bounds for {geoid}")
         area = abs(output.area / raw.area - 1)
         shift = float(shapely.hausdorff_distance(raw, output))
         if area > rule["max_area_change"] or shift > rule["max_displacement"]:

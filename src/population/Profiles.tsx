@@ -334,8 +334,8 @@ export function ComparisonTable({
       </div>
       <p className="pop-note">
         Points and intervals describe sampling uncertainty. Statistical
-        significance requires a separate test. The Texas row uses statewide
-        source values.
+        significance requires a separate test. Each statewide row uses the
+        corresponding published source values.
       </p>
     </section>
   );

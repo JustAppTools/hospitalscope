@@ -22,7 +22,7 @@ export function makeProviderExport(
     scope,
     observation_count: observations.length,
     distinct_provider_ids: summarizeDirectory(observations).unique,
-    directory_sha256: releaseManifest.sha256,
+    directory_sha256: directory.releaseSha256 ?? releaseManifest.sha256,
     attribution: directory.attribution,
     methodology: METHOD_URL,
     sources: directory.sources,

@@ -1,6 +1,14 @@
 # Progress
 
-Current development phase is **Phase 6 · Community health intelligence and reporting**. The application connects the approved CMS and Census workspaces to a local community report builder. Observed accessibility and advanced closure research are deferred pending independent evidence.
+Current development phase is **Phase 7A · Cross-state publication architecture**. The research workspaces serve the validated Texas, Oklahoma and Louisiana pilot. Observed accessibility and advanced closure research remain gated by independent location and service evidence.
+
+## December 13–14, 2026 · Phase 6 integration and Phase 7A pilot
+
+- Reviewed Phase 6 PR #15 at `eb0ed11c93044b35a2caafe558e36a5a7061efbd`. The review and merge checks passed, and the merge revision `b88d62c675114c4115b2bd12c75997d65c0c9a62` passed both post-merge jobs. Confirmed the established Texas approval digests. [PR #15](https://github.com/JustAppTools/hospitalscope/pull/15) · [Post-merge CI](https://github.com/JustAppTools/hospitalscope/actions/runs/49187071152)
+- Froze the pilot protocol at `24c3080`. Reused the original Texas assets and pinned six Census archives for Oklahoma and Louisiana. Verified the candidate population, provider, finance and historical assets and produced state manifests and compact search indexes. [Protocol](PHASE_7A_PROTOCOL.md) · [Publication](STATE_PUBLICATION.md)
+- Integrated lazy state selection into the Provider, Population and Financial and Operational Explorers, including historical timelines and explicit cross-state peer scope. Community Reports supports compatible pilot-state study members and references and preserves archived Texas configurations. [Architecture](NATIONAL_ARCHITECTURE.md) · [Configurations](REPORT_CONFIGURATION.md)
+- Reproduced nine independent pilot community cases, two state peer distributions, selected financial pairs and the seven existing Texas community cases. Reviewed production screenshots and print layouts. Ran 112 Python, 73 TypeScript unit, four integration and 44 Chromium tests, with zero npm audit findings. [Cross-state verification](CROSS_STATE_VALIDATION.md) · [Texas cases](COMMUNITY_HEALTH_REPORTING.md#texas-verification-cases)
+- Verified local release promotion and rollback. Measured a 59.0% reduction in initial Texas report transfer. The constrained initial preview met its target. The warm mobile target remains open. Assessed, but did not initiate, nationwide expansion or hosting. [Performance](LOW_BANDWIDTH_PERFORMANCE.md) · [Release management](RELEASE_MANAGEMENT.md) · [Hosting assessment](STATIC_HOSTING_ASSESSMENT.md)
 
 ## December 13, 2026 · Phase 5C integration and Phase 6
 

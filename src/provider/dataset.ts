@@ -106,7 +106,7 @@ const rowSchema = z.tuple([
 const datasetSchema = z.strictObject({
   schema_version: z.literal("1.0.0"),
   readiness: z.literal("publishable_provider_observation"),
-  region: z.literal("TX"),
+  region: z.enum(["TX", "OK", "LA"]),
   attribution: text,
   sources: z.tuple([sourceSchema, sourceSchema]),
   counts_by_source: z.strictObject({
@@ -123,6 +123,7 @@ export type Evidence<T = string | boolean> = {
   value: T | null;
 };
 export type Observation = {
+  reportedState?: "TX" | "OK" | "LA";
   id: string;
   source: SourceId;
   ordinal: number;
@@ -141,6 +142,7 @@ export type Observation = {
   reported_emergency_services: Evidence<boolean>;
 };
 export type Directory = {
+  releaseSha256?: string;
   schemaVersion: "1.0.0";
   attribution: string;
   sources: Record<SourceId, Source>;
@@ -156,7 +158,11 @@ function evidence<T extends string | boolean>(
   return { state: "known", value: packed };
 }
 
-export function validateDirectory(input: unknown): Directory {
+export function validateDirectory(
+  input: unknown,
+  region: "TX" | "OK" | "LA" = "TX",
+  digest = release.sha256,
+): Directory {
   const parsed = datasetSchema.safeParse(input);
   if (!parsed.success) {
     const position = parsed.error.issues[0]?.path.join(".");
@@ -165,6 +171,8 @@ export function validateDirectory(input: unknown): Directory {
     );
   }
   const data = parsed.data;
+  if (data.region !== region)
+    throw new Error("The provider directory reports a different state.");
   const [pos, care] = data.sources;
   if (
     pos.id !== POS ||
@@ -256,6 +264,7 @@ export function validateDirectory(input: unknown): Directory {
       ids.add(provider_id);
       counts[source]++;
       return {
+        reportedState: region,
         id,
         source,
         ordinal,
@@ -283,6 +292,7 @@ export function validateDirectory(input: unknown): Directory {
     throw new Error("Directory counts do not match its published metadata.");
   }
   return {
+    releaseSha256: digest,
     schemaVersion: data.schema_version,
     attribution: data.attribution,
     sources,

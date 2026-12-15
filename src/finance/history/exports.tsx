@@ -8,6 +8,7 @@ export function reportFields(report: Report, financial: Manifest) {
   return {
     ccn: report.ccn,
     provider: report.name,
+    reported_state: report.reportedState ?? financial.scope,
     report_number: report.number,
     observation_id: `cms-cost-report:${source.edition}:${report.number}:${report.ordinal}`,
     fiscal_start: report.start,

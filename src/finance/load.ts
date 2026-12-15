@@ -1,6 +1,8 @@
 import { readHistory, readIndex, readManifest, readOverview } from "./dataset";
 import type { BrowseIndex, Manifest, Provider } from "./dataset";
 import pin from "./release-pin.json";
+import { pilotAsset } from "../pilot/assets";
+import { scopes, stateForPostal, texas, type StateCode } from "../pilot/scopes";
 
 export async function fetchVerifiedAsset(
   directory: "finance" | "financial-history",
@@ -41,12 +43,21 @@ function asset(manifest: Manifest, path: string, signal?: AbortSignal) {
   const expected = manifest.artifacts[path];
   if (!expected)
     throw new Error("This financial file is not in the approved manifest.");
-  return fetchVerifiedAsset("finance", path, expected, signal);
+  const state = stateForPostal(manifest.scope);
+  return state === texas
+    ? fetchVerifiedAsset("finance", path, expected, signal)
+    : pilotAsset(state, `finance/${path}`, signal, expected);
 }
 
-export async function loadFinancialIndex(signal: AbortSignal) {
+export async function loadFinancialIndex(
+  signal: AbortSignal,
+  state: StateCode = texas,
+) {
   const manifest = readManifest(
-    await fetchVerifiedAsset("finance", "manifest.json", pin, signal),
+    await (state === texas
+      ? fetchVerifiedAsset("finance", "manifest.json", pin, signal)
+      : pilotAsset(state, "finance/manifest.json", signal)),
+    scopes[state].postal,
   );
   return {
     manifest,

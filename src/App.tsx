@@ -2,6 +2,13 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Database, FlaskConical, MapPin } from "lucide-react";
 import { Information } from "./ui/Information";
 import { ResearchNavigation } from "./ui/ResearchNavigation";
+import {
+  isState,
+  scopedRoute,
+  scopes,
+  stateCodes,
+  texas,
+} from "./pilot/scopes";
 
 const ProviderExplorer = lazy(() => import("./provider/ProviderExplorer"));
 const PopulationExplorer = lazy(
@@ -10,6 +17,7 @@ const PopulationExplorer = lazy(
 const SyntheticWorkspace = lazy(() => import("./ui/SyntheticWorkspace"));
 const FinancialExplorer = lazy(() => import("./finance/FinancialExplorer"));
 const CommunityReports = lazy(() => import("./community/CommunityReports"));
+const PilotSearch = lazy(() => import("./pilot/PilotSearch"));
 
 const pages = {
   overview: {
@@ -71,11 +79,15 @@ function readPage(): Page {
 }
 
 export default function App() {
-  const [page, setPage] = useState(readPage);
+  const [location, setLocation] = useState(() => window.location.hash);
+  const page = readPage();
+  const requested = new URLSearchParams(location.split("?")[1]).get("state");
+  const state = isState(requested) ? requested : texas;
+  const scope = scopes[state];
   const [menu, setMenu] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const firstPage = useRef(page);
-  const { title, subtitle } = pages[page];
+  const { title: baseTitle, subtitle: baseSubtitle } = pages[page];
   const demo = page === "impact-simulator" || page === "hospital-explorer";
   const population =
     page === "community-population-explorer" || page === "community-reports";
@@ -84,6 +96,10 @@ export default function App() {
     population ||
     page === "provider-explorer" ||
     page === "financial-operational-explorer";
+  const title = demo ? baseTitle : baseTitle.replace("Texas", scope.name);
+  const subtitle = demo
+    ? baseSubtitle
+    : baseSubtitle.replace("Texas", scope.name);
   const evidence = demo
     ? "Synthetic data"
     : population
@@ -93,7 +109,7 @@ export default function App() {
 
   useEffect(() => {
     function onHashChange() {
-      setPage(readPage());
+      setLocation(window.location.hash);
       setMenu(false);
     }
     window.addEventListener("hashchange", onHashChange);
@@ -121,14 +137,20 @@ export default function App() {
       >
         Skip to main content
       </a>
-      <ResearchNavigation page={page} open={menu} setOpen={setMenu} />
+      <ResearchNavigation
+        page={page}
+        open={menu}
+        setOpen={setMenu}
+        state={state}
+      />
       <main className="main-content" id="main-content" tabIndex={-1}>
         <header className="page-head">
           <div>
             {workspace && (
               <div className="research-context">
                 <span>
-                  <MapPin size={15} aria-hidden="true" /> Texas research
+                  <MapPin size={15} aria-hidden="true" />{" "}
+                  {demo ? "Texas" : scope.name} research
                 </span>
                 <span className={demo ? "research-fictional" : undefined}>
                   <EvidenceIcon size={15} aria-hidden="true" /> {evidence}
@@ -140,6 +162,27 @@ export default function App() {
             </h1>
             <p>{subtitle}</p>
           </div>
+          {!demo && (workspace || page === "overview") && (
+            <label className="research-coverage">
+              Research state
+              <select
+                value={state}
+                onChange={(event) => {
+                  if (isState(event.target.value))
+                    window.location.hash = scopedRoute(
+                      page,
+                      event.target.value,
+                    );
+                }}
+              >
+                {stateCodes.map((id) => (
+                  <option key={id} value={id}>
+                    {scopes[id].name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </header>
         <Suspense
           fallback={
@@ -148,16 +191,26 @@ export default function App() {
             </section>
           }
         >
-          {page === "provider-explorer" ? (
-            <ProviderExplorer />
+          {!demo && requested !== null && !isState(requested) ? (
+            <section className="panel state-panel" role="alert">
+              This jurisdiction has no approved pilot release. Choose an
+              available research state.
+            </section>
+          ) : page === "provider-explorer" ? (
+            <ProviderExplorer key={state} state={state} />
           ) : page === "community-population-explorer" ? (
-            <PopulationExplorer />
+            <PopulationExplorer key={state} state={state} />
           ) : page === "community-reports" ? (
-            <CommunityReports />
+            <CommunityReports key={state} state={state} />
           ) : page === "financial-operational-explorer" ? (
-            <FinancialExplorer />
+            <FinancialExplorer key={state} state={state} />
           ) : demo ? (
             <SyntheticWorkspace page={page} />
+          ) : page === "overview" ? (
+            <>
+              <PilotSearch state={state} key={state} />
+              <Information page={page} state={state} />
+            </>
           ) : (
             <Information page={page} />
           )}

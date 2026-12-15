@@ -38,17 +38,17 @@ const derived = z.strictObject({
   interpretation: text,
   nonnegative_numerator: z.boolean(),
 });
+const texasSnapshot =
+  "bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f";
 const manifestSchema = z.strictObject({
   version: z.literal("1.0.0"),
-  snapshot: z.literal(
-    "bb20895d0845e5766dd6e581d27c669d08a4d39c93e020813126fe0b17cbcf4f",
-  ),
+  snapshot: hash,
   catalog_version: z.literal("1.0.0"),
   organization: z.literal("Centers for Medicare & Medicaid Services"),
   title: z.literal("Hospital Provider Cost Report"),
-  scope: z.literal("TX"),
-  providers: z.literal(620),
-  reports: z.literal(2903),
+  scope: z.enum(["TX", "OK", "LA"]),
+  providers: positive,
+  reports: positive,
   source_extract: z.iso.date(),
   catalog_url: sourceUrl,
   terms_url: sourceUrl,
@@ -99,11 +99,16 @@ const manifestSchema = z.strictObject({
 export type Manifest = z.infer<typeof manifestSchema>;
 export type Indicator = Manifest["indicators"][number];
 
-export function readManifest(raw: unknown): Manifest {
+export function readManifest(raw: unknown, scope = "TX"): Manifest {
   const data = manifestSchema.parse(raw);
   const indicators = new Map(data.indicators.map((item) => [item.id, item]));
   const overview = [...data.financial_overview, ...data.operational_overview];
   if (
+    scope !== data.scope ||
+    (scope === "TX" &&
+      (data.snapshot !== texasSnapshot ||
+        data.providers !== 620 ||
+        data.reports !== 2903)) ||
     indicators.size !== data.indicators.length ||
     data.sources.some((source, i) => source.cohort !== 2020 + i) ||
     data.indicators.some((item, i) =>
@@ -152,6 +157,7 @@ const indexRow = z.tuple([
 ]);
 const providerRow = z.tuple([ccn, z.array(indexRow).min(1)]);
 export type Report = {
+  reportedState?: "TX" | "OK" | "LA";
   ccn: string;
   id: string;
   index: number;
@@ -237,6 +243,7 @@ export function readIndex(raw: unknown, manifest: Manifest): BrowseIndex {
             );
           ids.add(id);
           const report = {
+            reportedState: manifest.scope,
             ccn,
             id,
             index: reports.length,

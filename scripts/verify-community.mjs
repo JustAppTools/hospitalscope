@@ -37,6 +37,15 @@ async function download(page, name) {
   return readFile(await result.path());
 }
 
+async function loadReportMaps(page) {
+  const button = page.getByRole("button", {
+    name: "Load report maps",
+    exact: true,
+  });
+  if (await button.isVisible()) await button.click();
+  await page.locator(".community-figure svg").first().waitFor();
+}
+
 async function importConfig(page, configuration) {
   const start = performance.now();
   await page.locator("input[type=file]").setInputFiles({
@@ -175,7 +184,7 @@ try {
       path.join(examples, `${entry.name}.csv`),
       await download(app, "Report CSV"),
     );
-    await app.locator(".community-figure svg").waitFor();
+    await loadReportMaps(app);
     const pdf = await app.pdf({
       preferCSSPageSize: true,
       printBackground: true,
@@ -240,11 +249,6 @@ try {
         .getByRole("article", { name: "Texas community health profile" })
         .waitFor();
       const countyReadyMs = performance.now() - start;
-      await page
-        .getByRole("region", { name: /Study area choropleth/ })
-        .waitFor();
-      await page.locator(".community-figure svg").waitFor();
-      const mapReadyMs = performance.now() - start;
       const resources = await page.evaluate(() =>
         performance.getEntriesByType("resource").map((entry) => ({
           name: new URL(entry.name).pathname,
@@ -252,6 +256,14 @@ try {
           decoded: entry.decodedBodySize,
         })),
       );
+      const mapStart = performance.now();
+      await page.getByRole("button", { name: "Load atlas map" }).click();
+      await loadReportMaps(page);
+      await page
+        .getByRole("region", { name: /Study area choropleth/ })
+        .waitFor();
+      const mapReadyMs = performance.now() - start;
+      const mapsOnRequestMs = performance.now() - mapStart;
       const county = verification.cases[0];
       const tract = verification.cases.find(
         ({ name }) => name === "harris-uncertain-tract",
@@ -270,7 +282,7 @@ try {
         page,
         config(baseConfig, tract, " cold"),
       );
-      await page.locator(".community-figure svg").waitFor();
+      await loadReportMaps(page);
       const tractWarmMs = await updatePreview(
         page,
         config(baseConfig, tract, " warm"),
@@ -282,7 +294,7 @@ try {
       const exportStart = performance.now();
       const json = await download(page, "Report JSON");
       const exportMs = performance.now() - exportStart;
-      await page.locator(".community-figure svg").waitFor();
+      await loadReportMaps(page);
       const printStart = performance.now();
       await page.pdf({ preferCSSPageSize: true, printBackground: true });
       const printMs = performance.now() - printStart;
@@ -295,6 +307,7 @@ try {
       samples.push({
         countyReadyMs,
         mapReadyMs,
+        mapsOnRequestMs,
         countyMs,
         tractColdMs,
         tractWarmMs,

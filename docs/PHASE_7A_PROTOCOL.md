@@ -1,0 +1,9 @@
+# Phase 7A cross-state pilot protocol
+
+The December 13, 2026 protocol preselects Texas as the validated baseline, Oklahoma as the first extension and Louisiana as a parish and coastal-geography stress case. Adjacent regions exercise shared source definitions and different administrative units. This engineering pilot has no nationwide sampling interpretation. [Machine-readable protocol](../data_pipeline/phase7a/protocol.json)
+
+The unit of release is a state. The pilot preserves each approved national CMS and ACS edition. Separate legacy P.L. 94-171 and TIGER/Line tract archives must match the reference product releases. Oklahoma and Louisiana are eligible only after validating source bytes, official Census resident totals, within-vintage hierarchy and topology, county-equivalent and tract profile joins, and projected display boundaries. The approved Texas data and the Phase 6 protocol remain pinned. [Independent Census apportionment totals](https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf)
+
+Finance partitions use state reported by each original observation. Exact CCN groups preserve source-specific identity, field availability, fiscal dates and decimal values. Phase 5C comparability, transaction evidence, inflation conventions and peer thresholds remain in force. Observed campus locations, service coverage and geographic access remain outside the pilot evidence.
+
+The protocol prespecifies Oklahoma and Orleans for urban profiles, Cimarron and Tensas for rural profiles, a cross-state custom area, and reproducible tract and report selection. Prospective budgets preserve the Phase 6 network and CPU profiles. Release acceptance requires data, build, browser and rollback verification, plus disclosure of performance shortfalls. Future amendments must preserve version 1 and explain their impact.

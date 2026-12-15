@@ -57,7 +57,7 @@ function reportMetadata(detail: Detail, manifest: Manifest) {
     provider_name: report.name,
     street,
     city: report.city,
-    state: "TX",
+    state: manifest.scope,
     zip,
     facility_class: report.classification,
     provider_type: type,

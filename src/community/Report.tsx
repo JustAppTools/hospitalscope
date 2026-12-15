@@ -13,7 +13,8 @@ import { ReportMap } from "./Atlas";
 import { acsPeriod, type Analysis, type Measure } from "./analytics";
 import type { Configuration } from "./configuration";
 import type { InstitutionalEvidence, ResearchRelease } from "./load";
-import { domains, mapIndicators, protocolDigest } from "./protocol";
+import { domains, mapIndicators } from "./protocol";
+import { scopedRoute, stateForPostal } from "../pilot/scopes";
 
 const landFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
 const smallShare = new Intl.NumberFormat("en-US", {
@@ -400,7 +401,13 @@ function Evidence({
       </p>
       <p>
         <a href={source.catalog_url}>CMS provider source and definitions</a> ·{" "}
-        <a href={`#provider-explorer?ccn=${observation.provider_id}`}>
+        <a
+          href={scopedRoute(
+            "provider-explorer",
+            stateForPostal(observation.reportedState ?? "TX"),
+            new URLSearchParams({ ccn: observation.provider_id }),
+          )}
+        >
           Provider Explorer
         </a>
       </p>
@@ -452,7 +459,13 @@ function Evidence({
               <p>
                 <a href={edition.url}>CMS source edition</a> ·{" "}
                 <a href={manifest.dictionary_url}>CMS data dictionary</a> ·{" "}
-                <a href={`#financial-operational-explorer?ccn=${report.ccn}`}>
+                <a
+                  href={scopedRoute(
+                    "financial-operational-explorer",
+                    stateForPostal(manifest.scope),
+                    new URLSearchParams({ ccn: report.ccn }),
+                  )}
+                >
                   Financial Explorer
                 </a>
               </p>
@@ -468,11 +481,17 @@ export const Report = memo(function Report({
   analysis,
   release,
   evidence,
+  manifests,
+  showMaps,
+  loadMaps,
 }: {
   configuration: Configuration;
   analysis: Analysis;
   release: ResearchRelease;
   evidence: InstitutionalEvidence;
+  manifests: Awaited<ReturnType<ResearchRelease["resolve"]>>["manifests"];
+  showMaps: boolean;
+  loadMaps: () => void;
 }) {
   const { study, population } = analysis;
   const missing = study.measures.filter((item) => item.exclusion).length;
@@ -571,13 +590,22 @@ export const Report = memo(function Report({
           Census counts retain their own 2020 boundaries and are separate
           observations.
         </p>
-        {configuration.sections.map && (
-          <ReportMap
-            release={release}
-            study={configuration.study}
-            definition={mapIndicator}
-          />
-        )}
+        {configuration.sections.map &&
+          (showMaps ? (
+            <ReportMap
+              release={release}
+              study={configuration.study}
+              definition={mapIndicator}
+            />
+          ) : (
+            <button
+              type="button"
+              className="community-screen"
+              onClick={loadMaps}
+            >
+              Load report maps
+            </button>
+          ))}
         <Table
           name="Study geography identifiers"
           headers={[
@@ -681,12 +709,25 @@ export const Report = memo(function Report({
         <h2>Sources and methods</h2>
         <p>{release.manifest.attribution}</p>
         <p>
-          Phase 6 protocol version {configuration.protocolVersion} ·{" "}
-          <code>{protocolDigest}</code>
+          {configuration.schemaVersion === 2 ? "Phase 7A" : "Phase 6"} protocol
+          version {configuration.protocolVersion} ·{" "}
+          <code>{configuration.protocolSha256}</code>
           <br />
-          Population release SHA-256{" "}
-          <code>{configuration.releases.population}</code>
+          {configuration.schemaVersion === 2
+            ? "Pilot coverage SHA-256 "
+            : "Population release SHA-256 "}
+          <code>
+            {configuration.schemaVersion === 2
+              ? configuration.pilotCoverageSha256
+              : configuration.releases.population}
+          </code>
         </p>
+        {configuration.schemaVersion === 2 &&
+          manifests.map(({ state, name, manifest }) => (
+            <p key={state}>
+              {name} population snapshot <code>{manifest.snapshot_sha256}</code>
+            </p>
+          ))}
         <ul>
           {Object.entries(release.manifest.sources).map(([id, source]) => (
             <li key={id}>

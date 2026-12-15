@@ -41,6 +41,10 @@ def read_finance(root: Path):
     manifest_blob = (release / "manifest.json").read_bytes()
     if sha256(manifest_blob).hexdigest() != FINANCE_MANIFEST:
         raise PipelineError("Phase 5C requires the approved Phase 5B manifest")
+    return read_observations(release, manifest_blob)
+
+
+def read_observations(release: Path, manifest_blob: bytes):
     manifest = json.loads(manifest_blob)
 
     def read(name):
@@ -96,25 +100,28 @@ def read_finance(root: Path):
 
 
 def evidence_ledger(snapshot: Path, observations: list[Observation], events: dict):
+    with (snapshot / "history-pairs.jsonl").open(encoding="utf-8") as source:
+        return evaluate_pairs(observations, events, map(json.loads, source))
+
+
+def evaluate_pairs(observations, events, pairs):
     indexed = {row.id: row for row in observations}
     ledger = []
-    with (snapshot / "history-pairs.jsonl").open(encoding="utf-8") as source:
-        for line in source:
-            saved = json.loads(line)
-            first, second = indexed[saved["earlier"]], indexed[saved["later"]]
-            state, reasons, matches = decide(
-                first, second, saved, events.get(first.ccn, [])
-            )
-            ledger.append(
-                [
-                    first.index,
-                    second.index,
-                    state,
-                    reasons,
-                    matches,
-                    saved["structural_candidate"],
-                ]
-            )
+    for saved in pairs:
+        first, second = indexed[saved["earlier"]], indexed[saved["later"]]
+        state, reasons, matches = decide(
+            first, second, saved, events.get(first.ccn, [])
+        )
+        ledger.append(
+            [
+                first.index,
+                second.index,
+                state,
+                reasons,
+                matches,
+                saved["structural_candidate"],
+            ]
+        )
     keys = {(row[0], row[1]) for row in ledger}
     if len(ledger) != len(observations) - len({row.ccn for row in observations}) or len(
         keys
@@ -219,6 +226,34 @@ def make_release(folder: Path, acquire: bool = False) -> tuple[dict, dict]:
     ):
         raise PipelineError("CPI source period differs from actual fiscal bounds")
     decisions = evidence_ledger(snapshot, observations, all_events)
+    return project_history(
+        manifest,
+        FINANCE_MANIFEST,
+        observations,
+        decisions,
+        lock,
+        cpi,
+        market,
+        all_events,
+        {
+            "source_qa": source_qa,
+            "hcris_revision_sensitivity": local_hcris(finance, observations, decisions),
+        },
+    )
+
+
+def project_history(
+    manifest,
+    finance_digest,
+    observations,
+    decisions,
+    lock,
+    cpi,
+    market,
+    events,
+    audit,
+    peer_subjects=None,
+):
     reference = Fraction(cpi["reference"])
     cache = {}
     factors_by_row = []
@@ -228,11 +263,12 @@ def make_release(folder: Path, acquire: bool = False) -> tuple[dict, dict]:
             cache[period] = factors(*period, cpi["months"], reference)
         factors_by_row.append(cache[period])
     size, panels = calculate_panels(observations, decisions, factors_by_row)
-    findings = sensitivity(observations, decisions, factors_by_row, market)
+    findings = sensitivity(
+        observations, decisions, factors_by_row, market, peer_subjects
+    )
     local = {
-        "source_qa": source_qa,
-        "organizational_evidence_provider_count": len(all_events),
-        "hcris_revision_sensitivity": local_hcris(finance, observations, decisions),
+        **audit,
+        "organizational_evidence_provider_count": len(events),
         "pair_original_candidates": sum(row[-1] for row in decisions),
         "comparison_pairs": len(decisions),
         "paired_measurements": pair_value_quality(
@@ -258,7 +294,7 @@ def make_release(folder: Path, acquire: bool = False) -> tuple[dict, dict]:
             ],
             "factor_index": [period_index[row.start, row.end] for row in observations],
             "decisions": decisions,
-            "events": all_events,
+            "events": events,
         },
         "panels.json": {
             "coverage": size,
@@ -273,7 +309,7 @@ def make_release(folder: Path, acquire: bool = False) -> tuple[dict, dict]:
     files = {name: canonical(content) for name, content in values.items()}
     approved = {
         "version": VERSION,
-        "financial_release_sha256": FINANCE_MANIFEST,
+        "financial_release_sha256": finance_digest,
         "protocol_sha256": sha256(
             (ROOT / "docs" / "PHASE_5C_PROTOCOL.md").read_bytes()
         ).hexdigest(),

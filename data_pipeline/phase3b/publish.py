@@ -363,12 +363,16 @@ def build(snapshot: Path, raw: Path, sources: dict) -> tuple[dict[str, bytes], b
         if polygons.keys() != profiles[level].keys():
             raise PipelineError(f"Profiles and {level} TIGER polygons differ")
         geometry[level], audit[level] = simplify(polygons, level)
+    return package_profiles(profiles, geometry, audit, sources, "48", SNAPSHOT)
+
+
+def package_profiles(profiles, geometry, audit, sources, state, snapshot):
     files = {
         "counties.json": encoded(
             {
                 "level": "county",
-                "parent": "48",
-                "records": [profiles["state"]["48"], *profiles["county"].values()],
+                "parent": state,
+                "records": [profiles["state"][state], *profiles["county"].values()],
             }
         ),
         "counties.geojson": encoded(collection(geometry["county"].values())),
@@ -393,7 +397,7 @@ def build(snapshot: Path, raw: Path, sources: dict) -> tuple[dict[str, bytes], b
     }
     metadata = {
         "version": VERSION,
-        "snapshot_sha256": SNAPSHOT,
+        "snapshot_sha256": snapshot,
         "attribution": ATTRIBUTION,
         "methodology": METHOD,
         "sources": {

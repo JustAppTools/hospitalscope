@@ -18,7 +18,9 @@ import { benchmark, peerCriteria } from "./analytics";
 import type { Criterion } from "./analytics";
 import { HistoryDownloads, reportFields, researchMetadata } from "./exports";
 import { PeerFigure } from "./figures";
-import { loadPeerValues } from "./load";
+import { loadHistoricalManifest, loadPeerValues } from "./load";
+import { loadFinancialIndex } from "../load";
+import { scopes, stateCodes, stateForPostal } from "../../pilot/scopes";
 import type { HistoricalManifest } from "./schema";
 
 type Props = {
@@ -39,7 +41,13 @@ function Results({
   indicator,
   measureIndex,
   values,
-}: Props & { values: (Scalar | null)[][] }) {
+  scopeLabel,
+  financePins,
+}: Props & {
+  values: (Scalar | null)[][];
+  scopeLabel: string;
+  financePins: Record<string, string>;
+}) {
   const [reportId, setReportId] = useState("");
   const [criteria, setCriteria] = useState<Criterion[]>([]);
   const [window, setWindow] = useState<number>(
@@ -82,6 +90,8 @@ function Results({
   const available = results?.distribution;
   const metadata = {
     ...researchMetadata(historical, indicator),
+    peer_scope: scopeLabel,
+    peer_financial_releases: financePins,
     subject: subject ? reportFields(subject, financial) : null,
     definition: {
       same_reported_ccn_class: subject?.classification,
@@ -408,19 +418,95 @@ function Results({
 
 export function PeerBenchmarks(props: Props) {
   const { historical, financial, index } = props;
+  const [scope, setScope] = useState("state");
+  const state = stateForPostal(financial.scope);
   const load = useCallback(
-    (signal: AbortSignal) =>
-      loadPeerValues(historical, index, financial, signal),
-    [historical, index, financial],
+    async (signal: AbortSignal) => {
+      const values = await loadPeerValues(historical, index, financial, signal);
+      const pinned = { [state]: historical.financial_release_sha256 };
+      if (scope === "state") return { values, index, pinned, scope };
+      const others = await Promise.all(
+        stateCodes
+          .filter((code) => code !== state)
+          .map(async (code) => {
+            const other = await loadFinancialIndex(signal, code);
+            const history = await loadHistoricalManifest(
+              other.manifest,
+              signal,
+            );
+            if (
+              JSON.stringify(history.measures) !==
+                JSON.stringify(historical.measures) ||
+              JSON.stringify(other.manifest.sources) !==
+                JSON.stringify(financial.sources) ||
+              history.protocol_sha256 !== historical.protocol_sha256
+            )
+              throw new Error(
+                "Pilot peer source editions or historical methods do not match.",
+              );
+            const otherValues = await loadPeerValues(
+              history,
+              other.index,
+              other.manifest,
+              signal,
+            );
+            return {
+              code,
+              reports: other.index.reports,
+              values: otherValues,
+              digest: history.financial_release_sha256,
+            };
+          }),
+      );
+      const reports = [...index.reports];
+      for (const other of others) {
+        const offset = reports.length;
+        reports.push(
+          ...other.reports.map((row) => ({
+            ...row,
+            index: offset + row.index,
+          })),
+        );
+        values.push(...other.values);
+        pinned[other.code] = other.digest;
+      }
+      return { values, index: { ...index, reports }, pinned, scope };
+    },
+    [historical, index, financial, scope, state],
   );
   const { value, error, retry } = useResource(load);
-  return value ? (
-    <Results {...props} values={value} />
-  ) : (
-    <ResourceMessage
-      loading="Loading approved peer indicators…"
-      error={error}
-      retry={retry}
-    />
+  return (
+    <>
+      <div className="history-field">
+        <label htmlFor="peer-geography-scope">Peer geography</label>
+        <select
+          id="peer-geography-scope"
+          value={scope}
+          onChange={(event) => setScope(event.target.value)}
+        >
+          <option value="state">{scopes[state].name}</option>
+          <option value="pilot">Texas, Oklahoma and Louisiana pilot</option>
+        </select>
+      </div>
+      {value?.scope === scope ? (
+        <Results
+          {...props}
+          index={value.index}
+          values={value.values}
+          financePins={value.pinned}
+          scopeLabel={
+            scope === "state"
+              ? scopes[state].name
+              : "Texas, Oklahoma and Louisiana pilot"
+          }
+        />
+      ) : (
+        <ResourceMessage
+          loading="Loading approved peer indicators…"
+          error={error}
+          retry={retry}
+        />
+      )}
+    </>
   );
 }

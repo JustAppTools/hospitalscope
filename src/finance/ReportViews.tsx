@@ -166,7 +166,12 @@ function ReportDetail({
         <div>
           <dt>Cost report address</dt>
           <dd>
-            {[detail.street, report.city, "TX", detail.zip]
+            {[
+              detail.street,
+              report.city,
+              report.reportedState ?? manifest.scope,
+              detail.zip,
+            ]
               .filter(Boolean)
               .join(", ")}
           </dd>

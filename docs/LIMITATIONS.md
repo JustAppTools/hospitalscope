@@ -1,5 +1,9 @@
 # Limitations
 
+## Cross-state pilot
+
+The release covers Texas, Oklahoma and Louisiana. It describes Census geographies and eligible public CMS observations within those states. State and county membership identifies reporting geography. Established campus location, available clinical service, patient travel and empirical access require independent evidence. Financial comparisons are descriptive and remain conditional on their dated cohorts and eligibility rules. The national sizes are projections, and the constrained mobile first-tract preview and warm-update targets remain open. [Validation](CROSS_STATE_VALIDATION.md) · [Performance](LOW_BANDWIDTH_PERFORMANCE.md) · [Evidence dependencies](GEOGRAPHIC_EVIDENCE_PLAN.md)
+
 ## Community reports
 
 Published Census aggregates do not establish individual outcomes, disease prevalence, service use, hospital coverage, causality or institutional CHNA compliance. Custom ACS uncertainty uses a documented covariance approximation. Controlled margins and combined medians can remain unavailable. The geographic and service gates remain in force for CMS evidence. [Community reporting methodology](HEALTH_EQUITY_METHODOLOGY.md) · [CHNA scope](CHNA_RESEARCH_SUPPORT.md)

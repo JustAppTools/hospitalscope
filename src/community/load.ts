@@ -1,75 +1,99 @@
 import type { Configuration } from "./configuration";
 import { getProfiles } from "./analytics";
-import { loadDisplay, loadManifest, loadProfiles } from "../population/load";
+import {
+  loadDisplay,
+  loadManifest,
+  loadPilotStateProfile,
+  loadProfiles,
+} from "../population/load";
 import type {
   Display,
   PopulationManifest,
   Profile,
 } from "../population/dataset";
+import { validateStateProfile } from "../population/dataset";
 import { loadProviderDirectory } from "../provider/load";
 import { loadFinancialIndex, loadHistory } from "../finance/load";
+import { isState, scopes, texas, type StateCode } from "../pilot/scopes";
+import geographyIndex from "../pilot/geography-index.json";
+import { SharedRequests } from "./sharedRequests";
 
-export async function loadResearch(signal: AbortSignal) {
+export async function loadResearch(
+  signal: AbortSignal,
+  state: StateCode = texas,
+) {
   if (!globalThis.crypto?.subtle)
     throw new Error(
       "Community release integrity verification requires HTTPS or localhost.",
     );
-  const manifest = await loadManifest(signal);
-  const counties = await loadProfiles(manifest, "county", "48", signal);
-  return new ResearchRelease(manifest, counties);
+  const [manifest, profile] = await Promise.all([
+    loadManifest(signal, state),
+    state === texas
+      ? validateStateProfile(geographyIndex.texasProfile, state)
+      : loadPilotStateProfile(state, signal),
+  ]);
+  return new ResearchRelease(manifest, profile, state);
 }
 
 export class ResearchRelease {
-  private tracts = new Map<string, Promise<Profile[]>>();
-  private displays = new Map<string, Promise<Display>>();
+  private profiles = new SharedRequests<Profile[]>();
+  private displays = new SharedRequests<Display>();
+  private otherStates = new SharedRequests<ResearchRelease>();
 
   constructor(
     readonly manifest: PopulationManifest,
-    readonly counties: Profile[],
+    readonly profile: Profile,
+    readonly state: StateCode = texas,
   ) {}
 
-  async getTracts(county: string, signal: AbortSignal) {
+  async forState(
+    state: StateCode,
+    signal: AbortSignal,
+  ): Promise<ResearchRelease> {
     signal.throwIfAborted();
-    const cached = this.tracts.get(county);
-    if (cached) return cached;
+    if (this.state === state) return this;
+    const released = await this.otherStates.read(state, signal, (shared) =>
+      loadResearch(shared, state),
+    );
+    signal.throwIfAborted();
+    if (
+      JSON.stringify(released.manifest.indicators) !==
+        JSON.stringify(this.manifest.indicators) ||
+      released.manifest.sources.acs2024.release !==
+        this.manifest.sources.acs2024.release ||
+      released.manifest.sources.pl2020.period_start !==
+        this.manifest.sources.pl2020.period_start
+    )
+      throw new Error(
+        "The study and reference source definitions or vintages differ.",
+      );
+    return released;
+  }
+
+  getCounties(signal: AbortSignal) {
+    return this.profiles.read(this.state, signal, (shared) =>
+      loadProfiles(this.manifest, "county", this.state, shared),
+    );
+  }
+
+  async getTracts(county: string, signal: AbortSignal) {
     if (!Object.hasOwn(this.manifest.coverage.partitions, county))
       throw new Error(
         `County ${county} is absent from the approved population release.`,
       );
-    // The atlas and report share a release request even if one consumer leaves.
-    const request = loadProfiles(
-      this.manifest,
-      "tract",
-      county,
-      new AbortController().signal,
-    ).catch((error: unknown) => {
-      this.tracts.delete(county);
-      throw error;
-    });
-    this.tracts.set(county, request);
-    return request;
+    return this.profiles.read(county, signal, (shared) =>
+      loadProfiles(this.manifest, "tract", county, shared),
+    );
   }
 
   async getDisplay(parent: string, signal: AbortSignal) {
-    signal.throwIfAborted();
-    const cached = this.displays.get(parent);
-    if (cached) return cached;
-    const level = parent === "48" ? "county" : "tract";
-    const requestSignal = new AbortController().signal;
-    const rows =
-      level === "county"
-        ? Promise.resolve(this.counties)
-        : this.getTracts(parent, requestSignal);
-    const request = rows
-      .then((profiles) =>
-        loadDisplay(this.manifest, level, parent, profiles, requestSignal),
-      )
-      .catch((error: unknown) => {
-        this.displays.delete(parent);
-        throw error;
-      });
-    this.displays.set(parent, request);
-    return request;
+    const level = parent === this.state ? "county" : "tract";
+    return this.displays.read(parent, signal, async (shared) => {
+      const profiles = await (level === "county"
+        ? this.getCounties(shared)
+        : this.getTracts(parent, shared));
+      return loadDisplay(this.manifest, level, parent, profiles, shared);
+    });
   }
 
   async resolve(configuration: Configuration, signal: AbortSignal) {
@@ -85,19 +109,50 @@ export class ResearchRelease {
           .map((id) => id.slice(0, 5)),
       ),
     ];
+    const states = [...new Set(areas.flat().map((id) => id.slice(0, 2)))];
+    const used = await Promise.all(
+      states.map(async (state) => {
+        if (!isState(state))
+          throw new Error(
+            "A geography is outside the approved study coverage.",
+          );
+        return this.forState(state, signal);
+      }),
+    );
     const partitions = await Promise.all(
-      counties.map((id) => this.getTracts(id, signal)),
+      counties.map((id) => {
+        const release = used.find((item) => id.startsWith(item.state))!;
+        return release.getTracts(id, signal);
+      }),
+    );
+    const countyRows = await Promise.all(
+      used.map((entry) =>
+        areas.flat().some((id) => id.length === 5 && id.startsWith(entry.state))
+          ? entry.getCounties(signal)
+          : Promise.resolve([entry.profile]),
+      ),
     );
     const profiles = new Map(
-      [this.counties, ...partitions].flat().map((row) => [row[0], row]),
+      [...countyRows, ...partitions].flat().map((row) => [row[0], row]),
     );
     areas.forEach((ids) => getProfiles(ids, profiles));
-    return profiles;
+    return {
+      profiles,
+      manifests: used.map(({ state, manifest }) => ({
+        state,
+        name: scopes[state].name,
+        manifest,
+      })),
+    };
   }
 }
 
-export async function findObservations(ccn: string, signal: AbortSignal) {
-  const directory = await loadProviderDirectory(signal);
+export async function findObservations(
+  ccn: string,
+  signal: AbortSignal,
+  state: StateCode = texas,
+) {
+  const directory = await loadProviderDirectory(signal, state);
   return {
     sources: directory.sources,
     observations: directory.observations.filter(
@@ -106,8 +161,12 @@ export async function findObservations(ccn: string, signal: AbortSignal) {
   };
 }
 
-export async function findFinancialReports(ccn: string, signal: AbortSignal) {
-  const { manifest, index } = await loadFinancialIndex(signal);
+export async function findFinancialReports(
+  ccn: string,
+  signal: AbortSignal,
+  state: StateCode = texas,
+) {
+  const { manifest, index } = await loadFinancialIndex(signal, state);
   return {
     manifest,
     provider: index.providers.find((provider) => provider.ccn === ccn),
@@ -117,10 +176,11 @@ export async function findFinancialReports(ccn: string, signal: AbortSignal) {
 export async function resolveEvidence(
   selection: Configuration["evidence"],
   signal: AbortSignal,
+  state: StateCode = texas,
 ) {
   if (!selection) return null;
   const { ccn, observation, report } = selection;
-  const { observations, sources } = await findObservations(ccn, signal);
+  const { observations, sources } = await findObservations(ccn, signal, state);
   const chosen = observations.find((item) => item.id === observation);
   if (!chosen)
     throw new Error(
@@ -131,6 +191,7 @@ export async function resolveEvidence(
   const { manifest, provider: financialProvider } = await findFinancialReports(
     ccn,
     signal,
+    state,
   );
   if (!financialProvider)
     throw new Error(

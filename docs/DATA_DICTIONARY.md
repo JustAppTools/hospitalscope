@@ -1,5 +1,9 @@
 # Data dictionary
 
+## Cross-state release and study scopes
+
+The coverage index keys immutable state releases by two-character state FIPS. Each entry carries a version identifier, manifest bytes and SHA-256, and published counts. The state manifest identifies its USPS code, geography vintages and provider, Census, financial, historical and search artifacts. GEOIDs and CMS CCNs remain text and are interpreted with their vintage, state and source. Version 2 report configurations record each participating state's exact source pins. [State publication](STATE_PUBLICATION.md) · [Configuration versions](REPORT_CONFIGURATION.md)
+
 ## Community report projections
 
 Each community measure carries the source indicator definition, study vintage and period, statistical universe, estimate and margin pair, numerator and denominator pairs, geographic coverage, available 90% interval and calculation or exclusion. Source tuples retain Census annotations and original tokens. Exact CMS identifiers and financial decimals remain text where applicable. [Configuration and report exports](REPORT_CONFIGURATION.md)
